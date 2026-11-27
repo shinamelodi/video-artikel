@@ -1,0 +1,101 @@
+{
+  "fps": 30,
+  "brand": "Sobat Pengadaan",
+  "tagline": "Memahami Aturan, Memudahkan Pengadaan",
+  "cover": {
+    "judul": "Apa Itu Pengadaan Barang/Jasa Pemerintah?",
+    "subjudul": "Memahami Aturan, Siklus, dan Prinsip Dasar Sesuai Perpres 46/2025",
+    "narasi": "Selamat datang di Sobat Pengadaan. Pengadaan barang dan jasa pemerintah bukan sekadar membeli barang biasa. Mari kita pahami aturan dasar, tahapan, serta praktik benarnya agar Anda tidak tersesat maupun tersandung hukum.",
+    "durasiDetik": 14.74
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "judul": "Mengapa Harus Paham PBJ?",
+      "poin": [
+        "Bagi Penyedia: Menyiapkan dokumen tender dan mencegah risiko gugur",
+        "Bagi ASN/Pejabat: Memahami kewenangan agar terhindar dari kesalahan prosedur",
+        "PBJ adalah sistem terstruktur yang diatur ketat oleh regulasi"
+      ],
+      "narasi": "Baik Anda seorang staf penyedia yang ingin mengikuti tender, maupun ASN yang ditugaskan menjadi pejabat pengadaan, memahami aturan adalah kunci utama. Pengadaan pemerintah adalah sistem ketat yang memiliki tahapan jelas dan melibatkan banyak pihak.",
+      "durasiDetik": 14.69
+    },
+    {
+      "id": "scene-2",
+      "gambar": "02_scene_2.mp4",
+      "judul": "Landasan Hukum PBJ Terbaru",
+      "poin": [
+        "Perpres Nomor 16 Tahun 2018 sebagai aturan pokok",
+        "Perpres Nomor 12 Tahun 2021 sebagai perubahan pertama",
+        "Perpres Nomor 46 Tahun 2025 sebagai perubahan kedua yang berlaku saat ini",
+        "Peraturan LKPP sebagai pedoman teknis pelaksanaan"
+      ],
+      "narasi": "Pengadaan barang dan jasa pemerintah diatur dalam Peraturan Presiden Nomor 16 Tahun 2018, yang telah mengalami dua kali perubahan hingga yang terbaru, yaitu Perpres Nomor 46 Tahun 2025, serta dilengkapi pedoman teknis dari Peraturan LKPP.",
+      "durasiDetik": 15.1
+    },
+    {
+      "id": "scene-3",
+      "judul": "Membedah Definisi Resmi PBJ",
+      "poin": [
+        "Objek: Pengadaan barang maupun jasa konsultansi dan lainnya",
+        "Pelaku: Kementerian, Lembaga, Perangkat Daerah, dan Pemerintah Desa",
+        "Sumber Dana: Dibiayai oleh APBN, APBD, atau APB Desa",
+        "Siklus Utuh: Dari identifikasi kebutuhan hingga serah terima pekerjaan"
+      ],
+      "narasi": "Menurut Perpres 46 Tahun 2025, pengadaan pemerintah mencakup kegiatan memperoleh barang atau jasa oleh instansi pemerintah dan desa, yang dibiayai oleh anggaran negara atau daerah, mulai dari tahap identifikasi kebutuhan hingga serah terima hasil pekerjaan.",
+      "durasiDetik": 15.12
+    },
+    {
+      "id": "scene-4",
+      "gambar": "01_scene_1.mp4",
+      "judul": "Lima Tahapan Siklus PBJ",
+      "poin": [
+        "1. Identifikasi Kebutuhan: Menentukan apa yang benar-benar diperlukan",
+        "2. Perencanaan: Menyusun spesifikasi teknis, HPS, dan RUP",
+        "3. Pemilihan Penyedia: Melalui e-Purchasing, tender, atau pengadaan langsung",
+        "4. Pelaksanaan & Serah Terima: Pemeriksaan hasil dan penandatanganan BAST"
+      ],
+      "narasi": "Siklus pengadaan berjalan dalam lima tahapan berurutan: dimulai dari identifikasi kebutuhan, perencanaan spesifikasi serta harga perkiraan sendiri, pemilihan penyedia, pelaksanaan kontrak, hingga serah terima hasil pekerjaan melalui berita acara serah terima.",
+      "durasiDetik": 15.31
+    },
+    {
+      "id": "scene-5",
+      "judul": "Contoh Praktik: Pengadaan Laptop Dinas",
+      "poin": [
+        "Kebutuhan & Perencanaan: 50 laptop dimasukkan ke RUP beserta HPS",
+        "Pemilihan Penyedia: Menggunakan metode e-Purchasing di e-Katalog",
+        "Kontrak & Serah Terima: Pengiriman barang dan pemeriksaan oleh PPK"
+      ],
+      "narasi": "Sebagai contoh nyata, saat Dinas Pendidikan membutuhkan lima puluh unit laptop, prosesnya dimulai dari penyusunan spesifikasi dan harga perkiraan sendiri di rencana umum pengadaan, dilanjutkan pembelian lewat e-Katalog, pengiriman barang, hingga serah terima oleh PPK.",
+      "durasiDetik": 15.29
+    },
+    {
+      "id": "scene-6",
+      "judul": "Meluruskan Mitos Seputar PBJ",
+      "poin": [
+        "Harga termurah pasti menang — Evaluasi juga menilai teknis dan kualifikasi",
+        "Kenal pejabat pasti menang — Ada mekanisme sanggah, audit, dan sanksi",
+        "Semua bisa pengadaan langsung — Terdapat batasan nilai dan syarat khusus"
+      ],
+      "narasi": "Banyak anggapan keliru di lapangan yang perlu diluruskan. Harga termurah tidak otomatis menang karena ada evaluasi teknis dan kualifikasi. Selain itu, seluruh proses diawasi melalui mekanisme sanggah dan audit, serta memiliki batasan nilai yang ketat.",
+      "durasiDetik": 16.39
+    },
+    {
+      "id": "scene-7",
+      "judul": "Langkah Praktis bagi Pelaku PBJ",
+      "poin": [
+        "Penyedia: Lengkapi legalitas kualifikasi, pahami dokumen, manfaatkan e-Katalog",
+        "PPK & Pokja: Susun spesifikasi objektif dan hitung HPS berbasis data pasar",
+        "Dokumentasikan seluruh tahapan secara tertib untuk akuntabilitas audit"
+      ],
+      "narasi": "Bagi penyedia, pastikan dokumen kualifikasi lengkap dan manfaatkan e-Katalog. Sementara bagi pejabat pengadaan dan PPK, susun spesifikasi tanpa mengarah ke merek tertentu, hitung harga perkiraan berdasarkan data pasar valid, dan dokumentasikan setiap tahapan.",
+      "durasiDetik": 16.56
+    }
+  ],
+  "outro": {
+    "judul": "Pahami Aturan, Mudahkan Pengadaan",
+    "pesan": "Simpan dan bagikan materi ini agar semakin banyak pelaku pengadaan yang memahami aturan secara tepat.",
+    "narasi": "Demikian pengenalan dasar mengenai pengadaan barang dan jasa pemerintah. Simpan dan bagikan video ini kepada rekan kerja Anda. Sampai jumpa di pembahasan regulasi berikutnya bersama Sobat Pengadaan.",
+    "durasiDetik": 13.25
+  }
+}
