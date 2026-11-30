@@ -1,264 +1,396 @@
 {
   "fps": 30,
-  "brand": "Materi Kelas 2 SD",
-  "tagline": "Belajar Memilah, Memanfaatkan & Menjaga Lingkungan",
-  "tampilkanLogo": false,
+  "brand": "Sobat Pengadaan",
+  "tagline": "Memahami Aturan, Memudahkan Pengadaan",
+  "tampilkanLogo": true,
   "tampilkanSubtitle": true,
-  "suara": "id-ID-GadisNeural",
+  "suara": "id-ID-ArdiNeural",
   "cover": {
-    "judul": "YUK, KENALI SAMPAH!",
-    "subjudul": "Belajar Memilah, Memanfaatkan, dan Menjaga Lingkungan (Kelas 2 SD)",
-    "narasi": "Halo adik-adik kelas 2 SD! Yuk, kenali sampah! Hari ini kita akan belajar cara memilah, memanfaatkan, dan menjaga lingkungan sekitar kita.",
-    "durasiDetik": 11.69
+    "judul": "TAHAPAN PENGADAAN BARANG/JASA PEMERINTAH",
+    "subjudul": "Memahami Aturan, Memudahkan Pengadaan.",
+    "narasi": "Selamat datang di Sobat Pengadaan. Kali ini kita akan membahas TAHAPAN PENGADAAN BARANG/JASA PEMERINTAH. Memahami Aturan, Memudahkan Pengadaan..",
+    "durasiDetik": 8.5
   },
   "scenes": [
     {
       "id": "scene-1",
-      "judul": "1. APA ITU SAMPAH?",
-      "tataLetak": "baris",
-      "elemen": [
-        {
-          "ikon": "tong_sampah",
-          "label": "BARANG SISA",
-          "detik": 0.8
-        },
-        {
-          "ikon": "botol_plastik",
-          "label": "KERTAS & PLASTIK",
-          "detik": 4.2
-        },
-        {
-          "ikon": "daun_organik",
-          "label": "KULIT BUAH & SISA",
-          "detik": 7.5
-        },
-        {
-          "ikon": "kompos",
-          "label": "BISA DIMANFAATKAN",
-          "status": "benar",
-          "detik": 10.8
-        }
-      ],
-      "poin": [
-        "Barang sisa yang sudah tidak dipakai atau tidak diinginkan lagi",
-        "Contohnya: kulit pisang, kertas bekas, botol plastik, sisa makanan",
-        "Sebagian sampah masih bisa dimanfaatkan kembali"
-      ],
-      "narasi": "Pertama, apa itu sampah? Sampah adalah barang sisa yang sudah tidak dipakai atau tidak diinginkan lagi. Contohnya kulit pisang, kertas bekas, botol plastik, dan sisa makanan. Tetapi ingat, sebagian sampah masih bisa dimanfaatkan kembali!",
-      "durasiDetik": 17.76
-    },
-    {
-      "id": "scene-2",
-      "judul": "2. JENIS SAMPAH BERDASARKAN SIFATNYA",
-      "tataLetak": "jembatan",
-      "elemen": [
-        {
-          "ikon": "daun_organik",
-          "label": "ORGANIK (MUDAH MEMBUSUK)",
-          "status": "benar",
-          "detik": 1.5
-        },
-        {
-          "ikon": "botol_plastik",
-          "label": "ANORGANIK (DAUR ULANG)",
-          "detik": 7.5
-        },
-        {
-          "ikon": "baterai_b3",
-          "label": "B3 (BERACUN & BERBAHAYA)",
-          "status": "salah",
-          "detik": 13.5
-        }
-      ],
-      "poin": [
-        "Organik: berasal dari makhluk hidup & mudah membusuk (daun, kulit buah)",
-        "Anorganik: sulit terurai, sebagian bisa didaur ulang (botol plastik, kaleng)",
-        "B3: bahan berbahaya & beracun, perlu bantuan orang dewasa (baterai bekas)"
-      ],
-      "narasi": "Kedua, jenis sampah berdasarkan sifatnya. Pertama, sampah organik yang berasal dari makhluk hidup dan mudah membusuk, seperti daun dan kulit buah. Kedua, sampah anorganik yang sulit terurai namun bisa didaur ulang, seperti botol plastik dan kaleng. Ketiga, sampah B3 atau bahan berbahaya dan beracun seperti baterai bekas, yang harus ditangani oleh orang dewasa.",
-      "durasiDetik": 24.74
-    },
-    {
-      "id": "scene-3",
-      "judul": "3. JENIS SAMPAH BERDASARKAN WUJUDNYA",
-      "tataLetak": "baris",
-      "elemen": [
-        {
-          "ikon": "kotak_kardus",
-          "label": "SAMPAH PADAT (BISA DIPEGANG)",
-          "detik": 1.5
-        },
-        {
-          "ikon": "tetes_air",
-          "label": "SAMPAH CAIR (AIR & MINYAK)",
-          "detik": 8
-        },
-        {
-          "ikon": "banjir",
-          "label": "BUANG KE SELOKAN",
-          "status": "salah",
-          "detik": 13.5
-        }
-      ],
-      "poin": [
-        "Sampah padat: bentuknya bisa dipegang (kertas, bungkus makanan, botol, daun)",
-        "Sampah cair: berupa cairan sisa kegiatan (air bekas cucian, minyak jelantah)",
-        "Jangan membuang minyak atau cairan sembarangan ke selokan"
-      ],
-      "narasi": "Ketiga, jenis sampah berdasarkan wujudnya dibagi menjadi dua. Sampah padat adalah sampah yang bentuknya bisa dipegang, seperti kertas, bungkus makanan, botol, dan daun. Sedangkan sampah cair berupa cairan sisa kegiatan, seperti air bekas cucian atau minyak jelantah. Ingat, jangan membuang minyak atau cairan sembarangan ke selokan ya!",
-      "durasiDetik": 23.71
-    },
-    {
-      "id": "scene-4",
-      "judul": "4. JENIS SAMPAH BERDASARKAN SUMBERNYA",
-      "tataLetak": "baris",
-      "elemen": [
-        {
-          "ikon": "daun_organik",
-          "label": "SAMPAH ALAM",
-          "detik": 1.5
-        },
-        {
-          "ikon": "orang_diskusi",
-          "label": "SAMPAH MANUSIA",
-          "detik": 5.2
-        },
-        {
-          "ikon": "botol_plastik",
-          "label": "SAMPAH KONSUMSI",
-          "detik": 9
-        },
-        {
-          "ikon": "gedung",
-          "label": "SAMPAH INDUSTRI",
-          "detik": 13
-        }
-      ],
-      "poin": [
-        "Sampah alam: daun gugur dan ranting kering",
-        "Sampah manusia: sisa kotoran tubuh, perlu sanitasi yang baik",
-        "Sampah konsumsi: sisa barang yang digunakan seperti bungkus jajanan",
-        "Sampah industri: sisa dari kegiatan pabrik atau tempat produksi"
-      ],
-      "narasi": "Keempat, jenis sampah berdasarkan sumbernya. Ada sampah alam seperti daun gugur dan ranting kering. Ada sampah manusia yang memerlukan sanitasi yang baik. Ada sampah konsumsi dari barang yang kita pakai seperti bungkus jajanan. Serta sampah industri yang berasal dari sisa kegiatan pabrik.",
-      "durasiDetik": 19.68
-    },
-    {
-      "id": "scene-5",
-      "judul": "5. DAMPAK & MANFAAT SAMPAH",
-      "tataLetak": "baris",
-      "elemen": [
-        {
-          "ikon": "tong_sampah",
-          "label": "KOTOR & BAU",
-          "status": "salah",
-          "detik": 1.5
-        },
-        {
-          "ikon": "banjir",
-          "label": "TERSUMBAT & BANJIR",
-          "status": "salah",
-          "detik": 5.5
-        },
-        {
-          "ikon": "kompos",
-          "label": "JADI PUPUK KOMPOS",
-          "status": "benar",
-          "detik": 10
-        },
-        {
-          "ikon": "bumi",
-          "label": "LINGKUNGAN BERSIH",
-          "status": "benar",
-          "detik": 13.5
-        }
-      ],
-      "poin": [
-        "Jika dibuang sembarangan: lingkungan kotor, bau, mengundang lalat/tikus, banjir",
-        "Jika dikelola baik: diolah jadi kompos, didaur ulang jadi karya kreatif, bersih"
-      ],
-      "narasi": "Kelima, apa manfaat dan dampak sampah? Jika dibuang sembarangan, lingkungan menjadi kotor, bau, mengundang lalat dan tikus, serta menyumbat saluran air yang menyebabkan banjir. Sebaliknya, jika dikelola dengan baik, sampah bisa diolah menjadi kompos, didaur ulang menjadi karya kreatif, dan membuat lingkungan lebih bersih.",
-      "durasiDetik": 21.96
-    },
-    {
-      "id": "scene-6",
-      "judul": "6. CARA MENANGANI SAMPAH",
+      "judul": "MASALAH: KENAPA HARUS PAHAM TAHAPAN PBJ?",
       "tataLetak": "checklist",
       "elemen": [
         {
-          "ikon": "botol_minum",
-          "label": "1. KURANGI",
-          "detik": 1.5
+          "ikon": "dokumen",
+          "label": "BAYANGKAN ANDA SEDANG",
+          "detik": 1
         },
         {
-          "ikon": "kotak_kardus",
-          "label": "2. GUNAKAN KEMBALI",
-          "detik": 5.5
+          "ikon": "dokumen",
+          "label": "ANDA TIDAK AKAN",
+          "detik": 3.9
         },
         {
-          "ikon": "kompos",
-          "label": "3. DAUR ULANG",
-          "detik": 9.5
+          "ikon": "dokumen",
+          "label": "MERENCANAKAN BERAPA KAMAR",
+          "detik": 6.7
         },
         {
-          "ikon": "tong_sampah",
-          "label": "4. PILAH & BUANG",
-          "detik": 13.5
+          "ikon": "koin",
+          "label": "MENGHITUNG ANGGARAN YANG",
+          "detik": 9.6
         }
       ],
       "poin": [
-        "1. Kurangi: bawa botol minum dan kotak makan sendiri",
-        "2. Gunakan kembali: pakai lagi barang yang masih layak",
-        "3. Daur ulang: ubah bahan bekas menjadi barang baru",
-        "4. Pilah dan buang: pisahkan sesuai jenisnya, minta bantuan dewasa untuk B3"
+        "Bayangkan Anda sedang membangun rumah",
+        "Anda tidak akan langsung memesan semen dan bata tanpa terlebih dahulu:",
+        "Merencanakan berapa kamar yang dibutuhkan",
+        "Menghitung anggaran yang tersedia"
       ],
-      "narasi": "Keenam, bagaimana cara menangani sampah? Pertama, kurangi sampah dengan membawa botol minum dan kotak makan sendiri. Kedua, gunakan kembali barang yang masih layak. Ketiga, daur ulang bahan bekas menjadi barang baru. Keempat, pilah dan buang sampah sesuai jenisnya, serta minta bantuan orang dewasa untuk sampah B3.",
-      "durasiDetik": 23.04
+      "narasi": "Bayangkan Anda sedang membangun rumah. Anda tidak akan langsung memesan semen dan bata tanpa terlebih dahulu:. Merencanakan berapa kamar yang dibutuhkan. Menghitung anggaran yang tersedia.",
+      "durasiDetik": 11.4
     },
     {
-      "id": "scene-7",
-      "judul": "AYO, KITA COBA! (KUIS SINGKAT)",
+      "id": "scene-2",
+      "judul": "DASAR ATURAN: LANDASAN HUKUM TAHAPAN PBJ",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "dokumen",
+          "label": "PERPRES NO",
+          "detik": 1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "16 TAHUN 2018",
+          "detik": 3.5
+        },
+        {
+          "ikon": "dokumen",
+          "label": "PERPRES NO",
+          "detik": 6
+        },
+        {
+          "ikon": "dokumen",
+          "label": "12 TAHUN 2021",
+          "detik": 8.5
+        }
+      ],
+      "poin": [
+        "Perpres No",
+        "16 Tahun 2018 — Pengadaan Barang/Jasa Pemerintah (aturan pokok)",
+        "Perpres No",
+        "12 Tahun 2021 — Perubahan Pertama atas Perpres 16/2018"
+      ],
+      "narasi": "Perpres No. 16 Tahun 2018 — Pengadaan Barang/Jasa Pemerintah (aturan pokok). Perpres No. 12 Tahun 2021 — Perubahan Pertama atas Perpres 16/2018.",
+      "durasiDetik": 10
+    },
+    {
+      "id": "scene-3",
+      "judul": "PENJELASAN: TAHAPAN PBJ SECARA UMUM",
       "tataLetak": "baris",
       "elemen": [
         {
-          "ikon": "daun_organik",
-          "label": "1. KULIT PISANG = ORGANIK",
-          "status": "benar",
-          "detik": 2
-        },
-        {
-          "ikon": "botol_plastik",
-          "label": "2. BOTOL = ANORGANIK",
-          "status": "benar",
-          "detik": 6.5
-        },
-        {
-          "ikon": "baterai_b3",
-          "label": "3. BATERAI SEMBARANGAN",
-          "status": "salah",
-          "detik": 11
-        },
-        {
-          "ikon": "botol_minum",
-          "label": "4. BAWA BOTOL SENDIRI",
-          "status": "benar",
-          "detik": 15.5
+          "ikon": "kontrak",
+          "label": "SECARA UMUM, PENGADAAN",
+          "detik": 1
         }
       ],
       "poin": [
-        "1. Kulit pisang termasuk sampah Organik",
-        "2. Botol plastik termasuk sampah Anorganik",
-        "3. Baterai bekas tidak boleh dibuang sembarangan (Sampah B3)",
-        "4. Cara mengurangi sampah: bawa botol minum & kotak makan sendiri"
+        "Secara umum, Pengadaan Barang/Jasa Pemerintah dimulai dari perencanaan, persiapan pengadaan, melakukan pengadaan (melalui swakelola atau pemilihan penyedia), pelaksanaan kontrak, dan serah terima barang/jasa"
       ],
-      "narasi": "Sekarang ayo kita coba jawab empat pertanyaan berikut! Satu, kulit pisang termasuk sampah organik. Dua, botol plastik termasuk sampah anorganik. Tiga, baterai bekas tidak boleh dipegang dan dibuang sembarangan karena termasuk sampah B3. Empat, cara mengurangi sampah adalah dengan membawa botol minum dan kotak makan sendiri.",
-      "durasiDetik": 22.97
+      "narasi": "Secara umum, Pengadaan Barang/Jasa Pemerintah dimulai dari perencanaan, persiapan pengadaan, melakukan pengadaan (melalui swakelola atau pemilihan penyedia), pelaksanaan kontrak, dan serah terima barang/jasa.",
+      "durasiDetik": 10.5
+    },
+    {
+      "id": "scene-4",
+      "judul": "TAHAP 1: PERENCANAAN PENGADAAN",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "dokumen",
+          "label": "TAHAP INI ADALAH",
+          "detik": 1
+        },
+        {
+          "ikon": "kaca_pembesar",
+          "label": "JIKA PERENCANAAN BURUK,",
+          "detik": 4.4
+        },
+        {
+          "ikon": "dokumen",
+          "label": "APA YANG DILAKUKAN",
+          "detik": 7.8
+        },
+        {
+          "ikon": "koin",
+          "label": "IDENTIFIKASI KEBUTUHAN MENENTUKAN",
+          "status": "benar",
+          "detik": 11.2
+        }
+      ],
+      "poin": [
+        "Tahap ini adalah fondasi seluruh proses PBJ",
+        "Jika perencanaan buruk, maka seluruh proses selanjutnya akan bermasalah",
+        "Apa yang dilakukan",
+        "Identifikasi Kebutuhan Menentukan apa yang benar-benar dibutuhkan sesuai Rencana Kerja Anggaran"
+      ],
+      "narasi": "Tahap ini adalah fondasi seluruh proses PBJ. Jika perencanaan buruk, maka seluruh proses selanjutnya akan bermasalah. Apa yang dilakukan. Identifikasi Kebutuhan Menentukan apa yang benar-benar dibutuhkan sesuai Rencana Kerja Anggaran.",
+      "durasiDetik": 13.6
+    },
+    {
+      "id": "scene-5",
+      "judul": "TAHAP 2: PERSIAPAN PENGADAAN",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "dokumen",
+          "label": "KAPAN DIMULAI",
+          "detik": 1
+        },
+        {
+          "ikon": "kalender",
+          "label": "PERSIAPAN PENGADAAN DAPAT",
+          "detik": 4.3
+        },
+        {
+          "ikon": "dokumen",
+          "label": "APA YANG DILAKUKAN",
+          "detik": 7.6
+        },
+        {
+          "ikon": "dokumen",
+          "label": "PENETAPAN TIM/POKJA MENETAPKAN",
+          "detik": 10.9
+        }
+      ],
+      "poin": [
+        "Kapan dimulai",
+        "Persiapan pengadaan dapat dilaksanakan setelah RKA-K/L disetujui oleh DPR atau RKA Perangkat Daerah disetujui oleh DPRD",
+        "Apa yang dilakukan",
+        "Penetapan Tim/Pokja Menetapkan Pokja Pemilihan atau Pejabat Pengadaan"
+      ],
+      "narasi": "Kapan dimulai. Persiapan pengadaan dapat dilaksanakan setelah RKA-K/L disetujui oleh DPR atau RKA Perangkat Daerah disetujui oleh DPRD. Apa yang dilakukan. Penetapan Tim/Pokja Menetapkan Pokja Pemilihan atau Pejabat Pengadaan.",
+      "durasiDetik": 13.2
+    },
+    {
+      "id": "scene-6",
+      "judul": "TAHAP 3: PELAKSANAAN PENGADAAN",
+      "tataLetak": "baris",
+      "elemen": [
+        {
+          "ikon": "gedung",
+          "label": "INI ADALAH TAHAP",
+          "detik": 1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "ADA DUA CARA",
+          "detik": 5
+        }
+      ],
+      "poin": [
+        "Ini adalah tahap yang paling dikenal oleh penyedia",
+        "Ada dua cara pelaksanaan pengadaan:"
+      ],
+      "narasi": "Ini adalah tahap yang paling dikenal oleh penyedia. Ada dua cara pelaksanaan pengadaan:.",
+      "durasiDetik": 8
+    },
+    {
+      "id": "scene-7",
+      "judul": "A. SWAKELOLA",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "sekolah",
+          "label": "PENGADAAN BARANG/JASA MELALUI",
+          "detik": 1
+        },
+        {
+          "ikon": "sekolah",
+          "label": "TIPE SWAKELOLA:",
+          "detik": 9.6
+        },
+        {
+          "ikon": "sekolah",
+          "label": "TIPE I —",
+          "detik": 18.3
+        },
+        {
+          "ikon": "sekolah",
+          "label": "PROSEDUR SWAKELOLA:",
+          "detik": 26.9
+        }
+      ],
+      "poin": [
+        "Pengadaan Barang/Jasa melalui swakelola adalah cara memperoleh barang/jasa yang dikerjakan sendiri oleh Kementerian/Lembaga/Perangkat Daerah, Kementerian/Lembaga/Perangkat Daerah lain, organisasi kemasyarakatan, atau kelompok masyarakat",
+        "Tipe Swakelola:",
+        "Tipe I — Pelaksana: K/L/PD sendiri — Tim ditetapkan oleh: PA/KPA Tipe II — Pelaksana: K/L/PD lain — Tim ditetapkan oleh: Pimpinan K/L/PD pelaksana Tipe III — Pelaksana: Organisasi Kemasyarakatan — Tim ditetapkan oleh: Penanggung jawab ormas Tipe IV — Pelaksana: Kelompok Masyarakat — Tim ditetapkan oleh: Penanggung jawab pokmas",
+        "Prosedur Swakelola:"
+      ],
+      "narasi": "Pengadaan Barang/Jasa melalui swakelola adalah cara memperoleh barang/jasa yang dikerjakan sendiri oleh Kementerian/Lembaga/Perangkat Daerah, Kementerian/Lembaga/Perangkat Daerah lain, organisasi kemasyarakatan, atau kelompok masyarakat. Tipe Swakelola:. Tipe I — Pelaksana: K/L/PD sendiri — Tim ditetapkan oleh: PA/KPA Tipe II — Pelaksana: K/L/PD lain — Tim ditetapkan oleh: Pimpinan K/L/PD pelaksana Tipe III — Pelaksana: Organisasi Kemasyarakatan — Tim ditetapkan oleh: Penanggung jawab ormas Tipe IV — Pelaksana: Kelompok Masyarakat — Tim ditetapkan oleh: Penanggung jawab pokmas. Prosedur Swakelola:.",
+      "durasiDetik": 34.5
+    },
+    {
+      "id": "scene-8",
+      "judul": "B. PEMILIHAN PENYEDIA",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "gedung",
+          "label": "PENGADAAN BARANG/JASA MELALUI",
+          "detik": 1
+        },
+        {
+          "ikon": "gedung",
+          "label": "PROSES PEMILIHAN PENYEDIA:",
+          "detik": 3.5
+        },
+        {
+          "ikon": "kalender",
+          "label": "PERSIAPAN PEMILIHAN PENYEDIA",
+          "detik": 6
+        },
+        {
+          "ikon": "gedung",
+          "label": "PERENCANAAN PEMILIHAN PENYEDIA",
+          "detik": 8.5
+        }
+      ],
+      "poin": [
+        "Pengadaan Barang/Jasa melalui penyedia adalah cara memperoleh barang/jasa yang disediakan oleh Pelaku Usaha",
+        "Proses Pemilihan Penyedia:",
+        "Persiapan Pemilihan Penyedia",
+        "Perencanaan Pemilihan Penyedia"
+      ],
+      "narasi": "Pengadaan Barang/Jasa melalui penyedia adalah cara memperoleh barang/jasa yang disediakan oleh Pelaku Usaha. Proses Pemilihan Penyedia:. Persiapan Pemilihan Penyedia. Perencanaan Pemilihan Penyedia.",
+      "durasiDetik": 10
+    },
+    {
+      "id": "scene-9",
+      "judul": "E-PURCHASING — MELALUI KATALOG ELEKTRONIK — WAJIB JIKA BARANG/JASA TERSEDIA",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "koin",
+          "label": "TENDER — UNTUK",
+          "detik": 1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "SELEKSI — UNTUK",
+          "detik": 4
+        },
+        {
+          "ikon": "dokumen",
+          "label": "PENGADAAN LANGSUNG —",
+          "detik": 6.9
+        },
+        {
+          "ikon": "koin",
+          "label": "BARANG/JASA LAINNYA: ≤",
+          "detik": 9.9
+        }
+      ],
+      "poin": [
+        "Tender — Untuk nilai besar & kompleks (> Rp200 juta)",
+        "Seleksi — Untuk jasa konsultansi",
+        "Pengadaan Langsung — Untuk nilai kecil:",
+        "Barang/Jasa Lainnya: ≤ Rp200 juta"
+      ],
+      "narasi": "Tender — Untuk nilai besar & kompleks (> Rp200 juta). Seleksi — Untuk jasa konsultansi. Pengadaan Langsung — Untuk nilai kecil:. Barang/Jasa Lainnya: ≤ Rp200 juta.",
+      "durasiDetik": 11.8
+    },
+    {
+      "id": "scene-10",
+      "judul": "E-PURCHASING: METODE DAN MINI KOMPETISI",
+      "tataLetak": "baris",
+      "elemen": [
+        {
+          "ikon": "katalog",
+          "label": "E-PURCHASING: METODE DAN",
+          "detik": 1
+        }
+      ],
+      "poin": [
+        "E-PURCHASING: METODE DAN MINI KOMPETISI"
+      ],
+      "narasi": "E-PURCHASING: METODE DAN MINI KOMPETISI.",
+      "durasiDetik": 8
+    },
+    {
+      "id": "scene-11",
+      "judul": "E-PURCHASING ADALAH TATA CARA PEMBELIAN BARANG/JASA MELALUI SISTEM KATALOG ELEKTRONIK (PERLEM LKPP NO. 2 TAHUN 2026).",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "katalog",
+          "label": "KEWAJIBAN E-PURCHASING: E-PURCHASING",
+          "status": "benar",
+          "detik": 1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "PENGECUALIAN DIBERIKAN JIKA:",
+          "detik": 4.5
+        },
+        {
+          "ikon": "kalender",
+          "label": "TIDAK DAPAT MEMENUHI",
+          "detik": 8.1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "LEBIH EFISIEN/EFEKTIF DENGAN",
+          "detik": 11.6
+        }
+      ],
+      "poin": [
+        "Kewajiban E-Purchasing: E-Purchasing WAJIB dilakukan jika barang/jasa yang dibutuhkan tersedia dalam Katalog Elektronik",
+        "Pengecualian diberikan jika:",
+        "Tidak dapat memenuhi kebutuhan (volume, spesifikasi, waktu, lokasi, layanan), atau",
+        "Lebih efisien/efektif dengan metode lain"
+      ],
+      "narasi": "Kewajiban E-Purchasing: E-Purchasing WAJIB dilakukan jika barang/jasa yang dibutuhkan tersedia dalam Katalog Elektronik. Pengecualian diberikan jika:. Tidak dapat memenuhi kebutuhan (volume, spesifikasi, waktu, lokasi, layanan), atau. Lebih efisien/efektif dengan metode lain.",
+      "durasiDetik": 14.1
+    },
+    {
+      "id": "scene-12",
+      "judul": "BATAS NILAI E-PURCHASING:",
+      "tataLetak": "checklist",
+      "elemen": [
+        {
+          "ikon": "dokumen",
+          "label": "PEMBELIAN LANGSUNG:",
+          "detik": 1
+        },
+        {
+          "ikon": "koin",
+          "label": "≤ RP50 JUTA",
+          "detik": 3.9
+        },
+        {
+          "ikon": "koin",
+          "label": "≤ RP200 JUTA",
+          "detik": 6.7
+        },
+        {
+          "ikon": "koin",
+          "label": "RP200 JUTA (HARGA",
+          "detik": 9.6
+        }
+      ],
+      "poin": [
+        "Pembelian Langsung:",
+        "≤ Rp50 juta (kategori tertentu/Toko Daring) → Pejabat Pengadaan",
+        "≤ Rp200 juta (harga tetap) → Pejabat Pengadaan",
+        "Rp200 juta (harga tetap) → PPK"
+      ],
+      "narasi": "Pembelian Langsung:. ≤ Rp50 juta (kategori tertentu/Toko Daring) → Pejabat Pengadaan. ≤ Rp200 juta (harga tetap) → Pejabat Pengadaan. Rp200 juta (harga tetap) → PPK.",
+      "durasiDetik": 11.4
     }
   ],
   "outro": {
-    "judul": "TERIMA KASIH! AYO SAYANGI BUMI KITA",
-    "pesan": "Yuk, mulai pilah dan kelola sampah dari rumah dan sekolah setiap hari!",
-    "narasi": "Terima kasih sudah belajar bersama hari ini! Yuk, mulai pilah sampah dari rumah dan sekolah. Ayo sayangi bumi kita!",
-    "durasiDetik": 9.58
+    "judul": "TERIMA KASIH — SOBAT PENGADAAN",
+    "pesan": "Memahami Aturan, Memudahkan Pengadaan. Simpan & bagikan panduan ringkas ini!",
+    "narasi": "Terima kasih telah menyimak bersama Sobat Pengadaan. Memahami aturan, memudahkan pengadaan. Sampai jumpa di pembahasan berikutnya!",
+    "durasiDetik": 8.5
   }
 }

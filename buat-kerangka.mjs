@@ -1,0 +1,225 @@
+﻿import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const argFile = process.argv[2];
+
+// Cari file .docx jika diberikan lewat argumen atau jika ada file artikel-*.docx di folder proyek
+let fileDocx = null;
+if (argFile && argFile.toLowerCase().endsWith('.docx') && fs.existsSync(argFile)) {
+  fileDocx = path.resolve(argFile);
+} else if (!argFile) {
+  const kandidatDocx = fs.readdirSync('.').filter((f) => f.toLowerCase().endsWith('.docx'));
+  if (kandidatDocx.length > 0) {
+    fileDocx = path.resolve(kandidatDocx[0]);
+  }
+}
+
+function ekstrakTeksDariDocx(docxPath) {
+  const psScript = `
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zip = [System.IO.Compression.ZipFile]::OpenRead('${docxPath.replace(/'/g, "''")}')
+    $entry = $zip.GetEntry('word/document.xml')
+    $reader = New-Object System.IO.StreamReader($entry.Open(), [System.Text.Encoding]::UTF8)
+    $xml = $reader.ReadToEnd()
+    $reader.Close()
+    $zip.Dispose()
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    Write-Output $xml
+  `;
+  const rawXml = execFileSync('powershell', ['-NoProfile', '-Command', psScript], {
+    encoding: 'utf-8',
+    maxBuffer: 10 * 1024 * 1024,
+  });
+
+  // Pecah per paragraf <w:p> dan bersihkan tag XML
+  const paragrafList = rawXml
+    .split(/<\/w:p>/)
+    .map((p) =>
+      p
+        .replace(/<w:tab\/>/g, ' ')
+        .replace(/<w:br\/>/g, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&apos;/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim()
+    )
+    .filter((line) => line.length > 0 && !/^={3,}$/.test(line) && !/^Nama file:/i.test(line));
+
+  // Kelompokkan menjadi blok adegan berdasarkan heading huruf kapital / judul bagian
+  const blokTerstruktur = [];
+  let blokSaatIni = [];
+
+  for (let i = 0; i < paragrafList.length; i++) {
+    const baris = paragrafList[i];
+    if (/^(ARTIKEL #|SUMBER REFERENSI|Disclaimer:)/i.test(baris)) continue;
+
+    // Baris pertama (judul utama) & subjudul
+    if (blokTerstruktur.length === 0 && blokSaatIni.length < 2) {
+      blokSaatIni.push(baris);
+      if (blokSaatIni.length === 2) {
+        blokTerstruktur.push(blokSaatIni.join('\n'));
+        blokSaatIni = [];
+      }
+      continue;
+    }
+
+    // Deteksi judul bagian baru (huruf kapital semua atau diawali TAHAP / MASALAH / DASAR / KESIMPULAN)
+    const adalahHeading =
+      (baris.length <= 75 && baris === baris.toUpperCase() && /[A-Z]{4,}/.test(baris)) ||
+      /^(MASALAH|DASAR ATURAN|PENJELASAN|TAHAP \d|E-PURCHASING|BATAS NILAI|APA ITU|CONTOH|KESALAHAN UMUM|CARA MENERAPKAN|CHECKLIST|KESIMPULAN)\b/i.test(
+        baris
+      );
+
+    if (adalahHeading && blokSaatIni.length > 0) {
+      blokTerstruktur.push(blokSaatIni.join('\n'));
+      blokSaatIni = [baris];
+    } else {
+      blokSaatIni.push(baris);
+    }
+  }
+
+  if (blokSaatIni.length > 0) {
+    blokTerstruktur.push(blokSaatIni.join('\n'));
+  }
+
+  return blokTerstruktur.join('\n\n');
+}
+
+// Jika file .docx ditemukan, konversi dulu ke naskah.txt
+if (fileDocx) {
+  console.log(`📄 Membaca file Word: ${path.basename(fileDocx)}...`);
+  const hasilTeks = ekstrakTeksDariDocx(fileDocx);
+  fs.writeFileSync('./naskah.txt', hasilTeks, 'utf-8');
+  console.log('✅ Berhasil mengonversi file Word menjadi naskah.txt!');
+}
+
+if (!fs.existsSync('./naskah.txt')) {
+  console.error('❌ File naskah.txt maupun file .docx tidak ditemukan di folder proyek.');
+  process.exit(1);
+}
+
+const isiTeks = fs.readFileSync('./naskah.txt', 'utf-8').trim();
+const blokList = isiTeks
+  .split(/\r?\n\s*\r?\n/)
+  .map((b) => b.trim())
+  .filter(Boolean);
+
+if (blokList.length < 2) {
+  console.error('❌ Isi naskah.txt minimal memiliki 1 blok judul cover dan 1 blok materi.');
+  process.exit(1);
+}
+
+const teksLowerAll = isiTeks.toLowerCase();
+const isMateriAnak =
+  !/\b(pbj|perpres|lkpp|pengadaan|tender|katalog elektronik)\b/.test(teksLowerAll) &&
+  /\b(sd|kelas|adik-adik|sampah|organik|sekolah)\b/.test(teksLowerAll);
+
+function pilihIkonOtomatis(kalimat) {
+  const k = kalimat.toLowerCase();
+  if (k.includes('organik') || k.includes('daun') || k.includes('pisang') || k.includes('sayur')) return 'daun_organik';
+  if (k.includes('plastik') || k.includes('botol') || k.includes('kaleng')) return 'botol_plastik';
+  if (k.includes('b3') || k.includes('baterai') || k.includes('beracun') || k.includes('bahaya')) return 'baterai_b3';
+  if (k.includes('cair') || k.includes('air') || k.includes('minyak')) return 'tetes_air';
+  if (k.includes('padat') || k.includes('kardus') || k.includes('kertas')) return 'kotak_kardus';
+  if (k.includes('kompos') || k.includes('pupuk')) return 'kompos';
+  if (k.includes('banjir') || k.includes('selokan') || k.includes('sumbat')) return 'banjir';
+  if (k.includes('bumi') || k.includes('lingkungan')) return 'bumi';
+  if (k.includes('perpres') || k.includes('perlem') || k.includes('aturan') || k.includes('dokumen') || k.includes('bast')) return 'dokumen';
+  if (k.includes('kontrak') || k.includes('jaminan') || k.includes('pesanan')) return 'kontrak';
+  if (k.includes('uang') || k.includes('harga') || k.includes('hps') || k.includes('juta') || k.includes('anggaran')) return 'koin';
+  if (k.includes('jadwal') || k.includes('waktu') || k.includes('persiapan')) return 'kalender';
+  if (k.includes('katalog') || k.includes('e-purchasing') || k.includes('mini kompetisi')) return 'katalog';
+  if (k.includes('spse') || k.includes('elektronik') || k.includes('rup')) return 'laptop';
+  if (k.includes('konstruksi') || k.includes('penyedia') || k.includes('gedung')) return 'gedung';
+  if (k.includes('swakelola') || k.includes('masyarakat')) return 'sekolah';
+  if (k.includes('spesifikasi') || k.includes('tkdn') || k.includes('pdn')) return 'penggaris';
+  if (k.includes('identifikasi') || k.includes('perencanaan') || k.includes('periksa')) return 'kaca_pembesar';
+  if (k.includes('bingung') || k.includes('masalah')) return 'orang_bingung';
+  return isMateriAnak ? 'tong_sampah' : 'dokumen';
+}
+
+const barisCover = blokList[0].split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+const judulCover = barisCover[0] || 'JUDUL MATERI';
+const subjudulCover = barisCover[1] || 'Ringkasan Materi Edukasi';
+
+// Batasi maksimal 12 adegan agar durasi video tetap padat dan enak ditonton
+const scenes = blokList.slice(1, 13).map((blok, idx) => {
+  const baris = blok.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const judul = baris[0].toUpperCase();
+  const gabungIsi = baris.slice(1).join('. ') || baris[0];
+
+  const kalimatList = gabungIsi
+    .split(/[.!?]+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 5);
+
+  // Ambil maksimal 4 kalimat inti per adegan agar narasi ringkas (~15-20 detik/adegan)
+  const kalimatInti = kalimatList.slice(0, 4);
+  const narasi = kalimatInti.join('. ') + '.';
+  const jumlahKata = narasi.split(/\s+/).length;
+  const estimasiDurasi = Math.max(8, Math.round((jumlahKata / 2.2) * 10) / 10);
+  const intervalDetik = estimasiDurasi / Math.max(1, kalimatInti.length);
+
+  const elemen = kalimatInti.map((kal, kIdx) => {
+    const kataKunci = kal
+      .replace(/^(pertama|kedua|ketiga|keempat|contohnya|tetapi|sedangkan|sebaliknya|catatan penting|penting)[,:\s]*/i, '')
+      .split(/\s+/)
+      .slice(0, 3)
+      .join(' ')
+      .toUpperCase();
+
+    const isSalah = /\b(tidak boleh|jangan|salah|kotor|banjir|berbahaya|melanggar|mengabaikan|mengira|bingung)\b/i.test(kal);
+    const isBenar = /\b(wajib|bisa dimanfaatkan|bersih|kompos|daur ulang|benar|tepat|prioritas|kunci)\b/i.test(kal);
+
+    return {
+      ikon: pilihIkonOtomatis(kal),
+      label: kataKunci || `POIN ${kIdx + 1}`,
+      ...(isSalah ? { status: 'salah' } : isBenar ? { status: 'benar' } : {}),
+      detik: Math.round((1.0 + kIdx * intervalDetik) * 10) / 10,
+    };
+  });
+
+  return {
+    id: `scene-${idx + 1}`,
+    judul,
+    tataLetak: elemen.length === 4 ? 'checklist' : 'baris',
+    elemen,
+    poin: kalimatInti,
+    narasi,
+    durasiDetik: estimasiDurasi,
+  };
+});
+
+const hasilJson = {
+  fps: 30,
+  brand: isMateriAnak ? 'Materi Edukasi Anak' : 'Sobat Pengadaan',
+  tagline: isMateriAnak ? 'Belajar Ceria & Menjaga Lingkungan' : 'Memahami Aturan, Memudahkan Pengadaan',
+  tampilkanLogo: !isMateriAnak,
+  tampilkanSubtitle: true,
+  suara: isMateriAnak ? 'id-ID-GadisNeural' : 'id-ID-ArdiNeural',
+  cover: {
+    judul: judulCover.toUpperCase(),
+    subjudul: subjudulCover,
+    narasi: `Selamat datang di ${isMateriAnak ? 'pembelajaran hari ini' : 'Sobat Pengadaan'}. Kali ini kita akan membahas ${judulCover}. ${subjudulCover}.`,
+    durasiDetik: 8.5,
+  },
+  scenes,
+  outro: {
+    judul: isMateriAnak ? 'TERIMA KASIH! TERUS SEMANGAT BELAJAR' : 'TERIMA KASIH — SOBAT PENGADAAN',
+    pesan: isMateriAnak
+      ? 'Mari terapkan ilmu hari ini di rumah dan sekolah!'
+      : 'Memahami Aturan, Memudahkan Pengadaan. Simpan & bagikan panduan ringkas ini!',
+    narasi: isMateriAnak
+      ? 'Terima kasih sudah belajar bersama hari ini. Sampai jumpa di materi berikutnya!'
+      : 'Terima kasih telah menyimak bersama Sobat Pengadaan. Memahami aturan, memudahkan pengadaan. Sampai jumpa di pembahasan berikutnya!',
+    durasiDetik: 8.5,
+  },
+};
+
+fs.writeFileSync('./src/artikel.json', JSON.stringify(hasilJson, null, 2), 'utf-8');
+console.log(`✅ Berhasil menyusun src/artikel.json (${scenes.length} adegan, mode: ${isMateriAnak ? 'Anak/Sekolah' : 'Sobat Pengadaan'}).`);
