@@ -3,6 +3,7 @@
   "brand": "Materi Kelas 2 SD",
   "tagline": "Belajar Memilah, Memanfaatkan & Menjaga Lingkungan",
   "tampilkanLogo": false,
+  "tampilkanSubtitle": true,
   "suara": "id-ID-GadisNeural",
   "cover": {
     "judul": "YUK, KENALI SAMPAH!",
@@ -17,22 +18,22 @@
       "tataLetak": "baris",
       "elemen": [
         {
-          "ikon": "orang_bingung",
+          "ikon": "tong_sampah",
           "label": "BARANG SISA",
           "detik": 0.8
         },
         {
-          "ikon": "dokumen",
+          "ikon": "botol_plastik",
           "label": "KERTAS & PLASTIK",
           "detik": 4.2
         },
         {
-          "ikon": "katalog",
-          "label": "SISA MAKANAN",
+          "ikon": "daun_organik",
+          "label": "KULIT BUAH & SISA",
           "detik": 7.5
         },
         {
-          "ikon": "default",
+          "ikon": "kompos",
           "label": "BISA DIMANFAATKAN",
           "status": "benar",
           "detik": 10.8
@@ -52,19 +53,19 @@
       "tataLetak": "jembatan",
       "elemen": [
         {
-          "ikon": "default",
-          "label": "ORGANIK (DAUN & KULIT BUAH)",
+          "ikon": "daun_organik",
+          "label": "ORGANIK (MUDAH MEMBUSUK)",
           "status": "benar",
           "detik": 1.5
         },
         {
-          "ikon": "katalog",
-          "label": "ANORGANIK (PLASTIK & KALENG)",
+          "ikon": "botol_plastik",
+          "label": "ANORGANIK (DAUR ULANG)",
           "detik": 7.5
         },
         {
-          "ikon": "jalan_bercabang",
-          "label": "B3 BERACUN (BATERAI BEKAS)",
+          "ikon": "baterai_b3",
+          "label": "B3 (BERACUN & BERBAHAYA)",
           "status": "salah",
           "detik": 13.5
         }
@@ -83,17 +84,17 @@
       "tataLetak": "baris",
       "elemen": [
         {
-          "ikon": "dokumen",
+          "ikon": "kotak_kardus",
           "label": "SAMPAH PADAT (BISA DIPEGANG)",
           "detik": 1.5
         },
         {
-          "ikon": "katup",
+          "ikon": "tetes_air",
           "label": "SAMPAH CAIR (AIR & MINYAK)",
           "detik": 8
         },
         {
-          "ikon": "katup",
+          "ikon": "banjir",
           "label": "BUANG KE SELOKAN",
           "status": "salah",
           "detik": 13.5
@@ -113,7 +114,7 @@
       "tataLetak": "baris",
       "elemen": [
         {
-          "ikon": "sekolah",
+          "ikon": "daun_organik",
           "label": "SAMPAH ALAM",
           "detik": 1.5
         },
@@ -123,7 +124,7 @@
           "detik": 5.2
         },
         {
-          "ikon": "katalog",
+          "ikon": "botol_plastik",
           "label": "SAMPAH KONSUMSI",
           "detik": 9
         },
@@ -148,26 +149,26 @@
       "tataLetak": "baris",
       "elemen": [
         {
-          "ikon": "orang_bingung",
+          "ikon": "tong_sampah",
           "label": "KOTOR & BAU",
           "status": "salah",
           "detik": 1.5
         },
         {
-          "ikon": "katup",
+          "ikon": "banjir",
           "label": "TERSUMBAT & BANJIR",
           "status": "salah",
           "detik": 5.5
         },
         {
-          "ikon": "default",
+          "ikon": "kompos",
           "label": "JADI PUPUK KOMPOS",
           "status": "benar",
           "detik": 10
         },
         {
-          "ikon": "jangka",
-          "label": "DAUR ULANG KREATIF",
+          "ikon": "bumi",
+          "label": "LINGKUNGAN BERSIH",
           "status": "benar",
           "detik": 13.5
         }
@@ -185,22 +186,22 @@
       "tataLetak": "checklist",
       "elemen": [
         {
-          "ikon": "katalog",
+          "ikon": "botol_minum",
           "label": "1. KURANGI",
           "detik": 1.5
         },
         {
-          "ikon": "laptop",
+          "ikon": "kotak_kardus",
           "label": "2. GUNAKAN KEMBALI",
           "detik": 5.5
         },
         {
-          "ikon": "jangka",
+          "ikon": "kompos",
           "label": "3. DAUR ULANG",
           "detik": 9.5
         },
         {
-          "ikon": "timbangan",
+          "ikon": "tong_sampah",
           "label": "4. PILAH & BUANG",
           "detik": 13.5
         }
@@ -220,25 +221,25 @@
       "tataLetak": "baris",
       "elemen": [
         {
-          "ikon": "default",
+          "ikon": "daun_organik",
           "label": "1. KULIT PISANG = ORGANIK",
           "status": "benar",
           "detik": 2
         },
         {
-          "ikon": "katalog",
+          "ikon": "botol_plastik",
           "label": "2. BOTOL = ANORGANIK",
           "status": "benar",
           "detik": 6.5
         },
         {
-          "ikon": "jalan_bercabang",
+          "ikon": "baterai_b3",
           "label": "3. BATERAI SEMBARANGAN",
           "status": "salah",
           "detik": 11
         },
         {
-          "ikon": "dokumen",
+          "ikon": "botol_minum",
           "label": "4. BAWA BOTOL SENDIRI",
           "status": "benar",
           "detik": 15.5

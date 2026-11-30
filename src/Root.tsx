@@ -154,9 +154,11 @@ const VideoTemplate3: React.FC = () => {
   );
 };
 
-// TEMPLATE 4: 2D VECTOR EXPLAINER
+// TEMPLATE 4: 2D VECTOR EXPLAINER + SUBTITLE OTOMATIS
 const VideoTemplate4: React.FC = () => {
+  const jedaTransisi = Math.round(0.5 * data.fps); // Jeda 0,5 detik antar adegan
   let offset = coverFrames;
+
   return (
     <>
       <Sequence from={0} durationInFrames={coverFrames}>
@@ -165,38 +167,51 @@ const VideoTemplate4: React.FC = () => {
           tagline={data.tagline}
           judul={data.cover.judul}
           subjudul={data.cover.subjudul}
+          narasi={data.cover.narasi}
         />
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
       {data.scenes.map((scene) => {
-        const durasi = Math.round(scene.durasiDetik * data.fps);
+        const durasiAudio = Math.round(scene.durasiDetik * data.fps);
+        const totalDurasiScene = durasiAudio + jedaTransisi;
         const fromFrame = offset;
-        offset += durasi;
+        offset += totalDurasiScene;
+
         const s = scene as {
           id: string;
           judul: string;
+          narasi?: string;
           poin?: string[];
           tataLetak?: 'baris' | 'siklus' | 'jembatan' | 'alur' | 'checklist' | 'peta_konsep';
           elemen?: ElemenVisual[];
         };
 
         return (
-          <Sequence key={s.id} from={fromFrame} durationInFrames={durasi}>
+          <Sequence key={s.id} from={fromFrame} durationInFrames={totalDurasiScene}>
             <ExplainerScene
               judul={s.judul}
               tataLetak={s.tataLetak}
               elemen={s.elemen}
               poin={s.poin}
+              narasi={s.narasi}
             />
-            <Audio src={staticFile(`audio/${s.id}.mp3`)} />
+            <Sequence from={jedaTransisi} durationInFrames={durasiAudio}>
+              <Audio src={staticFile(`audio/${s.id}.mp3`)} />
+            </Sequence>
           </Sequence>
         );
       })}
 
-      <Sequence from={offset} durationInFrames={outroFrames}>
-        <ExplainerOutro judul={data.outro.judul} pesan={data.outro.pesan} />
-        <Audio src={staticFile('audio/outro.mp3')} />
+      <Sequence from={offset} durationInFrames={outroFrames + jedaTransisi}>
+        <ExplainerOutro
+          judul={data.outro.judul}
+          pesan={data.outro.pesan}
+          narasi={data.outro.narasi}
+        />
+        <Sequence from={jedaTransisi} durationInFrames={outroFrames}>
+          <Audio src={staticFile('audio/outro.mp3')} />
+        </Sequence>
       </Sequence>
     </>
   );

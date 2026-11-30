@@ -10,16 +10,236 @@ import {
 } from 'remotion';
 import artikelData from './artikel.json';
 
-const tampilkanLogo = (artikelData as { tampilkanLogo?: boolean }).tampilkanLogo !== false;
+const configGlobal = artikelData as {
+  tampilkanLogo?: boolean;
+  tampilkanSubtitle?: boolean;
+};
+
+const tampilkanLogo = configGlobal.tampilkanLogo !== false;
+const tampilkanSubtitle = configGlobal.tampilkanSubtitle !== false;
 
 // ==========================================
-// 1. PUSTAKA IKON VEKTOR THICK-OUTLINE (GAYA EXPLAINER)
+// 1. KOMPONEN SUBTITLE OTOMATIS (AUTO-CAPTIONS)
+// ==========================================
+const SubtitleDinamis: React.FC<{ narasi?: string }> = ({ narasi }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames, width, height } = useVideoConfig();
+  const isVertical = height > width;
+
+  if (!tampilkanSubtitle || !narasi || narasi.trim().length === 0) {
+    return null;
+  }
+
+  // Pecah narasi menjadi potongan 6 kata agar nyaman dibaca sekilas
+  const kataList = narasi.trim().split(/\s+/);
+  const ukuranPotongan = isVertical ? 5 : 7;
+  const potonganList: string[] = [];
+
+  for (let i = 0; i < kataList.length; i += ukuranPotongan) {
+    potonganList.push(kataList.slice(i, i + ukuranPotongan).join(' '));
+  }
+
+  // Hitung durasi tiap potongan berdasarkan proporsi jumlah kata
+  const totalKata = kataList.length;
+  let frameAkumulasi = 0;
+  let teksAktif = potonganList[potonganList.length - 1];
+
+  for (const bagian of potonganList) {
+    const jumlahKataBagian = bagian.split(/\s+/).length;
+    const durasiBagian = Math.max(1, Math.round((jumlahKataBagian / totalKata) * durationInFrames));
+    if (frame >= frameAkumulasi && frame < frameAkumulasi + durasiBagian) {
+      teksAktif = bagian;
+      break;
+    }
+    frameAkumulasi += durasiBagian;
+  }
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        bottom: isVertical ? '84px' : '38px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: isVertical ? '90%' : '80%',
+        maxWidth: '1320px',
+        display: 'flex',
+        justifyContent: 'center',
+        zIndex: 20,
+        pointerEvents: 'none',
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: 'rgba(17, 24, 39, 0.9)',
+          color: '#FFFFFF',
+          border: '3px solid #FBBF24',
+          borderRadius: '16px',
+          padding: isVertical ? '14px 24px' : '12px 28px',
+          fontSize: isVertical ? '30px' : '28px',
+          fontWeight: 700,
+          lineHeight: 1.35,
+          textAlign: 'center',
+          boxShadow: '0 8px 20px rgba(0, 0, 0, 0.18)',
+        }}
+      >
+        {teksAktif}
+      </div>
+    </div>
+  );
+};
+
+// ==========================================
+// 2. PUSTAKA IKON VEKTOR THICK-OUTLINE (27 IKON)
 // ==========================================
 const IkonVektor: React.FC<{ nama: string; ukuran?: number }> = ({ nama, ukuran = 120 }) => {
   const stroke = '#111827';
   const sw = 4;
 
   switch (nama) {
+    // --- IKON BARU: EDUKASI SAMPAH & LINGKUNGAN ---
+    case 'daun_organik':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <path
+            d="M28 84C28 48 56 26 94 26C94 64 72 92 36 92C31 92 28 89 28 84Z"
+            fill="#4ADE80"
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+          <path d="M24 96C42 76 62 56 84 36" stroke={stroke} strokeWidth={sw} strokeLinecap="round" />
+          <path d="M52 68L68 68" stroke={stroke} strokeWidth={3.5} strokeLinecap="round" />
+          <path d="M64 54L64 38" stroke={stroke} strokeWidth={3.5} strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'botol_plastik':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <rect x="49" y="14" width="22" height="12" rx="3" fill="#2563EB" stroke={stroke} strokeWidth={sw} />
+          <path
+            d="M44 34L51 26H69L76 34V48L72 54V96C72 100 68 104 64 104H56C52 104 48 100 48 96V54L44 48V34Z"
+            fill="#BAE6FD"
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+          <rect x="48" y="60" width="24" height="22" fill="#38BDF8" stroke={stroke} strokeWidth={3} />
+          <path d="M55 71L60 66L65 71L60 76Z" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case 'baterai_b3':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <rect x="48" y="16" width="24" height="10" rx="3" fill="#94A3B8" stroke={stroke} strokeWidth={sw} />
+          <rect x="34" y="26" width="52" height="76" rx="8" fill="#F97316" stroke={stroke} strokeWidth={sw} />
+          <polygon points="60,42 42,76 78,76" fill="#FDE047" stroke={stroke} strokeWidth={3.5} strokeLinejoin="round" />
+          <line x1="60" y1="53" x2="60" y2="63" stroke={stroke} strokeWidth={4} strokeLinecap="round" />
+          <circle cx="60" cy="70" r="2.5" fill={stroke} />
+        </svg>
+      );
+
+    case 'tong_sampah':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <rect x="46" y="18" width="28" height="10" rx="4" fill="#FBBF24" stroke={stroke} strokeWidth={sw} />
+          <rect x="26" y="28" width="68" height="14" rx="5" fill="#16A34A" stroke={stroke} strokeWidth={sw} />
+          <path d="M32 42H88L82 102H38L32 42Z" fill="#22C55E" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <line x1="48" y1="56" x2="48" y2="88" stroke="#FFFFFF" strokeWidth={4.5} strokeLinecap="round" />
+          <line x1="60" y1="56" x2="60" y2="88" stroke="#FFFFFF" strokeWidth={4.5} strokeLinecap="round" />
+          <line x1="72" y1="56" x2="72" y2="88" stroke="#FFFFFF" strokeWidth={4.5} strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'bumi':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="42" fill="#38BDF8" stroke={stroke} strokeWidth={sw} />
+          <path
+            d="M32 44C40 36 52 40 50 52C48 62 34 64 28 56"
+            fill="#4ADE80"
+            stroke={stroke}
+            strokeWidth={3}
+          />
+          <path
+            d="M72 34C84 38 92 50 86 64C80 76 66 74 64 62C62 52 64 42 72 34Z"
+            fill="#4ADE80"
+            stroke={stroke}
+            strokeWidth={3}
+          />
+          <circle cx="48" cy="62" r="3.5" fill={stroke} />
+          <circle cx="72" cy="62" r="3.5" fill={stroke} />
+          <path d="M50 74C54 80 66 80 70 74" stroke={stroke} strokeWidth={4} strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'tetes_air':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <path
+            d="M60 20C60 20 28 56 28 76C28 93.7 42.3 106 60 106C77.7 106 92 93.7 92 76C92 56 60 20 60 20Z"
+            fill="#38BDF8"
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+          <path
+            d="M44 76C44 84 50 90 58 92"
+            stroke="#FFFFFF"
+            strokeWidth={4.5}
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case 'kotak_kardus':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <polygon points="60,20 100,38 60,56 20,38" fill="#FBBF24" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <polygon points="20,38 60,56 60,100 20,82" fill="#D97706" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <polygon points="100,38 60,56 60,100 100,82" fill="#F59E0B" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <line x1="40" y1="29" x2="80" y2="47" stroke={stroke} strokeWidth={3.5} />
+        </svg>
+      );
+
+    case 'kompos':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <path d="M22 96C26 74 42 64 60 64C78 64 94 74 98 96H22Z" fill="#92400E" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <line x1="60" y1="64" x2="60" y2="34" stroke="#16A34A" strokeWidth={5} strokeLinecap="round" />
+          <ellipse cx="46" cy="40" rx="14" ry="8" transform="rotate(-25 46 40)" fill="#4ADE80" stroke={stroke} strokeWidth={3.5} />
+          <ellipse cx="74" cy="34" rx="14" ry="8" transform="rotate(25 74 34)" fill="#4ADE80" stroke={stroke} strokeWidth={3.5} />
+        </svg>
+      );
+
+    case 'banjir':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <polygon points="60,22 28,46 92,46" fill="#F97316" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <rect x="36" y="46" width="48" height="32" fill="#FEF3C7" stroke={stroke} strokeWidth={sw} />
+          <path
+            d="M16 74C26 66 36 82 46 74C56 66 66 82 76 74C86 66 96 82 104 74V102H16V74Z"
+            fill="#0284C7"
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'botol_minum':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <rect x="46" y="16" width="28" height="14" rx="5" fill="#1E293B" stroke={stroke} strokeWidth={sw} />
+          <path d="M74 22H82C86 22 88 25 88 29V40" stroke={stroke} strokeWidth={4} strokeLinecap="round" />
+          <rect x="38" y="30" width="44" height="72" rx="12" fill="#22C55E" stroke={stroke} strokeWidth={sw} />
+          <rect x="38" y="54" width="44" height="22" fill="#FDE047" stroke={stroke} strokeWidth={3} />
+        </svg>
+      );
+
+    // --- IKON BAWAAN SEBELUMNYA ---
     case 'koin':
       return (
         <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
@@ -211,7 +431,7 @@ const IkonVektor: React.FC<{ nama: string; ukuran?: number }> = ({ nama, ukuran 
 };
 
 // ==========================================
-// 2. STRUKTUR DATA ADEGAN EXPLAINER
+// 3. STRUKTUR DATA ADEGAN EXPLAINER
 // ==========================================
 export interface ElemenVisual {
   ikon: string;
@@ -226,23 +446,26 @@ interface ExplainerSceneProps {
   tataLetak?: 'baris' | 'siklus' | 'jembatan' | 'alur' | 'checklist' | 'peta_konsep';
   elemen?: ElemenVisual[];
   poin?: string[];
+  narasi?: string;
 }
 
 // ==========================================
-// 3. COVER & OUTRO KHUSUS EXPLAINER BERSIH
+// 4. COVER EXPLAINER BERSIH
 // ==========================================
 export const ExplainerCover: React.FC<{
   brand: string;
   tagline: string;
   judul: string;
   subjudul: string;
-}> = ({ tagline, judul, subjudul }) => {
+  narasi?: string;
+}> = ({ tagline, judul, subjudul, narasi }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
 
   const pop = spring({ frame, fps, from: 0.85, to: 1, config: { damping: 12 } });
   const opacity = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const floatY = Math.sin(frame * 0.08) * 6;
 
   return (
     <AbsoluteFill
@@ -255,7 +478,7 @@ export const ExplainerCover: React.FC<{
         justifyContent: 'center',
         alignItems: 'center',
         textAlign: 'center',
-        padding: isVertical ? '80px 56px' : '60px 100px',
+        padding: isVertical ? '80px 56px 190px 56px' : '60px 100px 130px 100px',
       }}
     >
       <div style={{ opacity, transform: `scale(${pop})`, maxWidth: isVertical ? '900px' : '1360px' }}>
@@ -278,10 +501,18 @@ export const ExplainerCover: React.FC<{
           </div>
         )}
 
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '28px', marginBottom: '36px' }}>
-          <IkonVektor nama="dokumen" ukuran={isVertical ? 110 : 130} />
-          <IkonVektor nama="koin" ukuran={isVertical ? 110 : 130} />
-          <IkonVektor nama="timbangan" ukuran={isVertical ? 110 : 130} />
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '28px',
+            marginBottom: '36px',
+            transform: `translateY(${floatY}px)`,
+          }}
+        >
+          <IkonVektor nama="daun_organik" ukuran={isVertical ? 110 : 130} />
+          <IkonVektor nama="tong_sampah" ukuran={isVertical ? 110 : 130} />
+          <IkonVektor nama="bumi" ukuran={isVertical ? 110 : 130} />
         </div>
 
         <h1
@@ -317,7 +548,7 @@ export const ExplainerCover: React.FC<{
             border: '4px solid #111827',
             borderRadius: '14px',
             padding: '12px 32px',
-            fontSize: isVertical ? '26px' : '26px',
+            fontSize: '26px',
             fontWeight: 800,
             color: '#111827',
           }}
@@ -325,18 +556,21 @@ export const ExplainerCover: React.FC<{
           {tagline}
         </div>
       </div>
+
+      <SubtitleDinamis narasi={narasi} />
     </AbsoluteFill>
   );
 };
 
 // ==========================================
-// 4. ADEGAN UTAMA KINETIC EXPLAINER
+// 5. ADEGAN UTAMA KINETIC EXPLAINER
 // ==========================================
 export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
   judul,
   tataLetak = 'baris',
   elemen,
   poin = [],
+  narasi,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
@@ -360,22 +594,25 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
 
   const renderItemCard = (item: ElemenVisual, idx: number, customSize?: number) => {
     const startF = getAppearFrame(item, idx);
+    const localF = Math.max(0, frame - startF);
     const scale = spring({
-      frame: Math.max(0, frame - startF),
+      frame: localF,
       fps,
       from: 0,
       to: 1,
       config: { damping: 11, stiffness: 140 },
     });
     const isVisible = frame >= startF;
-    const ikonSize = customSize ?? (isVertical ? 120 : 145);
+    const ikonSize = customSize ?? (isVertical ? 115 : 140);
+    // Gerak mengambang halus setelah muncul
+    const floatY = isVisible ? Math.sin(localF * 0.08 + idx) * 5 : 0;
 
     return (
       <div
         key={idx}
         style={{
           opacity: isVisible ? 1 : 0,
-          transform: `scale(${isVisible ? scale : 0})`,
+          transform: `translateY(${floatY}px) scale(${isVisible ? scale : 0})`,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -426,7 +663,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
         <span
           style={{
             marginTop: '14px',
-            fontSize: isVertical ? '28px' : '30px',
+            fontSize: isVertical ? '27px' : '29px',
             fontWeight: 900,
             color: '#111827',
             textTransform: 'uppercase',
@@ -446,7 +683,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
         backgroundColor: '#FFFFFF',
         color: '#111827',
         fontFamily: 'system-ui, -apple-system, sans-serif',
-        padding: isVertical ? '70px 44px' : '44px 72px',
+        padding: isVertical ? '64px 44px 175px 44px' : '40px 72px 125px 72px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -481,7 +718,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
 
         <h1
           style={{
-            fontSize: isVertical ? '50px' : '62px',
+            fontSize: isVertical ? '48px' : '60px',
             fontWeight: 900,
             textTransform: 'uppercase',
             letterSpacing: '0.01em',
@@ -505,28 +742,28 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
         }}
       >
         {tataLetak === 'siklus' && !isVertical && (
-          <div style={{ position: 'relative', width: '1100px', height: '680px' }}>
-            <svg width="1100" height="680" viewBox="0 0 1100 680" style={{ position: 'absolute', inset: 0 }}>
-              <path d="M 380 120 Q 550 75 720 120" fill="none" stroke="#111827" strokeWidth="5" />
-              <path d="M 880 260 Q 920 360 880 450" fill="none" stroke="#111827" strokeWidth="5" />
-              <path d="M 700 560 Q 550 605 400 560" fill="none" stroke="#111827" strokeWidth="5" />
-              <path d="M 220 440 Q 180 350 220 260" fill="none" stroke="#111827" strokeWidth="5" />
+          <div style={{ position: 'relative', width: '1100px', height: '620px' }}>
+            <svg width="1100" height="620" viewBox="0 0 1100 620" style={{ position: 'absolute', inset: 0 }}>
+              <path d="M 380 110 Q 550 65 720 110" fill="none" stroke="#111827" strokeWidth="5" />
+              <path d="M 880 240 Q 920 330 880 420" fill="none" stroke="#111827" strokeWidth="5" />
+              <path d="M 700 510 Q 550 555 400 510" fill="none" stroke="#111827" strokeWidth="5" />
+              <path d="M 220 410 Q 180 320 220 230" fill="none" stroke="#111827" strokeWidth="5" />
             </svg>
 
-            <div style={{ position: 'absolute', left: '470px', top: '245px' }}>
-              {daftarElemen[0] && renderItemCard(daftarElemen[0], 0, 130)}
+            <div style={{ position: 'absolute', left: '470px', top: '215px' }}>
+              {daftarElemen[0] && renderItemCard(daftarElemen[0], 0, 125)}
             </div>
-            <div style={{ position: 'absolute', left: '120px', top: '65px' }}>
-              {daftarElemen[1] && renderItemCard(daftarElemen[1], 1, 125)}
+            <div style={{ position: 'absolute', left: '120px', top: '45px' }}>
+              {daftarElemen[1] && renderItemCard(daftarElemen[1], 1, 120)}
             </div>
-            <div style={{ position: 'absolute', right: '120px', top: '65px' }}>
-              {daftarElemen[2] && renderItemCard(daftarElemen[2], 2, 125)}
+            <div style={{ position: 'absolute', right: '120px', top: '45px' }}>
+              {daftarElemen[2] && renderItemCard(daftarElemen[2], 2, 120)}
             </div>
-            <div style={{ position: 'absolute', right: '120px', bottom: '40px' }}>
-              {daftarElemen[3] && renderItemCard(daftarElemen[3], 3, 125)}
+            <div style={{ position: 'absolute', right: '120px', bottom: '25px' }}>
+              {daftarElemen[3] && renderItemCard(daftarElemen[3], 3, 120)}
             </div>
-            <div style={{ position: 'absolute', left: '110px', bottom: '40px' }}>
-              {daftarElemen[4] && renderItemCard(daftarElemen[4], 4, 125)}
+            <div style={{ position: 'absolute', left: '110px', bottom: '25px' }}>
+              {daftarElemen[4] && renderItemCard(daftarElemen[4], 4, 120)}
             </div>
           </div>
         )}
@@ -539,14 +776,14 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
               alignItems: 'center',
               justifyContent: 'space-around',
               width: '100%',
-              gap: '32px',
+              gap: '28px',
             }}
           >
             {daftarElemen.map((item, idx) => (
               <React.Fragment key={idx}>
-                {renderItemCard(item, idx, isVertical ? 130 : 175)}
+                {renderItemCard(item, idx, isVertical ? 120 : 165)}
                 {idx < daftarElemen.length - 1 && (
-                  <div style={{ fontSize: '54px', fontWeight: 900, color: '#111827' }}>
+                  <div style={{ fontSize: '50px', fontWeight: 900, color: '#111827' }}>
                     {isVertical ? '↓' : '→'}
                   </div>
                 )}
@@ -562,17 +799,17 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
               flexDirection: isVertical ? 'column' : 'row',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: isVertical ? '40px' : '80px',
+              gap: isVertical ? '32px' : '72px',
               width: '100%',
             }}
           >
             <div
               style={{
-                width: isVertical ? '240px' : '270px',
+                width: isVertical ? '220px' : '260px',
                 backgroundColor: '#FDE68A',
                 border: '5px solid #111827',
                 borderRadius: '22px',
-                padding: '34px 24px 24px 24px',
+                padding: '30px 22px 22px 22px',
                 position: 'relative',
                 boxShadow: '0 10px 0 #111827',
               }}
@@ -583,8 +820,8 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
                   top: '-18px',
                   left: '50%',
                   transform: 'translateX(-50%)',
-                  width: '110px',
-                  height: '30px',
+                  width: '105px',
+                  height: '28px',
                   backgroundColor: '#94A3B8',
                   border: '4px solid #111827',
                   borderRadius: '8px',
@@ -595,10 +832,10 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
                   backgroundColor: '#FFFFFF',
                   border: '4px solid #111827',
                   borderRadius: '12px',
-                  padding: '16px',
+                  padding: '14px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '16px',
+                  gap: '14px',
                 }}
               >
                 {daftarElemen.map((item, idx) => {
@@ -607,14 +844,14 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
                     <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                       <div
                         style={{
-                          width: '32px',
-                          height: '32px',
+                          width: '30px',
+                          height: '30px',
                           borderRadius: '6px',
                           border: '3px solid #111827',
                           backgroundColor: aktif ? '#22C55E' : '#F1F5F9',
                           color: '#FFFFFF',
                           fontWeight: 900,
-                          fontSize: '20px',
+                          fontSize: '18px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -634,11 +871,11 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
                 display: 'flex',
                 flexWrap: 'wrap',
                 justifyContent: 'center',
-                gap: isVertical ? '28px' : '48px',
+                gap: isVertical ? '24px' : '44px',
                 maxWidth: '1150px',
               }}
             >
-              {daftarElemen.map((item, idx) => renderItemCard(item, idx, isVertical ? 110 : 145))}
+              {daftarElemen.map((item, idx) => renderItemCard(item, idx, isVertical ? 105 : 138))}
             </div>
           </div>
         )}
@@ -654,7 +891,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
               flexDirection: isVertical && tataLetak === 'alur' ? 'column' : 'row',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: isVertical ? '32px' : '54px',
+              gap: isVertical ? '28px' : '50px',
               width: '100%',
               maxWidth: '1680px',
             }}
@@ -666,7 +903,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
                   <div
                     style={{
                       opacity: frame >= getAppearFrame(daftarElemen[idx + 1], idx + 1) ? 1 : 0,
-                      fontSize: '48px',
+                      fontSize: '46px',
                       fontWeight: 900,
                       color: '#111827',
                     }}
@@ -680,8 +917,22 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
         )}
       </div>
 
-      {/* GARIS PROGRESS TIPIS DI BAWAH */}
-      <div style={{ width: '100%', height: '8px', backgroundColor: '#F1F5F9', borderRadius: '4px', overflow: 'hidden' }}>
+      {/* SUBTITLE OTOMATIS */}
+      <SubtitleDinamis narasi={narasi} />
+
+      {/* GARIS PROGRESS TIPIS DI PALING BAWAH */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '16px',
+          left: '44px',
+          right: '44px',
+          height: '8px',
+          backgroundColor: '#F1F5F9',
+          borderRadius: '4px',
+          overflow: 'hidden',
+        }}
+      >
         <div
           style={{
             width: `${interpolate(frame, [0, durationInFrames], [0, 100], { extrapolateRight: 'clamp' })}%`,
@@ -695,14 +946,19 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
 };
 
 // ==========================================
-// 5. OUTRO EXPLAINER BERSIH
+// 6. OUTRO EXPLAINER BERSIH
 // ==========================================
-export const ExplainerOutro: React.FC<{ judul: string; pesan: string }> = ({ judul, pesan }) => {
+export const ExplainerOutro: React.FC<{ judul: string; pesan: string; narasi?: string }> = ({
+  judul,
+  pesan,
+  narasi,
+}) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
 
   const scale = spring({ frame, fps, from: 0.9, to: 1, config: { damping: 12 } });
+  const floatY = Math.sin(frame * 0.08) * 6;
 
   return (
     <AbsoluteFill
@@ -715,12 +971,12 @@ export const ExplainerOutro: React.FC<{ judul: string; pesan: string }> = ({ jud
         justifyContent: 'center',
         alignItems: 'center',
         textAlign: 'center',
-        padding: isVertical ? '80px 56px' : '60px 100px',
+        padding: isVertical ? '80px 56px 190px 56px' : '60px 100px 130px 100px',
       }}
     >
       <div style={{ transform: `scale(${scale})`, maxWidth: '1250px' }}>
-        <div style={{ marginBottom: '28px' }}>
-          <IkonVektor nama="dokumen" ukuran={140} />
+        <div style={{ marginBottom: '28px', transform: `translateY(${floatY}px)` }}>
+          <IkonVektor nama="bumi" ukuran={150} />
         </div>
         <h1
           style={{
@@ -732,9 +988,7 @@ export const ExplainerOutro: React.FC<{ judul: string; pesan: string }> = ({ jud
         >
           {judul}
         </h1>
-        <p style={{ fontSize: isVertical ? '34px' : '34px', fontWeight: 600, color: '#374151', margin: '0 0 44px 0' }}>
-          {pesan}
-        </p>
+        <p style={{ fontSize: '34px', fontWeight: 600, color: '#374151', margin: '0 0 44px 0' }}>{pesan}</p>
         {tampilkanLogo && (
           <div style={{ width: '320px', height: '100px', margin: '0 auto', overflow: 'hidden' }}>
             <Img
@@ -744,6 +998,8 @@ export const ExplainerOutro: React.FC<{ judul: string; pesan: string }> = ({ jud
           </div>
         )}
       </div>
+
+      <SubtitleDinamis narasi={narasi} />
     </AbsoluteFill>
   );
 };
