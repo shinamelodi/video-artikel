@@ -1,16 +1,22 @@
 import React from 'react';
 import { Audio, Composition, Sequence, staticFile } from 'remotion';
+import data from './artikel.json';
 import { CoverScene, EduScene, OutroScene } from './Template1Infografis';
 import { WhiteboardCover, WhiteboardScene, WhiteboardOutro } from './Template2Whiteboard';
 import { VisualCover, VisualScene, VisualOutro } from './Template3Visual';
-import data from './artikel.json';
+import { ExplainerCover, ExplainerScene, ExplainerOutro, ElemenVisual } from './Template4Explainer';
 
-// VIDEO DENGAN TEMPLATE 1 (INFOGRAFIS BERSIH)
+const coverFrames = Math.round(data.cover.durasiDetik * data.fps);
+const outroFrames = Math.round(data.outro.durasiDetik * data.fps);
+const scenesFrames = data.scenes.reduce(
+  (acc, scene) => acc + Math.round(scene.durasiDetik * data.fps),
+  0
+);
+const totalFrames = coverFrames + scenesFrames + outroFrames;
+
+// TEMPLATE 1: INFOGRAFIS
 const VideoTemplate1: React.FC = () => {
-  const coverFrames = Math.round(data.cover.durasiDetik * data.fps);
-  const outroFrames = Math.round(data.outro.durasiDetik * data.fps);
-  let currentFrameOffset = coverFrames;
-
+  let offset = coverFrames;
   return (
     <>
       <Sequence from={0} durationInFrames={coverFrames}>
@@ -23,26 +29,25 @@ const VideoTemplate1: React.FC = () => {
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
-      {data.scenes.map((scene, index) => {
-        const durationInFrames = Math.round(scene.durasiDetik * data.fps);
-        const fromFrame = currentFrameOffset;
-        currentFrameOffset += durationInFrames;
-
+      {data.scenes.map((scene, idx) => {
+        const durasi = Math.round(scene.durasiDetik * data.fps);
+        const fromFrame = offset;
+        offset += durasi;
         return (
-          <Sequence key={scene.id} from={fromFrame} durationInFrames={durationInFrames}>
+          <Sequence key={scene.id} from={fromFrame} durationInFrames={durasi}>
             <EduScene
+              brand={data.brand}
+              nomor={idx + 1}
+              total={data.scenes.length}
               judul={scene.judul}
               poin={scene.poin}
-              nomorSlide={index + 1}
-              totalSlide={data.scenes.length}
-              brand={data.brand}
             />
             <Audio src={staticFile(`audio/${scene.id}.mp3`)} />
           </Sequence>
         );
       })}
 
-      <Sequence from={currentFrameOffset} durationInFrames={outroFrames}>
+      <Sequence from={offset} durationInFrames={outroFrames}>
         <OutroScene
           brand={data.brand}
           tagline={data.tagline}
@@ -55,12 +60,9 @@ const VideoTemplate1: React.FC = () => {
   );
 };
 
-// VIDEO DENGAN TEMPLATE 2 (WHITEBOARD SKETCH)
+// TEMPLATE 2: WHITEBOARD
 const VideoTemplate2: React.FC = () => {
-  const coverFrames = Math.round(data.cover.durasiDetik * data.fps);
-  const outroFrames = Math.round(data.outro.durasiDetik * data.fps);
-  let currentFrameOffset = coverFrames;
-
+  let offset = coverFrames;
   return (
     <>
       <Sequence from={0} durationInFrames={coverFrames}>
@@ -73,38 +75,40 @@ const VideoTemplate2: React.FC = () => {
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
-      {data.scenes.map((scene, index) => {
-        const durationInFrames = Math.round(scene.durasiDetik * data.fps);
-        const fromFrame = currentFrameOffset;
-        currentFrameOffset += durationInFrames;
-
+      {data.scenes.map((scene, idx) => {
+        const durasi = Math.round(scene.durasiDetik * data.fps);
+        const fromFrame = offset;
+        offset += durasi;
         return (
-          <Sequence key={scene.id} from={fromFrame} durationInFrames={durationInFrames}>
+          <Sequence key={scene.id} from={fromFrame} durationInFrames={durasi}>
             <WhiteboardScene
+              brand={data.brand}
+              nomor={idx + 1}
+              total={data.scenes.length}
               judul={scene.judul}
               poin={scene.poin}
-              nomorSlide={index + 1}
-              totalSlide={data.scenes.length}
             />
             <Audio src={staticFile(`audio/${scene.id}.mp3`)} />
           </Sequence>
         );
       })}
 
-      <Sequence from={currentFrameOffset} durationInFrames={outroFrames}>
-        <WhiteboardOutro judul={data.outro.judul} pesan={data.outro.pesan} />
+      <Sequence from={offset} durationInFrames={outroFrames}>
+        <WhiteboardOutro
+          brand={data.brand}
+          tagline={data.tagline}
+          judul={data.outro.judul}
+          pesan={data.outro.pesan}
+        />
         <Audio src={staticFile('audio/outro.mp3')} />
       </Sequence>
     </>
   );
 };
 
-// VIDEO DENGAN TEMPLATE 3 (VISUAL EXPLAINER SPLIT-SCREEN)
+// TEMPLATE 3: VISUAL / HYBRID
 const VideoTemplate3: React.FC = () => {
-  const coverFrames = Math.round(data.cover.durasiDetik * data.fps);
-  const outroFrames = Math.round(data.outro.durasiDetik * data.fps);
-  let currentFrameOffset = coverFrames;
-
+  let offset = coverFrames;
   return (
     <>
       <Sequence from={0} durationInFrames={coverFrames}>
@@ -113,32 +117,85 @@ const VideoTemplate3: React.FC = () => {
           tagline={data.tagline}
           judul={data.cover.judul}
           subjudul={data.cover.subjudul}
-          gambarCover={(data.cover as { gambar?: string }).gambar}
         />
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
-      {data.scenes.map((scene, index) => {
-        const durationInFrames = Math.round(scene.durasiDetik * data.fps);
-        const fromFrame = currentFrameOffset;
-        currentFrameOffset += durationInFrames;
-
+      {data.scenes.map((scene, idx) => {
+        const durasi = Math.round(scene.durasiDetik * data.fps);
+        const fromFrame = offset;
+        offset += durasi;
+        const gambar = (scene as { gambar?: string }).gambar;
         return (
-          <Sequence key={scene.id} from={fromFrame} durationInFrames={durationInFrames}>
+          <Sequence key={scene.id} from={fromFrame} durationInFrames={durasi}>
             <VisualScene
+              brand={data.brand}
+              nomor={idx + 1}
+              total={data.scenes.length}
               judul={scene.judul}
               poin={scene.poin}
-              nomorSlide={index + 1}
-              totalSlide={data.scenes.length}
-              gambar={(scene as { gambar?: string }).gambar}
+              gambar={gambar}
             />
             <Audio src={staticFile(`audio/${scene.id}.mp3`)} />
           </Sequence>
         );
       })}
 
-      <Sequence from={currentFrameOffset} durationInFrames={outroFrames}>
-        <VisualOutro judul={data.outro.judul} pesan={data.outro.pesan} />
+      <Sequence from={offset} durationInFrames={outroFrames}>
+        <VisualOutro
+          brand={data.brand}
+          tagline={data.tagline}
+          judul={data.outro.judul}
+          pesan={data.outro.pesan}
+        />
+        <Audio src={staticFile('audio/outro.mp3')} />
+      </Sequence>
+    </>
+  );
+};
+
+// TEMPLATE 4: 2D VECTOR EXPLAINER
+const VideoTemplate4: React.FC = () => {
+  let offset = coverFrames;
+  return (
+    <>
+      <Sequence from={0} durationInFrames={coverFrames}>
+        <ExplainerCover
+          brand={data.brand}
+          tagline={data.tagline}
+          judul={data.cover.judul}
+          subjudul={data.cover.subjudul}
+        />
+        <Audio src={staticFile('audio/cover.mp3')} />
+      </Sequence>
+
+      {data.scenes.map((scene) => {
+        const durasi = Math.round(scene.durasiDetik * data.fps);
+        const fromFrame = offset;
+        offset += durasi;
+        const s = scene as {
+          id: string;
+          judul: string;
+          poin?: string[];
+          tataLetak?: 'baris' | 'siklus' | 'jembatan' | 'alur' | 'checklist' | 'peta_konsep';
+          elemen?: ElemenVisual[];
+        };
+
+        return (
+          <Sequence key={s.id} from={fromFrame} durationInFrames={durasi}>
+            <ExplainerScene
+              judul={s.judul}
+              tataLetak={s.tataLetak}
+              elemen={s.elemen}
+              poin={s.poin}
+            />
+            <Audio src={staticFile(`audio/${s.id}.mp3`)} />
+          </Sequence>
+        );
+      })}
+
+      <Sequence from={offset} durationInFrames={outroFrames}>
+        <ExplainerOutro judul={data.outro.judul} pesan={data.outro.pesan} />
         <Audio src={staticFile('audio/outro.mp3')} />
       </Sequence>
     </>
@@ -146,17 +203,8 @@ const VideoTemplate3: React.FC = () => {
 };
 
 export const RemotionRoot: React.FC = () => {
-  const coverFrames = Math.round(data.cover.durasiDetik * data.fps);
-  const scenesFrames = data.scenes.reduce(
-    (acc, item) => acc + Math.round(item.durasiDetik * data.fps),
-    0
-  );
-  const outroFrames = Math.round(data.outro.durasiDetik * data.fps);
-  const totalFrames = coverFrames + scenesFrames + outroFrames;
-
   return (
     <>
-      {/* TEMPLATE 1: INFOGRAFIS BERSIH */}
       <Composition
         id="T1-Infografis-Landscape"
         component={VideoTemplate1}
@@ -174,7 +222,6 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
 
-      {/* TEMPLATE 2: WHITEBOARD SKETCH */}
       <Composition
         id="T2-Whiteboard-Landscape"
         component={VideoTemplate2}
@@ -192,7 +239,6 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
 
-      {/* TEMPLATE 3: VISUAL EXPLAINER */}
       <Composition
         id="T3-Visual-Landscape"
         component={VideoTemplate3}
@@ -204,6 +250,23 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="T3-Visual-Vertikal"
         component={VideoTemplate3}
+        durationInFrames={totalFrames}
+        fps={data.fps}
+        width={1080}
+        height={1920}
+      />
+
+      <Composition
+        id="T4-Explainer-Landscape"
+        component={VideoTemplate4}
+        durationInFrames={totalFrames}
+        fps={data.fps}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="T4-Explainer-Vertikal"
+        component={VideoTemplate4}
         durationInFrames={totalFrames}
         fps={data.fps}
         width={1080}
