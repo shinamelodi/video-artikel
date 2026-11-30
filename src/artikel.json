@@ -9,7 +9,7 @@
     "judul": "TAHAPAN PENGADAAN BARANG/JASA PEMERINTAH",
     "subjudul": "Memahami Aturan, Memudahkan Pengadaan.",
     "narasi": "Selamat datang di Sobat Pengadaan. Kali ini kita akan membahas TAHAPAN PENGADAAN BARANG/JASA PEMERINTAH. Memahami Aturan, Memudahkan Pengadaan..",
-    "durasiDetik": 8.5
+    "durasiDetik": 11.8
   },
   "scenes": [
     {
@@ -45,7 +45,7 @@
         "Menghitung anggaran yang tersedia"
       ],
       "narasi": "Bayangkan Anda sedang membangun rumah. Anda tidak akan langsung memesan semen dan bata tanpa terlebih dahulu:. Merencanakan berapa kamar yang dibutuhkan. Menghitung anggaran yang tersedia.",
-      "durasiDetik": 11.4
+      "durasiDetik": 13.4
     },
     {
       "id": "scene-2",
@@ -80,7 +80,7 @@
         "12 Tahun 2021 — Perubahan Pertama atas Perpres 16/2018"
       ],
       "narasi": "Perpres No. 16 Tahun 2018 — Pengadaan Barang/Jasa Pemerintah (aturan pokok). Perpres No. 12 Tahun 2021 — Perubahan Pertama atas Perpres 16/2018.",
-      "durasiDetik": 10
+      "durasiDetik": 17.3
     },
     {
       "id": "scene-3",
@@ -97,7 +97,7 @@
         "Secara umum, Pengadaan Barang/Jasa Pemerintah dimulai dari perencanaan, persiapan pengadaan, melakukan pengadaan (melalui swakelola atau pemilihan penyedia), pelaksanaan kontrak, dan serah terima barang/jasa"
       ],
       "narasi": "Secara umum, Pengadaan Barang/Jasa Pemerintah dimulai dari perencanaan, persiapan pengadaan, melakukan pengadaan (melalui swakelola atau pemilihan penyedia), pelaksanaan kontrak, dan serah terima barang/jasa.",
-      "durasiDetik": 10.5
+      "durasiDetik": 13.7
     },
     {
       "id": "scene-4",
@@ -133,7 +133,7 @@
         "Identifikasi Kebutuhan Menentukan apa yang benar-benar dibutuhkan sesuai Rencana Kerja Anggaran"
       ],
       "narasi": "Tahap ini adalah fondasi seluruh proses PBJ. Jika perencanaan buruk, maka seluruh proses selanjutnya akan bermasalah. Apa yang dilakukan. Identifikasi Kebutuhan Menentukan apa yang benar-benar dibutuhkan sesuai Rencana Kerja Anggaran.",
-      "durasiDetik": 13.6
+      "durasiDetik": 17.6
     },
     {
       "id": "scene-5",
@@ -168,7 +168,7 @@
         "Penetapan Tim/Pokja Menetapkan Pokja Pemilihan atau Pejabat Pengadaan"
       ],
       "narasi": "Kapan dimulai. Persiapan pengadaan dapat dilaksanakan setelah RKA-K/L disetujui oleh DPR atau RKA Perangkat Daerah disetujui oleh DPRD. Apa yang dilakukan. Penetapan Tim/Pokja Menetapkan Pokja Pemilihan atau Pejabat Pengadaan.",
-      "durasiDetik": 13.2
+      "durasiDetik": 18.3
     },
     {
       "id": "scene-6",
@@ -191,7 +191,7 @@
         "Ada dua cara pelaksanaan pengadaan:"
       ],
       "narasi": "Ini adalah tahap yang paling dikenal oleh penyedia. Ada dua cara pelaksanaan pengadaan:.",
-      "durasiDetik": 8
+      "durasiDetik": 6.9
     },
     {
       "id": "scene-7",
@@ -226,7 +226,7 @@
         "Prosedur Swakelola:"
       ],
       "narasi": "Pengadaan Barang/Jasa melalui swakelola adalah cara memperoleh barang/jasa yang dikerjakan sendiri oleh Kementerian/Lembaga/Perangkat Daerah, Kementerian/Lembaga/Perangkat Daerah lain, organisasi kemasyarakatan, atau kelompok masyarakat. Tipe Swakelola:. Tipe I — Pelaksana: K/L/PD sendiri — Tim ditetapkan oleh: PA/KPA Tipe II — Pelaksana: K/L/PD lain — Tim ditetapkan oleh: Pimpinan K/L/PD pelaksana Tipe III — Pelaksana: Organisasi Kemasyarakatan — Tim ditetapkan oleh: Penanggung jawab ormas Tipe IV — Pelaksana: Kelompok Masyarakat — Tim ditetapkan oleh: Penanggung jawab pokmas. Prosedur Swakelola:.",
-      "durasiDetik": 34.5
+      "durasiDetik": 62.1
     },
     {
       "id": "scene-8",
@@ -261,7 +261,7 @@
         "Perencanaan Pemilihan Penyedia"
       ],
       "narasi": "Pengadaan Barang/Jasa melalui penyedia adalah cara memperoleh barang/jasa yang disediakan oleh Pelaku Usaha. Proses Pemilihan Penyedia:. Persiapan Pemilihan Penyedia. Perencanaan Pemilihan Penyedia.",
-      "durasiDetik": 10
+      "durasiDetik": 15.1
     },
     {
       "id": "scene-9",
@@ -296,7 +296,7 @@
         "Barang/Jasa Lainnya: ≤ Rp200 juta"
       ],
       "narasi": "Tender — Untuk nilai besar & kompleks (> Rp200 juta). Seleksi — Untuk jasa konsultansi. Pengadaan Langsung — Untuk nilai kecil:. Barang/Jasa Lainnya: ≤ Rp200 juta.",
-      "durasiDetik": 11.8
+      "durasiDetik": 16
     },
     {
       "id": "scene-10",
@@ -313,7 +313,7 @@
         "E-PURCHASING: METODE DAN MINI KOMPETISI"
       ],
       "narasi": "E-PURCHASING: METODE DAN MINI KOMPETISI.",
-      "durasiDetik": 8
+      "durasiDetik": 3.8
     },
     {
       "id": "scene-11",
@@ -349,7 +349,7 @@
         "Lebih efisien/efektif dengan metode lain"
       ],
       "narasi": "Kewajiban E-Purchasing: E-Purchasing WAJIB dilakukan jika barang/jasa yang dibutuhkan tersedia dalam Katalog Elektronik. Pengecualian diberikan jika:. Tidak dapat memenuhi kebutuhan (volume, spesifikasi, waktu, lokasi, layanan), atau. Lebih efisien/efektif dengan metode lain.",
-      "durasiDetik": 14.1
+      "durasiDetik": 21.7
     },
     {
       "id": "scene-12",
@@ -384,13 +384,13 @@
         "Rp200 juta (harga tetap) → PPK"
       ],
       "narasi": "Pembelian Langsung:. ≤ Rp50 juta (kategori tertentu/Toko Daring) → Pejabat Pengadaan. ≤ Rp200 juta (harga tetap) → Pejabat Pengadaan. Rp200 juta (harga tetap) → PPK.",
-      "durasiDetik": 11.4
+      "durasiDetik": 19.2
     }
   ],
   "outro": {
     "judul": "TERIMA KASIH — SOBAT PENGADAAN",
     "pesan": "Memahami Aturan, Memudahkan Pengadaan. Simpan & bagikan panduan ringkas ini!",
     "narasi": "Terima kasih telah menyimak bersama Sobat Pengadaan. Memahami aturan, memudahkan pengadaan. Sampai jumpa di pembahasan berikutnya!",
-    "durasiDetik": 8.5
+    "durasiDetik": 10.5
   }
 }

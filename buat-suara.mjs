@@ -1,5 +1,6 @@
 ﻿import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
@@ -8,7 +9,16 @@ const suara = artikel.suara || 'id-ID-ArdiNeural';
 
 fs.mkdirSync('./public/audio', { recursive: true });
 
-// Hapus hanya file scene berlebih jika artikel baru punya scene lebih sedikit dari sebelumnya
+const cachePath = './public/audio/.cache-suara.json';
+let cacheSuara = {};
+if (fs.existsSync(cachePath)) {
+  try {
+    cacheSuara = JSON.parse(fs.readFileSync(cachePath, 'utf-8'));
+  } catch {
+    cacheSuara = {};
+  }
+}
+
 const jumlahScene = artikel.scenes.length;
 for (const fileLama of fs.readdirSync('./public/audio')) {
   const cocok = fileLama.match(/^scene-(\d+)\.mp3$/);
@@ -68,54 +78,113 @@ function rapikanTeksUntukSuara(teks) {
     .replace(/(\d+)\/(\d{4})/g, 'nomor $1 tahun $2')
     .replace(/≤\s*Rp\s*/gi, 'maksimal ')
     .replace(/≥\s*Rp\s*/gi, 'minimal ')
+    .replace(/>\s*Rp\s*/gi, 'di atas ')
+    .replace(/<\s*Rp\s*/gi, 'di bawah ')
+    .replace(/≤/g, 'maksimal ')
+    .replace(/≥/g, 'minimal ')
+    .replace(/>/g, ' lebih dari ')
+    .replace(/</g, ' kurang dari ')
+    .replace(/&/g, ' dan ')
+    .replace(/\+/g, ' ditambah ')
+    .replace(/→/g, ', kemudian ')
+    .replace(/\[\s*\]/g, '')
     .replace(/(\d+)\+/g, '$1 atau lebih')
-    .replace(/\//g, ' atau ');
+    .replace(/\//g, ' atau ')
+    .replace(/[—–]/g, ', ')
+    .replace(/[^\w\s.,!?()-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function pecahKalimatPendek(teks) {
+  const kalimatList = teks
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => /[a-zA-Z0-9]/.test(s));
+
+  const hasil = [];
+  for (const kal of kalimatList) {
+    if (kal.length <= 200) {
+      hasil.push(kal);
+    } else {
+      const sub = kal
+        .split(/,\s+/)
+        .map((s) => s.trim())
+        .filter((s) => /[a-zA-Z0-9]/.test(s));
+      hasil.push(...sub);
+    }
+  }
+  return hasil.length > 0 ? hasil : [teks];
 }
 
 const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function buatAudioDenganRetry(teksAsli, fileTujuan, label) {
-  const teksSuara = rapikanTeksUntukSuara(teksAsli);
-  const fileSementara = `${fileTujuan}.tmp.mp3`;
-
+async function sintesisSatuPotongan(teksPotongan, label) {
   for (let percobaan = 1; percobaan <= 5; percobaan++) {
     try {
-      console.log(`🎙️ Membuat suara ${label}${percobaan > 1 ? ` (percobaan ${percobaan}/5)` : ''}...`);
       const tts = new MsEdgeTTS();
       await tts.setMetadata(suara, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-      const { audioStream } = tts.toStream(teksSuara);
+      const { audioStream } = tts.toStream(teksPotongan);
 
+      const chunks = [];
       await new Promise((resolve, reject) => {
-        const writeStream = fs.createWriteStream(fileSementara);
-        audioStream.pipe(writeStream);
+        audioStream.on('data', (chunk) => chunks.push(chunk));
         audioStream.on('error', reject);
-        writeStream.on('error', reject);
-        writeStream.on('finish', resolve);
+        audioStream.on('end', resolve);
       });
 
-      const ukuran = fs.existsSync(fileSementara) ? fs.statSync(fileSementara).size : 0;
-      if (ukuran > 1024) {
-        fs.renameSync(fileSementara, fileTujuan);
-        const durasiAkurat = ukurDurasiAsli(fileTujuan);
-        console.log(`   ⏱️ Durasi asli ${label}: ${durasiAkurat} detik`);
-        await jeda(800);
-        return durasiAkurat;
+      const buffer = Buffer.concat(chunks);
+      if (buffer.length > 512) {
+        return buffer;
       }
-      throw new Error('File audio kosong.');
+      throw new Error('Buffer audio terlalu kecil.');
     } catch (err) {
-      if (fs.existsSync(fileSementara)) fs.unlinkSync(fileSementara);
       if (percobaan === 5) {
-        throw new Error(`Gagal membuat audio ${label} setelah 5 kali percobaan: ${err.message}`);
+        throw new Error(`Gagal pada ${label} ("${teksPotongan}"): ${err.message}`);
       }
+      console.log(`   ↻ Mengulang ${label} (percobaan ${percobaan + 1}/5)...`);
       await jeda(1500 * percobaan);
     }
   }
 }
 
+async function buatAudioStabil(teksAsli, fileTujuan, label) {
+  const teksSuara = rapikanTeksUntukSuara(teksAsli);
+  const hash = crypto.createHash('md5').update(`${suara}:${teksSuara}`).digest('hex');
+
+  if (cacheSuara[fileTujuan] === hash && fs.existsSync(fileTujuan) && fs.statSync(fileTujuan).size > 1024) {
+    const durasiCache = ukurDurasiAsli(fileTujuan);
+    console.log(`⚡ Melewati ${label} (sudah tersimpan, ${durasiCache} detik)`);
+    return durasiCache;
+  }
+
+  console.log(`🎙️ Membuat suara ${label}...`);
+  const potonganList = pecahKalimatPendek(teksSuara);
+  const gabunganBuffer = [];
+
+  for (let idx = 0; idx < potonganList.length; idx++) {
+    const buf = await sintesisSatuPotongan(potonganList[idx], `${label} bagian ${idx + 1}/${potonganList.length}`);
+    gabunganBuffer.push(buf);
+    await jeda(500);
+  }
+
+  const fileSementara = `${fileTujuan}.tmp.mp3`;
+  fs.writeFileSync(fileSementara, Buffer.concat(gabunganBuffer));
+  fs.renameSync(fileSementara, fileTujuan);
+
+  cacheSuara[fileTujuan] = hash;
+  fs.writeFileSync(cachePath, JSON.stringify(cacheSuara, null, 2), 'utf-8');
+
+  const durasiAkurat = ukurDurasiAsli(fileTujuan);
+  console.log(`   ⏱️ Durasi asli ${label}: ${durasiAkurat} detik`);
+  await jeda(800);
+  return durasiAkurat;
+}
+
 async function jalankan() {
   console.log(`📋 Terdeteksi ${jumlahScene} scene di src/artikel.json.`);
 
-  artikel.cover.durasiDetik = await buatAudioDenganRetry(
+  artikel.cover.durasiDetik = await buatAudioStabil(
     artikel.cover.narasi,
     './public/audio/cover.mp3',
     'Cover'
@@ -123,21 +192,21 @@ async function jalankan() {
 
   for (let i = 0; i < artikel.scenes.length; i++) {
     const s = artikel.scenes[i];
-    s.durasiDetik = await buatAudioDenganRetry(
+    s.durasiDetik = await buatAudioStabil(
       s.narasi,
       `./public/audio/${s.id}.mp3`,
       `${s.id} (${i + 1}/${jumlahScene})`
     );
   }
 
-  artikel.outro.durasiDetik = await buatAudioDenganRetry(
+  artikel.outro.durasiDetik = await buatAudioStabil(
     artikel.outro.narasi,
     './public/audio/outro.mp3',
     'Outro'
   );
 
   fs.writeFileSync('./src/artikel.json', JSON.stringify(artikel, null, 2), 'utf-8');
-  console.log('✅ Seluruh audio (Cover, 10 Scene, Outro) selesai & tersinkronisasi!');
+  console.log('✅ Seluruh audio selesai & tersinkronisasi!');
 }
 
 jalankan();
