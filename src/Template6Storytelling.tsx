@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import {
   AbsoluteFill,
+  Html5Video,
   Img,
-  OffthreadVideo,
   interpolate,
   spring,
   staticFile,
@@ -88,10 +88,14 @@ const SubtitleStory: React.FC<{ narasi?: string; timings?: SubtitleTiming[] }> =
 // ==========================================
 const PanggungCerita2D: React.FC<{
   tipe: TipeAdeganCerita;
+  judul: string;
   poin: string[];
-}> = ({ tipe, poin }) => {
+}> = ({ tipe, judul, poin }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const isTopikPBJ = /\b(pbj|pbjp|pengadaan|perpres|lkpp|tender|katalog|apbn|apbd)\b/i.test(
+    `${judul} ${poin.join(' ')}`
+  );
 
   // Gerakan kamera & karakter halus
   const panLatar = interpolate(frame, [0, durationInFrames], [-14, 14], { extrapolateRight: 'clamp' });
@@ -164,29 +168,35 @@ const PanggungCerita2D: React.FC<{
         <polygon points="356,310 456,310 480,240 380,240" fill="#38BDF8" opacity={cahayaLayar} />
         <rect x="315" y="310" width="155" height="10" rx="5" fill="#94A3B8" stroke={palet.navy} strokeWidth="4" />
 
-        {/* Gelembung Pikiran: "APA ITU PBJP?" */}
+        {/* Gelembung Pikiran */}
         <g transform={`translate(455, 118) scale(${tandaTanyaScale})`}>
           <rect x="-115" y="-56" width="230" height="92" rx="22" fill="#FFFFFF" stroke={palet.navy} strokeWidth="5" />
           <circle cx="-85" cy="52" r="10" fill="#FFFFFF" stroke={palet.navy} strokeWidth="4" />
           <circle cx="-105" cy="70" r="6" fill="#FFFFFF" stroke={palet.navy} strokeWidth="3" />
           <text x="0" y="-16" textAnchor="middle" fontSize="22" fontWeight="900" fill={palet.navy}>
-            APA ITU PBJ
+            {isTopikPBJ ? 'APA ITU PBJ' : 'APA INTI'}
           </text>
           <text x="0" y="14" textAnchor="middle" fontSize="20" fontWeight="800" fill={palet.teal}>
-            PEMERINTAH?
+            {isTopikPBJ ? 'PEMERINTAH?' : 'MATERI INI?'}
           </text>
         </g>
       </svg>
     );
   }
 
-  // ADEGAN 2: KENAPA PERLU MENGETAHUI PBJ (3 PILAR PERAN)
+  // ADEGAN 2: KENAPA PERLU MENGETAHUI MATERI (3 PILAR PERAN)
   if (tipe === 'urgensi') {
-    const pilarData = [
-      { label: 'APARATUR / PPK', sub: 'Kelola Anggaran Negara', warna: palet.navy, teks: '#FFFFFF' },
-      { label: 'PELAKU USAHA', sub: 'Peluang Pasar Resmi', warna: palet.teal, teks: '#FFFFFF' },
-      { label: 'MASYARAKAT', sub: 'Kawal Layanan Publik', warna: palet.emas, teks: palet.navy },
-    ];
+    const pilarData = isTopikPBJ
+      ? [
+          { label: 'APARATUR / PPK', sub: 'Kelola Anggaran Negara', warna: palet.navy, teks: '#FFFFFF' },
+          { label: 'PELAKU USAHA', sub: 'Peluang Pasar Resmi', warna: palet.teal, teks: '#FFFFFF' },
+          { label: 'MASYARAKAT', sub: 'Kawal Layanan Publik', warna: palet.emas, teks: palet.navy },
+        ]
+      : [
+          { label: 'PEMAHAMAN', sub: 'Kenali Konsep Dasar', warna: palet.navy, teks: '#FFFFFF' },
+          { label: 'PENERAPAN', sub: 'Praktik Secara Tepat', warna: palet.teal, teks: '#FFFFFF' },
+          { label: 'DAMPAK NYATA', sub: 'Hasil Lebih Optimal', warna: palet.emas, teks: palet.navy },
+        ];
 
     return (
       <svg width="100%" height="100%" viewBox="0 0 640 460" style={{ transform: `scale(${muncul})` }}>
@@ -199,7 +209,7 @@ const PanggungCerita2D: React.FC<{
           </text>
         </g>
         <text x="320" y="142" textAnchor="middle" fontSize="23" fontWeight="900" fill={palet.navy}>
-          MENGAPA HARUS PAHAM PBJ?
+          {isTopikPBJ ? 'MENGAPA HARUS PAHAM PBJ?' : 'MENGAPA PENTING DIPAHAMI?'}
         </text>
 
         {/* 3 Kartu Karakter Peran */}
@@ -242,7 +252,7 @@ const PanggungCerita2D: React.FC<{
           <rect x="16" y="20" width="294" height="420" rx="22" fill={palet.hijauMuda} stroke={palet.hijau} strokeWidth="5" />
           <rect x="36" y="38" width="254" height="44" rx="12" fill={palet.hijau} />
           <text x="163" y="66" textAnchor="middle" fontSize="19" fontWeight="900" fill="#FFFFFF">
-            ✓ MANFAAT PAHAM PBJ
+            {isTopikPBJ ? '✓ MANFAAT PAHAM PBJ' : '✓ JIKA DITERAPKAN BENAR'}
           </text>
 
           {/* Karakter Percaya Diri */}
@@ -253,7 +263,10 @@ const PanggungCerita2D: React.FC<{
           </g>
 
           {/* 3 Poin Manfaat Singkat */}
-          {['Proses Tepat & Transparan', 'Peluang Tender & Katalog', 'Aman dari Temuan Audit'].map((t, i) => (
+          {(isTopikPBJ
+            ? ['Proses Tepat & Transparan', 'Peluang Tender & Katalog', 'Aman dari Temuan Audit']
+            : ['Langkah Terarah & Jelas', 'Hasil Lebih Maksimal', 'Minim Kesalahan Prosedur']
+          ).map((t, i) => (
             <g key={i} transform={`translate(34, ${254 + i * 56})`}>
               <rect width="258" height="44" rx="10" fill="#FFFFFF" stroke={palet.hijau} strokeWidth="3" />
               <text x="16" y="28" fontSize="16" fontWeight="800" fill={palet.teksUtama}>
@@ -282,7 +295,10 @@ const PanggungCerita2D: React.FC<{
           </g>
 
           {/* 3 Poin Konsekuensi */}
-          {['Gugur Administrasi Tender', 'Salah Prosedur & Batal', 'Risiko Sanksi & Hukum'].map((t, i) => (
+          {(isTopikPBJ
+            ? ['Gugur Administrasi Tender', 'Salah Prosedur & Batal', 'Risiko Sanksi & Hukum']
+            : ['Bingung Saat Pelaksanaan', 'Salah Langkah & Tertunda', 'Hasil Tidak Sesuai Target']
+          ).map((t, i) => (
             <g key={i} transform={`translate(348, ${254 + i * 56})`}>
               <rect width="258" height="44" rx="10" fill="#FFFFFF" stroke={palet.merah} strokeWidth="3" />
               <text x="16" y="28" fontSize="16" fontWeight="800" fill={palet.teksUtama}>
@@ -295,29 +311,36 @@ const PanggungCerita2D: React.FC<{
     );
   }
 
-  // ADEGAN 4 & 5: DEFINISI UMUM PBJP MENGACU ARTIKEL 1 & SIKLUSNYA
-  const tahap = [
-    { judul: '1. IDENTIFIKASI', ket: 'Kebutuhan K/L/PD' },
-    { judul: '2. PERENCANAAN', ket: 'Anggaran APBN/APBD' },
-    { judul: '3. PEMILIHAN', ket: 'Swakelola / Penyedia' },
-    { judul: '4. SERAH TERIMA', ket: 'Hasil Pekerjaan Sah' },
-  ];
+  // ADEGAN 4 & 5: DEFINISI UMUM & SIKLUSNYA
+  const tahap = isTopikPBJ
+    ? [
+        { judul: '1. IDENTIFIKASI', ket: 'Kebutuhan K/L/PD' },
+        { judul: '2. PERENCANAAN', ket: 'Anggaran APBN/APBD' },
+        { judul: '3. PEMILIHAN', ket: 'Swakelola / Penyedia' },
+        { judul: '4. SERAH TERIMA', ket: 'Hasil Pekerjaan Sah' },
+      ]
+    : [
+        { judul: '1. KENALI', ket: 'Masalah & Tujuan' },
+        { judul: '2. RENCANAKAN', ket: 'Langkah & Sumber' },
+        { judul: '3. JALANKAN', ket: 'Proses Sesuai Aturan' },
+        { judul: '4. EVALUASI', ket: 'Hasil & Perbaikan' },
+      ];
   const progressGaris = interpolate(frame, [10, 55], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <svg width="100%" height="100%" viewBox="0 0 640 460" style={{ transform: `scale(${muncul})` }}>
       <rect width="640" height="460" fill="#F8FAFC" />
-      {/* Kartu Inti Definisi PBJP */}
+      {/* Kartu Inti Definisi */}
       <g transform={`translate(44, ${26 + apungIkon * 0.3})`}>
         <rect width="552" height="150" rx="22" fill={palet.navy} stroke={palet.emas} strokeWidth="5" />
         <text x="276" y="46" textAnchor="middle" fontSize="20" fontWeight="900" fill={palet.emas}>
-          DEFINISI UMUM PBJ PEMERINTAH
+          {isTopikPBJ ? 'DEFINISI UMUM PBJ PEMERINTAH' : 'GAMBARAN UMUM MATERI'}
         </text>
         <text x="276" y="82" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FFFFFF">
-          Kegiatan pengadaan barang/jasa oleh K/L/PD
+          {isTopikPBJ ? 'Kegiatan pengadaan barang/jasa oleh K/L/PD' : judul.slice(0, 42)}
         </text>
         <text x="276" y="110" textAnchor="middle" fontSize="19" fontWeight="700" fill="#CBD5E1">
-          yang dibiayai oleh APBN maupun APBD
+          {isTopikPBJ ? 'yang dibiayai oleh APBN maupun APBD' : 'Alur terstruktur dari awal hingga hasil akhir'}
         </text>
         <rect x="156" y="124" width="240" height="36" rx="18" fill={palet.teal} stroke="#FFFFFF" strokeWidth="3" />
         <text x="276" y="148" textAnchor="middle" fontSize="16" fontWeight="900" fill="#FFFFFF">
@@ -360,7 +383,9 @@ const PanggungCerita2D: React.FC<{
       {/* Catatan Poin Tambahan dari JSON jika ada */}
       {poin[0] && (
         <text x="320" y="428" textAnchor="middle" fontSize="16" fontWeight="800" fill={palet.teal}>
-          Mencakup Barang • Pekerjaan Konstruksi • Jasa Konsultansi • Jasa Lainnya
+          {isTopikPBJ
+            ? 'Mencakup Barang • Pekerjaan Konstruksi • Jasa Konsultansi • Jasa Lainnya'
+            : poin[0].slice(0, 68)}
         </text>
       )}
     </svg>
@@ -509,7 +534,7 @@ export const StorytellingCover: React.FC<{
             boxShadow: '0 22px 45px rgba(0, 0, 0, 0.38)',
           }}
         >
-          <PanggungCerita2D tipe="pencarian" poin={[]} />
+          <PanggungCerita2D tipe="pencarian" judul={judul} poin={[]} />
         </div>
       </div>
 
@@ -661,9 +686,11 @@ export const StorytellingScene: React.FC<{
         >
           {showMedia ? (
             isVideoFile(gambar) ? (
-              <OffthreadVideo
+              <Html5Video
                 src={staticFile(`images/${gambar}`)}
                 muted
+                loop
+                onError={() => setMediaError(true)}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             ) : (
@@ -674,7 +701,7 @@ export const StorytellingScene: React.FC<{
               />
             )
           ) : (
-            <PanggungCerita2D tipe={tipeAktif} poin={poin} />
+            <PanggungCerita2D tipe={tipeAktif} judul={judul} poin={poin} />
           )}
         </div>
 
