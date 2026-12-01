@@ -1,9 +1,94 @@
 {
-  "./public/audio/cover.mp3": "9e941564408f43cbed946390a94c4431",
-  "./public/audio/scene-1.mp3": "30550766497c44f336bbb3cef61b2b27",
-  "./public/audio/scene-2.mp3": "1e719e17f986e4286a8c0844faa9ead1",
-  "./public/audio/scene-3.mp3": "f700e29363519a687d60d55ee40c0ed9",
-  "./public/audio/scene-4.mp3": "e521dd43481cac7aa2c4b933dd5db4e9",
+  "./public/audio/cover.mp3": {
+    "hash": "fea4cd56cc72f5d26ced0fa126383074",
+    "timings": [
+      {
+        "teks": "Pernahkah kamu mendengar istilah pengadaan barang dan jasa pemerintah, tapi belum tahu pasti bagaimana cara kerjanya?",
+        "mulai": 0,
+        "selesai": 6.34
+      },
+      {
+        "teks": "Mari kita ikuti kisahnya dari awal.",
+        "mulai": 6.34,
+        "selesai": 9.19
+      }
+    ]
+  },
+  "./public/audio/scene-1.mp3": {
+    "hash": "f9232529a80403f66aa9e9f9368922ca",
+    "timings": [
+      {
+        "teks": "Bayangkan seseorang yang melihat pembangunan jalan, pengadaan komputer kantor, hingga layanan publik di sekitarnya.",
+        "mulai": 0,
+        "selesai": 6.84
+      },
+      {
+        "teks": "Ia mulai bertanya-tanya, bagaimana pemerintah membelanjakan anggaran tersebut secara sah dan tertib?",
+        "mulai": 6.84,
+        "selesai": 12.77
+      },
+      {
+        "teks": "Dari rasa penasaran inilah ia mulai mempelajari Pengadaan Barang dan Jasa Pemerintah.",
+        "mulai": 12.77,
+        "selesai": 18
+      }
+    ]
+  },
+  "./public/audio/scene-2.mp3": {
+    "hash": "c092148fc1ba65d68b30790e8574e8cb",
+    "timings": [
+      {
+        "teks": "Mengapa kita perlu memahami pengadaan barang dan jasa pemerintah?",
+        "mulai": 0,
+        "selesai": 4.06
+      },
+      {
+        "teks": "Bagi aparatur negara, pemahaman ini menjaga penggunaan anggaran tetap akuntabel.",
+        "mulai": 4.06,
+        "selesai": 9.48
+      },
+      {
+        "teks": "Bagi pelaku usaha dan UMKM, ini adalah pintu masuk peluang pasar resmi.",
+        "mulai": 9.48,
+        "selesai": 14.66
+      },
+      {
+        "teks": "Sementara bagi masyarakat, ini membantu mengawal kualitas layanan publik.",
+        "mulai": 14.66,
+        "selesai": 19.61
+      }
+    ]
+  },
+  "./public/audio/scene-3.mp3": {
+    "hash": "96adb9a6dd3d40f44ec69ae5de68d68a",
+    "timings": [
+      {
+        "teks": "Jika kita memahami aturannya, manfaatnya sangat nyata: proses belanja negara berjalan transparan, pelaku usaha bisa bersaing sehat, dan pelaksana terlindungi dari kesalahan administrasi.",
+        "mulai": 0,
+        "selesai": 10.78
+      },
+      {
+        "teks": "Sebaliknya, jika tidak paham, pelaku usaha mudah gugur saat evaluasi, sementara pelaksana berisiko mengalami gagal bayar, temuan audit, hingga sanksi hukum.",
+        "mulai": 10.78,
+        "selesai": 21.31
+      }
+    ]
+  },
+  "./public/audio/scene-4.mp3": {
+    "hash": "6f1afe07ef4166f9cf31fbd47701c82d",
+    "timings": [
+      {
+        "teks": "Secara umum mengacu pada peraturan pengadaan pemerintah, Pengadaan Barang dan Jasa Pemerintah adalah kegiatan pengadaan oleh Kementerian, Lembaga, atau Perangkat Daerah yang dibiayai APBN maupun APBD.",
+        "mulai": 0,
+        "selesai": 11.57
+      },
+      {
+        "teks": "Prosesnya dimulai sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan, meliputi barang, konstruksi, jasa konsultansi, dan jasa lainnya, baik lewat swakelola maupun penyedia.",
+        "mulai": 11.57,
+        "selesai": 23.76
+      }
+    ]
+  },
   "./public/audio/scene-5.mp3": "0cd54d04730029c6881a06ba01475f04",
   "./public/audio/scene-6.mp3": "5622232ad61d15e945e97a6288fe0e44",
   "./public/audio/scene-7.mp3": "c5cec9a0854ee00c0ab8ae00843b5c48",
@@ -12,5 +97,19 @@
   "./public/audio/scene-10.mp3": "f24436157567b50e5dd822ea05b7d963",
   "./public/audio/scene-11.mp3": "66d6dd9fccdf45bf2dadbbc567e1bb09",
   "./public/audio/scene-12.mp3": "e54c2a60a8672dee23ac4ac4fb7b33d4",
-  "./public/audio/outro.mp3": "f4296ac6420ad84c223d9a01bcd7e89c"
+  "./public/audio/outro.mp3": {
+    "hash": "a226a305e37bc9ded3d9145e1919f025",
+    "timings": [
+      {
+        "teks": "Kini gambaran besar pengadaan barang dan jasa pemerintah sudah semakin jelas.",
+        "mulai": 0,
+        "selesai": 4.58
+      },
+      {
+        "teks": "Mari terus belajar bersama Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan.",
+        "mulai": 4.58,
+        "selesai": 10.01
+      }
+    ]
+  }
 }

@@ -1,396 +1,160 @@
 {
-  "fps": 30,
   "brand": "Sobat Pengadaan",
   "tagline": "Memahami Aturan, Memudahkan Pengadaan",
+  "fps": 30,
   "tampilkanLogo": true,
   "tampilkanSubtitle": true,
-  "suara": "id-ID-ArdiNeural",
   "cover": {
-    "judul": "TAHAPAN PENGADAAN BARANG/JASA PEMERINTAH",
-    "subjudul": "Memahami Aturan, Memudahkan Pengadaan.",
-    "narasi": "Selamat datang di Sobat Pengadaan. Kali ini kita akan membahas TAHAPAN PENGADAAN BARANG/JASA PEMERINTAH. Memahami Aturan, Memudahkan Pengadaan..",
-    "durasiDetik": 11.8
+    "judul": "MENGENAL PENGADAAN BARANG & JASA PEMERINTAH",
+    "subjudul": "Dari Rasa Penasaran Hingga Memahami Aturan Dasar dari Hulu ke Hilir",
+    "narasi": "Pernahkah kamu mendengar istilah pengadaan barang dan jasa pemerintah, tapi belum tahu pasti bagaimana cara kerjanya? Mari kita ikuti kisahnya dari awal.",
+    "durasiDetik": 9.7,
+    "timings": [
+      {
+        "teks": "Pernahkah kamu mendengar istilah pengadaan barang dan jasa pemerintah, tapi belum tahu pasti bagaimana cara kerjanya?",
+        "mulai": 0,
+        "selesai": 6.34
+      },
+      {
+        "teks": "Mari kita ikuti kisahnya dari awal.",
+        "mulai": 6.34,
+        "selesai": 9.19
+      }
+    ]
   },
   "scenes": [
     {
       "id": "scene-1",
-      "judul": "MASALAH: KENAPA HARUS PAHAM TAHAPAN PBJ?",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "dokumen",
-          "label": "BAYANGKAN ANDA SEDANG",
-          "detik": 1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "ANDA TIDAK AKAN",
-          "detik": 3.9
-        },
-        {
-          "ikon": "dokumen",
-          "label": "MERENCANAKAN BERAPA KAMAR",
-          "detik": 6.7
-        },
-        {
-          "ikon": "koin",
-          "label": "MENGHITUNG ANGGARAN YANG",
-          "detik": 9.6
-        }
-      ],
+      "tipeCerita": "pencarian",
+      "judul": "AWAL RASA PENASARAN TENTANG PBJ",
+      "kutipan": "Setiap jalan raya, gedung sekolah, hingga layanan digital pemerintah berawal dari proses pengadaan.",
       "poin": [
-        "Bayangkan Anda sedang membangun rumah",
-        "Anda tidak akan langsung memesan semen dan bata tanpa terlebih dahulu:",
-        "Merencanakan berapa kamar yang dibutuhkan",
-        "Menghitung anggaran yang tersedia"
+        "Berawal dari pertanyaan sederhana: bagaimana pemerintah membeli barang dan membangun fasilitas publik?",
+        "Semua proses belanja pemerintah memiliki aturan baku agar tidak dilakukan sembarangan.",
+        "Dari sinilah kita mulai menelusuri konsep dasar Pengadaan Barang dan Jasa Pemerintah."
       ],
-      "narasi": "Bayangkan Anda sedang membangun rumah. Anda tidak akan langsung memesan semen dan bata tanpa terlebih dahulu:. Merencanakan berapa kamar yang dibutuhkan. Menghitung anggaran yang tersedia.",
-      "durasiDetik": 13.4
+      "narasi": "Bayangkan seseorang yang melihat pembangunan jalan, pengadaan komputer kantor, hingga layanan publik di sekitarnya. Ia mulai bertanya-tanya, bagaimana pemerintah membelanjakan anggaran tersebut secara sah dan tertib? Dari rasa penasaran inilah ia mulai mempelajari Pengadaan Barang dan Jasa Pemerintah.",
+      "durasiDetik": 18.5,
+      "timings": [
+        {
+          "teks": "Bayangkan seseorang yang melihat pembangunan jalan, pengadaan komputer kantor, hingga layanan publik di sekitarnya.",
+          "mulai": 0,
+          "selesai": 6.84
+        },
+        {
+          "teks": "Ia mulai bertanya-tanya, bagaimana pemerintah membelanjakan anggaran tersebut secara sah dan tertib?",
+          "mulai": 6.84,
+          "selesai": 12.77
+        },
+        {
+          "teks": "Dari rasa penasaran inilah ia mulai mempelajari Pengadaan Barang dan Jasa Pemerintah.",
+          "mulai": 12.77,
+          "selesai": 18
+        }
+      ]
     },
     {
       "id": "scene-2",
-      "judul": "DASAR ATURAN: LANDASAN HUKUM TAHAPAN PBJ",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "dokumen",
-          "label": "PERPRES NO",
-          "detik": 1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "16 TAHUN 2018",
-          "detik": 3.5
-        },
-        {
-          "ikon": "dokumen",
-          "label": "PERPRES NO",
-          "detik": 6
-        },
-        {
-          "ikon": "dokumen",
-          "label": "12 TAHUN 2021",
-          "detik": 8.5
-        }
-      ],
+      "tipeCerita": "urgensi",
+      "judul": "MENGAPA KITA PERLU MENGETAHUINYA?",
+      "kutipan": "Memahami PBJ bukan hanya tugas panitia, tetapi bekal penting bagi aparatur, pelaku usaha, dan masyarakat.",
       "poin": [
-        "Perpres No",
-        "16 Tahun 2018 — Pengadaan Barang/Jasa Pemerintah (aturan pokok)",
-        "Perpres No",
-        "12 Tahun 2021 — Perubahan Pertama atas Perpres 16/2018"
+        "Bagi Aparatur & Pengelola Anggaran: memastikan setiap rupiah APBN dan APBD dibelanjakan tepat sasaran.",
+        "Bagi Pelaku Usaha & UMKM: membuka akses resmi untuk ikut serta menjadi penyedia pemerintah.",
+        "Bagi Masyarakat Umum: memahami bagaimana uang pajak diwujudkan menjadi fasilitas publik."
       ],
-      "narasi": "Perpres No. 16 Tahun 2018 — Pengadaan Barang/Jasa Pemerintah (aturan pokok). Perpres No. 12 Tahun 2021 — Perubahan Pertama atas Perpres 16/2018.",
-      "durasiDetik": 17.3
+      "narasi": "Mengapa kita perlu memahami pengadaan barang dan jasa pemerintah? Bagi aparatur negara, pemahaman ini menjaga penggunaan anggaran tetap akuntabel. Bagi pelaku usaha dan UMKM, ini adalah pintu masuk peluang pasar resmi. Sementara bagi masyarakat, ini membantu mengawal kualitas layanan publik.",
+      "durasiDetik": 20.1,
+      "timings": [
+        {
+          "teks": "Mengapa kita perlu memahami pengadaan barang dan jasa pemerintah?",
+          "mulai": 0,
+          "selesai": 4.06
+        },
+        {
+          "teks": "Bagi aparatur negara, pemahaman ini menjaga penggunaan anggaran tetap akuntabel.",
+          "mulai": 4.06,
+          "selesai": 9.48
+        },
+        {
+          "teks": "Bagi pelaku usaha dan UMKM, ini adalah pintu masuk peluang pasar resmi.",
+          "mulai": 9.48,
+          "selesai": 14.66
+        },
+        {
+          "teks": "Sementara bagi masyarakat, ini membantu mengawal kualitas layanan publik.",
+          "mulai": 14.66,
+          "selesai": 19.61
+        }
+      ]
     },
     {
       "id": "scene-3",
-      "judul": "PENJELASAN: TAHAPAN PBJ SECARA UMUM",
-      "tataLetak": "baris",
-      "elemen": [
-        {
-          "ikon": "kontrak",
-          "label": "SECARA UMUM, PENGADAAN",
-          "detik": 1
-        }
-      ],
+      "tipeCerita": "perbandingan",
+      "judul": "MANFAAT PAHAM VS KONSEKUENSI TIDAK PAHAM",
+      "kutipan": "Aturan yang dipahami dengan benar menjadi pelindung; aturan yang diabaikan menjadi sumber risiko.",
       "poin": [
-        "Secara umum, Pengadaan Barang/Jasa Pemerintah dimulai dari perencanaan, persiapan pengadaan, melakukan pengadaan (melalui swakelola atau pemilihan penyedia), pelaksanaan kontrak, dan serah terima barang/jasa"
+        "Manfaat Paham PBJ: proses berjalan transparan, efisien, bersaing sehat, dan aman dari temuan audit.",
+        "Konsekuensi Tidak Paham bagi Pelaku Usaha: gugur di tahap administrasi atau salah menyusun penawaran.",
+        "Konsekuensi Tidak Paham bagi Pelaksana: kesalahan prosedur, keterlambatan pekerjaan, hingga risiko sanksi hukum."
       ],
-      "narasi": "Secara umum, Pengadaan Barang/Jasa Pemerintah dimulai dari perencanaan, persiapan pengadaan, melakukan pengadaan (melalui swakelola atau pemilihan penyedia), pelaksanaan kontrak, dan serah terima barang/jasa.",
-      "durasiDetik": 13.7
+      "narasi": "Jika kita memahami aturannya, manfaatnya sangat nyata: proses belanja negara berjalan transparan, pelaku usaha bisa bersaing sehat, dan pelaksana terlindungi dari kesalahan administrasi. Sebaliknya, jika tidak paham, pelaku usaha mudah gugur saat evaluasi, sementara pelaksana berisiko mengalami gagal bayar, temuan audit, hingga sanksi hukum.",
+      "durasiDetik": 21.8,
+      "timings": [
+        {
+          "teks": "Jika kita memahami aturannya, manfaatnya sangat nyata: proses belanja negara berjalan transparan, pelaku usaha bisa bersaing sehat, dan pelaksana terlindungi dari kesalahan administrasi.",
+          "mulai": 0,
+          "selesai": 10.78
+        },
+        {
+          "teks": "Sebaliknya, jika tidak paham, pelaku usaha mudah gugur saat evaluasi, sementara pelaksana berisiko mengalami gagal bayar, temuan audit, hingga sanksi hukum.",
+          "mulai": 10.78,
+          "selesai": 21.31
+        }
+      ]
     },
     {
       "id": "scene-4",
-      "judul": "TAHAP 1: PERENCANAAN PENGADAAN",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "dokumen",
-          "label": "TAHAP INI ADALAH",
-          "detik": 1
-        },
-        {
-          "ikon": "kaca_pembesar",
-          "label": "JIKA PERENCANAAN BURUK,",
-          "detik": 4.4
-        },
-        {
-          "ikon": "dokumen",
-          "label": "APA YANG DILAKUKAN",
-          "detik": 7.8
-        },
-        {
-          "ikon": "koin",
-          "label": "IDENTIFIKASI KEBUTUHAN MENENTUKAN",
-          "status": "benar",
-          "detik": 11.2
-        }
-      ],
+      "tipeCerita": "definisi",
+      "judul": "APA ITU PBJ PEMERINTAH SECARA UMUM?",
+      "kutipan": "Pengadaan mencakup seluruh siklus sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan.",
       "poin": [
-        "Tahap ini adalah fondasi seluruh proses PBJ",
-        "Jika perencanaan buruk, maka seluruh proses selanjutnya akan bermasalah",
-        "Apa yang dilakukan",
-        "Identifikasi Kebutuhan Menentukan apa yang benar-benar dibutuhkan sesuai Rencana Kerja Anggaran"
+        "Dilaksanakan oleh Kementerian, Lembaga, atau Perangkat Daerah (K/L/PD) yang dibiayai APBN/APBD.",
+        "Prosesnya utuh dari hulu ke hilir: mulai dari identifikasi kebutuhan sampai serah terima hasil pekerjaan.",
+        "Mencakup Barang, Pekerjaan Konstruksi, Jasa Konsultansi, dan Jasa Lainnya melalui Swakelola atau Penyedia."
       ],
-      "narasi": "Tahap ini adalah fondasi seluruh proses PBJ. Jika perencanaan buruk, maka seluruh proses selanjutnya akan bermasalah. Apa yang dilakukan. Identifikasi Kebutuhan Menentukan apa yang benar-benar dibutuhkan sesuai Rencana Kerja Anggaran.",
-      "durasiDetik": 17.6
-    },
-    {
-      "id": "scene-5",
-      "judul": "TAHAP 2: PERSIAPAN PENGADAAN",
-      "tataLetak": "checklist",
-      "elemen": [
+      "narasi": "Secara umum mengacu pada peraturan pengadaan pemerintah, Pengadaan Barang dan Jasa Pemerintah adalah kegiatan pengadaan oleh Kementerian, Lembaga, atau Perangkat Daerah yang dibiayai APBN maupun APBD. Prosesnya dimulai sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan, meliputi barang, konstruksi, jasa konsultansi, dan jasa lainnya, baik lewat swakelola maupun penyedia.",
+      "durasiDetik": 24.3,
+      "timings": [
         {
-          "ikon": "dokumen",
-          "label": "KAPAN DIMULAI",
-          "detik": 1
+          "teks": "Secara umum mengacu pada peraturan pengadaan pemerintah, Pengadaan Barang dan Jasa Pemerintah adalah kegiatan pengadaan oleh Kementerian, Lembaga, atau Perangkat Daerah yang dibiayai APBN maupun APBD.",
+          "mulai": 0,
+          "selesai": 11.57
         },
         {
-          "ikon": "kalender",
-          "label": "PERSIAPAN PENGADAAN DAPAT",
-          "detik": 4.3
-        },
-        {
-          "ikon": "dokumen",
-          "label": "APA YANG DILAKUKAN",
-          "detik": 7.6
-        },
-        {
-          "ikon": "dokumen",
-          "label": "PENETAPAN TIM/POKJA MENETAPKAN",
-          "detik": 10.9
+          "teks": "Prosesnya dimulai sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan, meliputi barang, konstruksi, jasa konsultansi, dan jasa lainnya, baik lewat swakelola maupun penyedia.",
+          "mulai": 11.57,
+          "selesai": 23.76
         }
-      ],
-      "poin": [
-        "Kapan dimulai",
-        "Persiapan pengadaan dapat dilaksanakan setelah RKA-K/L disetujui oleh DPR atau RKA Perangkat Daerah disetujui oleh DPRD",
-        "Apa yang dilakukan",
-        "Penetapan Tim/Pokja Menetapkan Pokja Pemilihan atau Pejabat Pengadaan"
-      ],
-      "narasi": "Kapan dimulai. Persiapan pengadaan dapat dilaksanakan setelah RKA-K/L disetujui oleh DPR atau RKA Perangkat Daerah disetujui oleh DPRD. Apa yang dilakukan. Penetapan Tim/Pokja Menetapkan Pokja Pemilihan atau Pejabat Pengadaan.",
-      "durasiDetik": 18.3
-    },
-    {
-      "id": "scene-6",
-      "judul": "TAHAP 3: PELAKSANAAN PENGADAAN",
-      "tataLetak": "baris",
-      "elemen": [
-        {
-          "ikon": "gedung",
-          "label": "INI ADALAH TAHAP",
-          "detik": 1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "ADA DUA CARA",
-          "detik": 5
-        }
-      ],
-      "poin": [
-        "Ini adalah tahap yang paling dikenal oleh penyedia",
-        "Ada dua cara pelaksanaan pengadaan:"
-      ],
-      "narasi": "Ini adalah tahap yang paling dikenal oleh penyedia. Ada dua cara pelaksanaan pengadaan:.",
-      "durasiDetik": 6.9
-    },
-    {
-      "id": "scene-7",
-      "judul": "A. SWAKELOLA",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "sekolah",
-          "label": "PENGADAAN BARANG/JASA MELALUI",
-          "detik": 1
-        },
-        {
-          "ikon": "sekolah",
-          "label": "TIPE SWAKELOLA:",
-          "detik": 9.6
-        },
-        {
-          "ikon": "sekolah",
-          "label": "TIPE I —",
-          "detik": 18.3
-        },
-        {
-          "ikon": "sekolah",
-          "label": "PROSEDUR SWAKELOLA:",
-          "detik": 26.9
-        }
-      ],
-      "poin": [
-        "Pengadaan Barang/Jasa melalui swakelola adalah cara memperoleh barang/jasa yang dikerjakan sendiri oleh Kementerian/Lembaga/Perangkat Daerah, Kementerian/Lembaga/Perangkat Daerah lain, organisasi kemasyarakatan, atau kelompok masyarakat",
-        "Tipe Swakelola:",
-        "Tipe I — Pelaksana: K/L/PD sendiri — Tim ditetapkan oleh: PA/KPA Tipe II — Pelaksana: K/L/PD lain — Tim ditetapkan oleh: Pimpinan K/L/PD pelaksana Tipe III — Pelaksana: Organisasi Kemasyarakatan — Tim ditetapkan oleh: Penanggung jawab ormas Tipe IV — Pelaksana: Kelompok Masyarakat — Tim ditetapkan oleh: Penanggung jawab pokmas",
-        "Prosedur Swakelola:"
-      ],
-      "narasi": "Pengadaan Barang/Jasa melalui swakelola adalah cara memperoleh barang/jasa yang dikerjakan sendiri oleh Kementerian/Lembaga/Perangkat Daerah, Kementerian/Lembaga/Perangkat Daerah lain, organisasi kemasyarakatan, atau kelompok masyarakat. Tipe Swakelola:. Tipe I — Pelaksana: K/L/PD sendiri — Tim ditetapkan oleh: PA/KPA Tipe II — Pelaksana: K/L/PD lain — Tim ditetapkan oleh: Pimpinan K/L/PD pelaksana Tipe III — Pelaksana: Organisasi Kemasyarakatan — Tim ditetapkan oleh: Penanggung jawab ormas Tipe IV — Pelaksana: Kelompok Masyarakat — Tim ditetapkan oleh: Penanggung jawab pokmas. Prosedur Swakelola:.",
-      "durasiDetik": 62.1
-    },
-    {
-      "id": "scene-8",
-      "judul": "B. PEMILIHAN PENYEDIA",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "gedung",
-          "label": "PENGADAAN BARANG/JASA MELALUI",
-          "detik": 1
-        },
-        {
-          "ikon": "gedung",
-          "label": "PROSES PEMILIHAN PENYEDIA:",
-          "detik": 3.5
-        },
-        {
-          "ikon": "kalender",
-          "label": "PERSIAPAN PEMILIHAN PENYEDIA",
-          "detik": 6
-        },
-        {
-          "ikon": "gedung",
-          "label": "PERENCANAAN PEMILIHAN PENYEDIA",
-          "detik": 8.5
-        }
-      ],
-      "poin": [
-        "Pengadaan Barang/Jasa melalui penyedia adalah cara memperoleh barang/jasa yang disediakan oleh Pelaku Usaha",
-        "Proses Pemilihan Penyedia:",
-        "Persiapan Pemilihan Penyedia",
-        "Perencanaan Pemilihan Penyedia"
-      ],
-      "narasi": "Pengadaan Barang/Jasa melalui penyedia adalah cara memperoleh barang/jasa yang disediakan oleh Pelaku Usaha. Proses Pemilihan Penyedia:. Persiapan Pemilihan Penyedia. Perencanaan Pemilihan Penyedia.",
-      "durasiDetik": 15.1
-    },
-    {
-      "id": "scene-9",
-      "judul": "E-PURCHASING — MELALUI KATALOG ELEKTRONIK — WAJIB JIKA BARANG/JASA TERSEDIA",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "koin",
-          "label": "TENDER — UNTUK",
-          "detik": 1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "SELEKSI — UNTUK",
-          "detik": 4
-        },
-        {
-          "ikon": "dokumen",
-          "label": "PENGADAAN LANGSUNG —",
-          "detik": 6.9
-        },
-        {
-          "ikon": "koin",
-          "label": "BARANG/JASA LAINNYA: ≤",
-          "detik": 9.9
-        }
-      ],
-      "poin": [
-        "Tender — Untuk nilai besar & kompleks (> Rp200 juta)",
-        "Seleksi — Untuk jasa konsultansi",
-        "Pengadaan Langsung — Untuk nilai kecil:",
-        "Barang/Jasa Lainnya: ≤ Rp200 juta"
-      ],
-      "narasi": "Tender — Untuk nilai besar & kompleks (> Rp200 juta). Seleksi — Untuk jasa konsultansi. Pengadaan Langsung — Untuk nilai kecil:. Barang/Jasa Lainnya: ≤ Rp200 juta.",
-      "durasiDetik": 16
-    },
-    {
-      "id": "scene-10",
-      "judul": "E-PURCHASING: METODE DAN MINI KOMPETISI",
-      "tataLetak": "baris",
-      "elemen": [
-        {
-          "ikon": "katalog",
-          "label": "E-PURCHASING: METODE DAN",
-          "detik": 1
-        }
-      ],
-      "poin": [
-        "E-PURCHASING: METODE DAN MINI KOMPETISI"
-      ],
-      "narasi": "E-PURCHASING: METODE DAN MINI KOMPETISI.",
-      "durasiDetik": 3.8
-    },
-    {
-      "id": "scene-11",
-      "judul": "E-PURCHASING ADALAH TATA CARA PEMBELIAN BARANG/JASA MELALUI SISTEM KATALOG ELEKTRONIK (PERLEM LKPP NO. 2 TAHUN 2026).",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "katalog",
-          "label": "KEWAJIBAN E-PURCHASING: E-PURCHASING",
-          "status": "benar",
-          "detik": 1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "PENGECUALIAN DIBERIKAN JIKA:",
-          "detik": 4.5
-        },
-        {
-          "ikon": "kalender",
-          "label": "TIDAK DAPAT MEMENUHI",
-          "detik": 8.1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "LEBIH EFISIEN/EFEKTIF DENGAN",
-          "detik": 11.6
-        }
-      ],
-      "poin": [
-        "Kewajiban E-Purchasing: E-Purchasing WAJIB dilakukan jika barang/jasa yang dibutuhkan tersedia dalam Katalog Elektronik",
-        "Pengecualian diberikan jika:",
-        "Tidak dapat memenuhi kebutuhan (volume, spesifikasi, waktu, lokasi, layanan), atau",
-        "Lebih efisien/efektif dengan metode lain"
-      ],
-      "narasi": "Kewajiban E-Purchasing: E-Purchasing WAJIB dilakukan jika barang/jasa yang dibutuhkan tersedia dalam Katalog Elektronik. Pengecualian diberikan jika:. Tidak dapat memenuhi kebutuhan (volume, spesifikasi, waktu, lokasi, layanan), atau. Lebih efisien/efektif dengan metode lain.",
-      "durasiDetik": 21.7
-    },
-    {
-      "id": "scene-12",
-      "judul": "BATAS NILAI E-PURCHASING:",
-      "tataLetak": "checklist",
-      "elemen": [
-        {
-          "ikon": "dokumen",
-          "label": "PEMBELIAN LANGSUNG:",
-          "detik": 1
-        },
-        {
-          "ikon": "koin",
-          "label": "≤ RP50 JUTA",
-          "detik": 3.9
-        },
-        {
-          "ikon": "koin",
-          "label": "≤ RP200 JUTA",
-          "detik": 6.7
-        },
-        {
-          "ikon": "koin",
-          "label": "RP200 JUTA (HARGA",
-          "detik": 9.6
-        }
-      ],
-      "poin": [
-        "Pembelian Langsung:",
-        "≤ Rp50 juta (kategori tertentu/Toko Daring) → Pejabat Pengadaan",
-        "≤ Rp200 juta (harga tetap) → Pejabat Pengadaan",
-        "Rp200 juta (harga tetap) → PPK"
-      ],
-      "narasi": "Pembelian Langsung:. ≤ Rp50 juta (kategori tertentu/Toko Daring) → Pejabat Pengadaan. ≤ Rp200 juta (harga tetap) → Pejabat Pengadaan. Rp200 juta (harga tetap) → PPK.",
-      "durasiDetik": 19.2
+      ]
     }
   ],
   "outro": {
-    "judul": "TERIMA KASIH — SOBAT PENGADAAN",
-    "pesan": "Memahami Aturan, Memudahkan Pengadaan. Simpan & bagikan panduan ringkas ini!",
-    "narasi": "Terima kasih telah menyimak bersama Sobat Pengadaan. Memahami aturan, memudahkan pengadaan. Sampai jumpa di pembahasan berikutnya!",
-    "durasiDetik": 10.5
+    "judul": "PAHAMI DASARNYA, KUASAI PROSESNYA",
+    "pesan": "Ikuti seri pembelajaran berikutnya di Sobat Pengadaan untuk mendalami setiap tahapan pengadaan secara praktis.",
+    "narasi": "Kini gambaran besar pengadaan barang dan jasa pemerintah sudah semakin jelas. Mari terus belajar bersama Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan.",
+    "durasiDetik": 10.5,
+    "timings": [
+      {
+        "teks": "Kini gambaran besar pengadaan barang dan jasa pemerintah sudah semakin jelas.",
+        "mulai": 0,
+        "selesai": 4.58
+      },
+      {
+        "teks": "Mari terus belajar bersama Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan.",
+        "mulai": 4.58,
+        "selesai": 10.01
+      }
+    ]
   }
 }
