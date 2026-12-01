@@ -5,12 +5,20 @@ import { bgTemaInfografis, CoverScene, EduScene, OutroScene } from './Template1I
 import { WhiteboardCover, WhiteboardScene, WhiteboardOutro } from './Template2Whiteboard';
 import { VisualCover, VisualScene, VisualOutro } from './Template3Visual';
 import { ExplainerCover, ExplainerScene, ExplainerOutro, ElemenVisual } from './Template4Explainer';
+import {
+  bgTemaMotionGelap,
+  bgTemaMotionTerang,
+  MotionCover,
+  MotionScene,
+  MotionOutro,
+} from './Template5MotionGraphic';
 import { SceneTransition } from './components/SceneTransition';
 import type { SubtitleTiming } from './components/SubtitleDinamis';
 
 type BagianDenganTimings = {
   narasi?: string;
   timings?: SubtitleTiming[];
+  gambar?: string;
 };
 
 const coverMeta = data.cover as BagianDenganTimings;
@@ -270,6 +278,78 @@ const VideoTemplate4: React.FC = () => {
   );
 };
 
+// TEMPLATE 5: MOTION GRAPHIC + GAMBAR SESUAI TOPIK
+const VideoTemplate5: React.FC = () => {
+  let offset = coverFrames;
+
+  return (
+    <>
+      <Sequence durationInFrames={coverFrames}>
+        <SceneTransition backgroundColor={bgTemaMotionGelap}>
+          <MotionCover
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.cover.judul}
+            subjudul={data.cover.subjudul}
+            gambarCover={coverMeta.gambar}
+            narasi={coverMeta.narasi}
+            timings={coverMeta.timings}
+          />
+        </SceneTransition>
+        <Audio src={staticFile('audio/cover.mp3')} />
+      </Sequence>
+
+      {data.scenes.map((scene, idx) => {
+        const durasi = Math.round(scene.durasiDetik * data.fps);
+        const fromFrame = offset;
+        offset += durasi;
+        const s = scene as {
+          id: string;
+          judul: string;
+          poin: string[];
+          gambar?: string;
+          video?: string;
+          narasi?: string;
+          timings?: SubtitleTiming[];
+        };
+        const gambar = s.gambar || s.video;
+
+        return (
+          <Sequence key={s.id} from={fromFrame} durationInFrames={durasi}>
+            <SceneTransition backgroundColor={bgTemaMotionTerang}>
+              <MotionScene
+                brand={data.brand}
+                nomorSlide={idx + 1}
+                totalSlide={data.scenes.length}
+                judul={s.judul}
+                poin={s.poin}
+                gambar={gambar}
+                narasi={s.narasi}
+                timings={s.timings}
+              />
+            </SceneTransition>
+            <Audio src={staticFile(`audio/${s.id}.mp3`)} />
+          </Sequence>
+        );
+      })}
+
+      <Sequence from={offset} durationInFrames={outroFrames}>
+        <SceneTransition backgroundColor={bgTemaMotionGelap}>
+          <MotionOutro
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.outro.judul}
+            pesan={data.outro.pesan}
+            narasi={outroMeta.narasi}
+            timings={outroMeta.timings}
+          />
+        </SceneTransition>
+        <Audio src={staticFile('audio/outro.mp3')} />
+      </Sequence>
+    </>
+  );
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -336,6 +416,23 @@ export const RemotionRoot: React.FC = () => {
         id="T4-Explainer-Vertikal"
         component={VideoTemplate4}
         durationInFrames={totalFramesT4}
+        fps={data.fps}
+        width={1080}
+        height={1920}
+      />
+
+      <Composition
+        id="T5-MotionGraphic-Landscape"
+        component={VideoTemplate5}
+        durationInFrames={totalFrames}
+        fps={data.fps}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="T5-MotionGraphic-Vertikal"
+        component={VideoTemplate5}
+        durationInFrames={totalFrames}
         fps={data.fps}
         width={1080}
         height={1920}

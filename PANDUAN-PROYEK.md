@@ -18,11 +18,12 @@ Sistem produksi video edukasi otomatis berbasis Remotion untuk kanal **"Sobat Pe
 3. **`buat-suara.mjs`**: Membaca `src/artikel.json`, menormalkan pelafalan istilah PBJ/regulasi, menghasilkan audio narasi via Edge-TTS (`id-ID-ArdiNeural` / `id-ID-GadisNeural`) tanpa musik latar, mengukur durasi total dan `timings` per kalimat, lalu menyinkronkan `durasiDetik`, `timings`, dan `elemen[].detik` di `src/artikel.json`.
 4. **`sync-hybrid.mjs`**: Menyalin klip video `.mp4` dari folder `video-manim/output/klip_hybrid` ke `public/images/`.
 5. **`produksi.mjs`**: Memvalidasi ketersediaan aset visual di `public/images/`, menjalankan `buat-suara.mjs`, lalu merender video **Landscape (1920×1080)** dan **Vertikal (1080×1920)** ke folder `out/`.
-6. **Empat Template Modular (masing-masing 16:9 Landscape & 9:16 Vertikal, total 8 komposisi):**
+6. **Lima Template Modular (masing-masing 16:9 Landscape & 9:16 Vertikal, total 10 komposisi):**
    - `src/Template1Infografis.tsx` (`T1-Infografis-*`): Kartu infografis bersih dengan tema adaptif.
    - `src/Template2Whiteboard.tsx` (`T2-Whiteboard-*`): Gaya papan tulis dengan garis stabilo & tanda centang.
    - `src/Template3Visual.tsx` (`T3-Visual-*`): *Split-screen* gambar/video MP4 dengan poin penjelasan dan subtitle.
    - `src/Template4Explainer.tsx` (`T4-Explainer-*`): *2D Vector Explainer* dengan 6 tata letak (`baris`, `siklus`, `jembatan`, `alur`, `checklist`, `peta_konsep`), 29 ikon SVG, dan subtitle otomatis.
+   - `src/Template5MotionGraphic.tsx` (`T5-MotionGraphic-*`): Penjelasan *motion graphic* dinamis yang memadukan ilustrasi tematik beranimasi otomatis (atau gambar/video `gambar`/`video` di `public/images/`) dengan sorotan poin aktif per kalimat.
 7. **Komponen Bersama (`src/components/`):**
    - `SubtitleDinamis.tsx`: Komponen subtitle bersama yang mendukung sinkronisasi `timings` per kalimat.
    - `SceneTransition.tsx`: Transisi fade halus antar adegan dengan audio narasi tetap terpisah bersih.
@@ -38,6 +39,6 @@ Sistem produksi video edukasi otomatis berbasis Remotion untuk kanal **"Sobat Pe
    `npm run dev`
 5. Render otomatis versi Landscape & Vertikal ke folder `out/`:
    - Template 4 (default): `npm run produksi`
-   - Template lain: `npm run produksi -- T1-Infografis` / `T2-Whiteboard` / `T3-Visual`
+   - Template lain: `npm run produksi -- T1-Infografis` / `T2-Whiteboard` / `T3-Visual` / `T5-MotionGraphic`
 6. Cek kualitas kode sebelum commit:
    `npm run lint`
