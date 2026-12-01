@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import artikelData from './artikel.json';
+import { SubtitleDinamis as SubtitleBersama } from './components/SubtitleDinamis';
 
 const configGlobal = artikelData as {
   tampilkanLogo?: boolean;
@@ -21,71 +22,25 @@ const tampilkanSubtitle = configGlobal.tampilkanSubtitle !== false;
 // ==========================================
 // 1. KOMPONEN SUBTITLE OTOMATIS (AUTO-CAPTIONS)
 // ==========================================
-const SubtitleDinamis: React.FC<{ narasi?: string }> = ({ narasi }) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames, width, height } = useVideoConfig();
+const SubtitleDinamis: React.FC<{ narasi?: string; delayFrames?: number }> = ({
+  narasi,
+  delayFrames = 0,
+}) => {
+  const { width, height } = useVideoConfig();
   const isVertical = height > width;
 
-  if (!tampilkanSubtitle || !narasi || narasi.trim().length === 0) {
-    return null;
-  }
-
-  // Pecah narasi menjadi potongan 6 kata agar nyaman dibaca sekilas
-  const kataList = narasi.trim().split(/\s+/);
-  const ukuranPotongan = isVertical ? 5 : 7;
-  const potonganList: string[] = [];
-
-  for (let i = 0; i < kataList.length; i += ukuranPotongan) {
-    potonganList.push(kataList.slice(i, i + ukuranPotongan).join(' '));
-  }
-
-  // Hitung durasi tiap potongan berdasarkan proporsi jumlah kata
-  const totalKata = kataList.length;
-  let frameAkumulasi = 0;
-  let teksAktif = potonganList[potonganList.length - 1];
-
-  for (const bagian of potonganList) {
-    const jumlahKataBagian = bagian.split(/\s+/).length;
-    const durasiBagian = Math.max(1, Math.round((jumlahKataBagian / totalKata) * durationInFrames));
-    if (frame >= frameAkumulasi && frame < frameAkumulasi + durasiBagian) {
-      teksAktif = bagian;
-      break;
-    }
-    frameAkumulasi += durasiBagian;
-  }
-
   return (
-    <div
-      style={{
-        position: 'absolute',
-        bottom: isVertical ? '84px' : '38px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: isVertical ? '90%' : '80%',
-        maxWidth: '1320px',
-        display: 'flex',
-        justifyContent: 'center',
-        zIndex: 20,
-        pointerEvents: 'none',
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: 'rgba(17, 24, 39, 0.9)',
-          color: '#FFFFFF',
-          border: '3px solid #FBBF24',
-          borderRadius: '16px',
-          padding: isVertical ? '14px 24px' : '12px 28px',
-          fontSize: isVertical ? '30px' : '28px',
-          fontWeight: 700,
-          lineHeight: 1.35,
-          textAlign: 'center',
-          boxShadow: '0 8px 20px rgba(0, 0, 0, 0.18)',
-        }}
-      >
-        {teksAktif}
-      </div>
-    </div>
+    <SubtitleBersama
+      narasi={narasi}
+      tampilkan={tampilkanSubtitle}
+      delayFrames={delayFrames}
+      maxKataPerLayar={isVertical ? 5 : 7}
+      bottomVertical={84}
+      bottomLandscape={38}
+      maxWidth={1320}
+      fontSizeVertical={30}
+      fontSizeLandscape={28}
+    />
   );
 };
 
@@ -447,6 +402,7 @@ interface ExplainerSceneProps {
   elemen?: ElemenVisual[];
   poin?: string[];
   narasi?: string;
+  jedaAudioFrames?: number;
 }
 
 // ==========================================
@@ -571,6 +527,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
   elemen,
   poin = [],
   narasi,
+  jedaAudioFrames = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
@@ -918,7 +875,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
       </div>
 
       {/* SUBTITLE OTOMATIS */}
-      <SubtitleDinamis narasi={narasi} />
+      <SubtitleDinamis narasi={narasi} delayFrames={jedaAudioFrames} />
 
       {/* GARIS PROGRESS TIPIS DI PALING BAWAH */}
       <div
@@ -948,11 +905,12 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
 // ==========================================
 // 6. OUTRO EXPLAINER BERSIH
 // ==========================================
-export const ExplainerOutro: React.FC<{ judul: string; pesan: string; narasi?: string }> = ({
-  judul,
-  pesan,
-  narasi,
-}) => {
+export const ExplainerOutro: React.FC<{
+  judul: string;
+  pesan: string;
+  narasi?: string;
+  jedaAudioFrames?: number;
+}> = ({ judul, pesan, narasi, jedaAudioFrames = 0 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -999,7 +957,7 @@ export const ExplainerOutro: React.FC<{ judul: string; pesan: string; narasi?: s
         )}
       </div>
 
-      <SubtitleDinamis narasi={narasi} />
+      <SubtitleDinamis narasi={narasi} delayFrames={jedaAudioFrames} />
     </AbsoluteFill>
   );
 };

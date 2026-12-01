@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
+import { parseFile } from 'music-metadata';
 
 const artikel = JSON.parse(fs.readFileSync('./src/artikel.json', 'utf-8'));
 const suara = artikel.suara || 'id-ID-ArdiNeural';
@@ -39,7 +40,7 @@ function cariFfprobe() {
 }
 const ffprobeBin = cariFfprobe();
 
-function ukurDurasiAsli(fileMp3) {
+async function ukurDurasiAsli(fileMp3) {
   try {
     const out = execFileSync(
       ffprobeBin,
@@ -51,7 +52,15 @@ function ukurDurasiAsli(fileMp3) {
       return Math.round((detik + 0.5) * 10) / 10;
     }
   } catch {
-    // Fallback
+    // Fallback ke music-metadata jika ffprobe tidak tersedia
+  }
+  try {
+    const meta = await parseFile(fileMp3);
+    if (meta.format.duration && meta.format.duration > 0) {
+      return Math.round((meta.format.duration + 0.5) * 10) / 10;
+    }
+  } catch {
+    // Fallback ke estimasi ukuran file
   }
   const ukuran = fs.statSync(fileMp3).size;
   return Math.max(4, Math.round(((ukuran / 4000) + 0.6) * 10) / 10);
@@ -153,7 +162,7 @@ async function buatAudioStabil(teksAsli, fileTujuan, label) {
   const hash = crypto.createHash('md5').update(`${suara}:${teksSuara}`).digest('hex');
 
   if (cacheSuara[fileTujuan] === hash && fs.existsSync(fileTujuan) && fs.statSync(fileTujuan).size > 1024) {
-    const durasiCache = ukurDurasiAsli(fileTujuan);
+    const durasiCache = await ukurDurasiAsli(fileTujuan);
     console.log(`⚡ Melewati ${label} (sudah tersimpan, ${durasiCache} detik)`);
     return durasiCache;
   }
@@ -175,7 +184,7 @@ async function buatAudioStabil(teksAsli, fileTujuan, label) {
   cacheSuara[fileTujuan] = hash;
   fs.writeFileSync(cachePath, JSON.stringify(cacheSuara, null, 2), 'utf-8');
 
-  const durasiAkurat = ukurDurasiAsli(fileTujuan);
+  const durasiAkurat = await ukurDurasiAsli(fileTujuan);
   console.log(`   ⏱️ Durasi asli ${label}: ${durasiAkurat} detik`);
   await jeda(800);
   return durasiAkurat;

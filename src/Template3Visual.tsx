@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import {
   AbsoluteFill,
+  Html5Video,
   Img,
-  OffthreadVideo,
   interpolate,
   spring,
   staticFile,
@@ -49,7 +49,7 @@ export const VisualCover: React.FC<{
       {hasCoverMedia && (
         <>
           {isVideoFile(gambarCover) ? (
-            <OffthreadVideo
+            <Html5Video
               src={staticFile(`images/${gambarCover}`)}
               muted
               loop
@@ -169,6 +169,7 @@ export const VisualCover: React.FC<{
 
 // 2. SLIDE MATERI SPLIT-SCREEN (HYBRID: GAMBAR / KLIP ANIMASI MANIM + POIN PENJELASAN)
 interface VisualSceneProps {
+  brand?: string;
   judul: string;
   poin: string[];
   nomorSlide: number;
@@ -176,7 +177,14 @@ interface VisualSceneProps {
   gambar?: string;
 }
 
-export const VisualScene: React.FC<VisualSceneProps> = ({ judul, poin, nomorSlide, totalSlide, gambar }) => {
+export const VisualScene: React.FC<VisualSceneProps> = ({
+  brand,
+  judul,
+  poin,
+  nomorSlide,
+  totalSlide,
+  gambar,
+}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -273,7 +281,7 @@ export const VisualScene: React.FC<VisualSceneProps> = ({ judul, poin, nomorSlid
         >
           {showMedia ? (
             isVideoFile(gambar) ? (
-              <OffthreadVideo
+              <Html5Video
                 src={staticFile(`images/${gambar}`)}
                 muted
                 loop
@@ -331,7 +339,7 @@ export const VisualScene: React.FC<VisualSceneProps> = ({ judul, poin, nomorSlid
                 {judul}
               </div>
               <div style={{ fontSize: '20px', color: '#CBD5E1' }}>
-                Sobat Pengadaan • Visual Guide
+                {brand || 'Sobat Pengadaan'} • Visual Guide
               </div>
             </div>
           )}

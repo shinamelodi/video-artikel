@@ -1,425 +1,296 @@
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  AbsoluteFill,
+  Img,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import artikelData from './artikel.json';
+import { SubtitleDinamis } from './components/SubtitleDinamis';
 
-// Gaya pola titik-titik papan tulis (dot grid)
-const whiteboardPattern: React.CSSProperties = {
-  backgroundColor: '#FCFBF9',
-  backgroundImage: 'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
-  backgroundSize: '32px 32px',
+const config = artikelData as {
+  tampilkanLogo?: boolean;
+  tampilkanSubtitle?: boolean;
+  cover?: { narasi?: string };
+  scenes?: { narasi?: string }[];
+  outro?: { narasi?: string };
 };
 
-// 1. COVER PEMBUKA GAYA WHITEBOARD
-export const WhiteboardCover: React.FC<{ brand: string; tagline: string; judul: string; subjudul: string }> = ({
-  tagline,
-  judul,
-  subjudul,
-}) => {
+const tampilkanLogo = config.tampilkanLogo !== false;
+const tampilkanSubtitle = config.tampilkanSubtitle !== false;
+const isAnak = !tampilkanLogo;
+
+const SubtitleWhiteboard: React.FC<{ narasi?: string }> = ({ narasi }) => (
+  <SubtitleDinamis
+    narasi={narasi}
+    tampilkan={tampilkanSubtitle}
+    backgroundColor="#1E293B"
+    borderColor={isAnak ? '#F97316' : '#2563EB'}
+    boxShadow="none"
+  />
+);
+
+export const WhiteboardCover: React.FC<{
+  brand: string;
+  tagline: string;
+  judul: string;
+  subjudul: string;
+}> = ({ brand, tagline, judul, subjudul }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
-
-  const boxScale = spring({ frame, fps, from: 0.9, to: 1, config: { damping: 12 } });
-  const highlightWidth = interpolate(frame, [10, 35], [0, 100], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const subOpacity = interpolate(frame, [20, 40], [0, 1], { extrapolateRight: 'clamp' });
+  const pop = spring({ frame, fps, from: 0.9, to: 1, config: { damping: 13 } });
 
   return (
     <AbsoluteFill
       style={{
-        ...whiteboardPattern,
-        color: '#1B2A4A',
-        padding: isVertical ? '110px 60px' : '70px 100px',
+        backgroundColor: '#F8FAFC',
+        backgroundImage: 'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
+        backgroundSize: '28px 28px',
+        color: '#0F172A',
+        fontFamily: 'system-ui, -apple-system, sans-serif',
         display: 'flex',
-        flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        textAlign: 'center',
-        fontFamily: '"Segoe UI", system-ui, -apple-system, sans-serif',
+        padding: isVertical ? '72px 48px 180px 48px' : '56px 90px 120px 90px',
       }}
     >
-      {/* Bingkai Utama Papan Tulis */}
       <div
         style={{
-          transform: `scale(${boxScale})`,
+          transform: `scale(${pop})`,
           backgroundColor: '#FFFFFF',
-          border: '4px solid #1B2A4A',
-          borderRadius: '28px',
-          boxShadow: '12px 12px 0px #1B2A4A',
-          padding: isVertical ? '70px 48px' : '64px 80px',
-          maxWidth: isVertical ? '920px' : '1420px',
+          border: '4px solid #0F172A',
+          borderRadius: '24px',
+          boxShadow: '12px 12px 0 #0F172A',
+          padding: isVertical ? '54px 36px' : '56px 72px',
+          textAlign: 'center',
+          maxWidth: '1300px',
           width: '100%',
-          position: 'relative',
         }}
       >
-        {/* Logo Sobat Pengadaan di Atas */}
-        <div
-          style={{
-            width: isVertical ? '420px' : '380px',
-            height: isVertical ? '140px' : '125px',
-            margin: '0 auto 32px auto',
-            overflow: 'hidden',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Img
-            src={staticFile('logo.png')}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              transform: 'scale(1.55)',
-            }}
-          />
-        </div>
-
-        {/* Judul Besar dengan Efek Stabilo Emas */}
-        <div style={{ position: 'relative', display: 'inline-block', marginBottom: '28px' }}>
-          <h1
-            style={{
-              fontSize: isVertical ? '64px' : '74px',
-              fontWeight: 900,
-              lineHeight: 1.22,
-              margin: 0,
-              position: 'relative',
-              zIndex: 2,
-            }}
-          >
-            {judul}
-          </h1>
-          {/* Garis Stabilo Tergambar Otomatis */}
+        {tampilkanLogo ? (
+          <div style={{ width: '280px', height: '84px', margin: '0 auto 24px auto', overflow: 'hidden' }}>
+            <Img
+              src={staticFile('logo.png')}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scale(1.5)' }}
+            />
+          </div>
+        ) : (
           <div
             style={{
-              height: '18px',
-              width: `${highlightWidth}%`,
-              backgroundColor: '#C9A961',
-              opacity: 0.45,
-              borderRadius: '8px',
-              marginTop: '-16px',
-              position: 'relative',
-              zIndex: 1,
+              display: 'inline-block',
+              backgroundColor: '#FEF08A',
+              border: '3px solid #0F172A',
+              borderRadius: '12px',
+              padding: '8px 24px',
+              fontSize: '24px',
+              fontWeight: 800,
+              marginBottom: '22px',
             }}
-          />
-        </div>
+          >
+            {brand}
+          </div>
+        )}
 
-        <p
-          style={{
-            opacity: subOpacity,
-            fontSize: isVertical ? '36px' : '34px',
-            lineHeight: 1.45,
-            color: '#334155',
-            fontWeight: 500,
-            margin: '16px 0 0 0',
-          }}
-        >
+        <h1 style={{ fontSize: isVertical ? '56px' : '68px', fontWeight: 900, margin: '0 0 20px 0', lineHeight: 1.15 }}>
+          {judul}
+        </h1>
+        <p style={{ fontSize: isVertical ? '30px' : '32px', color: '#334155', margin: '0 0 30px 0', lineHeight: 1.4 }}>
           {subjudul}
         </p>
+        <div
+          style={{
+            display: 'inline-block',
+            backgroundColor: isAnak ? '#FDBA74' : '#BAE6FD',
+            border: '3px solid #0F172A',
+            borderRadius: '10px',
+            padding: '10px 26px',
+            fontSize: '24px',
+            fontWeight: 800,
+          }}
+        >
+          {tagline}
+        </div>
       </div>
 
-      {/* Tagline Bawah */}
-      <div
-        style={{
-          marginTop: '44px',
-          backgroundColor: '#3D8B8B',
-          color: '#FFFFFF',
-          padding: '12px 32px',
-          borderRadius: '999px',
-          border: '3px solid #1B2A4A',
-          fontSize: isVertical ? '26px' : '24px',
-          fontWeight: 700,
-        }}
-      >
-        {tagline}
-      </div>
+      <SubtitleWhiteboard narasi={config.cover?.narasi} />
     </AbsoluteFill>
   );
 };
 
-// 2. SLIDE MATERI GAYA WHITEBOARD SKETCH
-interface WhiteboardSceneProps {
+export const WhiteboardScene: React.FC<{
+  brand: string;
+  nomor: number;
+  total: number;
   judul: string;
   poin: string[];
-  nomorSlide: number;
-  totalSlide: number;
-}
-
-export const WhiteboardScene: React.FC<WhiteboardSceneProps> = ({ judul, poin, nomorSlide, totalSlide }) => {
+}> = ({ brand, nomor, total, judul, poin }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
   const isVertical = height > width;
-
-  // Animasi garis bawah judul tergambar dari kiri ke kanan
-  const underlineWidth = interpolate(frame, [5, 28], [0, 100], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const titleOpacity = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
-  const progressWidth = interpolate(frame, [0, durationInFrames], [0, 100], { extrapolateRight: 'clamp' });
+  const narasiScene = config.scenes?.[nomor - 1]?.narasi;
+  const garisLebar = interpolate(frame, [0, 20], [0, 100], { extrapolateRight: 'clamp' });
 
   return (
     <AbsoluteFill
       style={{
-        ...whiteboardPattern,
-        color: '#1B2A4A',
-        padding: isVertical ? '100px 56px 130px 56px' : '56px 88px',
+        backgroundColor: '#F8FAFC',
+        backgroundImage: 'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
+        backgroundSize: '28px 28px',
+        color: '#0F172A',
+        fontFamily: 'system-ui, -apple-system, sans-serif',
+        padding: isVertical ? '56px 40px 175px 40px' : '40px 72px 120px 72px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        fontFamily: '"Segoe UI", system-ui, -apple-system, sans-serif',
       }}
     >
-      {/* Header Atas: Logo & Badge Sketsa Nomor Halaman */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div
-          style={{
-            width: isVertical ? '340px' : '300px',
-            height: isVertical ? '105px' : '90px',
-            overflow: 'hidden',
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          <Img
-            src={staticFile('logo.png')}
+      <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+          <span
             style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              objectPosition: 'left center',
-              transform: 'scale(1.55)',
-              transformOrigin: 'left center',
-            }}
-          />
-        </div>
-
-        <div
-          style={{
-            fontSize: isVertical ? '26px' : '24px',
-            fontWeight: 800,
-            backgroundColor: '#C9A961',
-            color: '#1B2A4A',
-            border: '3px solid #1B2A4A',
-            boxShadow: '4px 4px 0px #1B2A4A',
-            padding: '8px 22px',
-            borderRadius: '12px',
-          }}
-        >
-          Bagian {nomorSlide} dari {totalSlide}
-        </div>
-      </div>
-
-      {/* Area Papan Tulis Tengah */}
-      <div style={{ margin: 'auto 0' }}>
-        {/* Judul Slide dengan Garis Spidol */}
-        <div style={{ opacity: titleOpacity, marginBottom: isVertical ? '48px' : '40px' }}>
-          <h1
-            style={{
-              fontSize: isVertical ? '54px' : '58px',
+              backgroundColor: isAnak ? '#FDE047' : '#DBEAFE',
+              border: '3px solid #0F172A',
+              borderRadius: '10px',
+              padding: '6px 18px',
+              fontSize: '23px',
               fontWeight: 900,
-              lineHeight: 1.25,
-              margin: '0 0 12px 0',
             }}
           >
-            {judul}
-          </h1>
-          {/* Garis Spidol Dua Warna */}
-          <div style={{ width: '100%', maxWidth: '680px', height: '8px', backgroundColor: '#E2E8F0', borderRadius: '4px' }}>
-            <div
-              style={{
-                width: `${underlineWidth}%`,
-                height: '100%',
-                backgroundColor: '#3D8B8B',
-                borderRadius: '4px',
-              }}
-            />
-          </div>
+            CATATAN #{nomor} DARI {total}
+          </span>
+
+          {tampilkanLogo ? (
+            <div style={{ width: '190px', height: '52px', overflow: 'hidden' }}>
+              <Img
+                src={staticFile('logo.png')}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  objectPosition: 'right center',
+                  transform: 'scale(1.5)',
+                  transformOrigin: 'right center',
+                }}
+              />
+            </div>
+          ) : (
+            <span style={{ fontSize: '23px', fontWeight: 800, color: '#0284C7' }}>{brand}</span>
+          )}
         </div>
 
-        {/* Daftar Kotak Catatan Sketsa */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: isVertical ? '26px' : '22px' }}>
-          {poin.map((item, index) => {
-            const delay = 18 + index * 18;
-            const popScale = spring({
-              frame: frame - delay,
-              fps,
-              from: 0.88,
-              to: 1,
-              config: { damping: 13 },
-            });
-            const itemOpacity = interpolate(frame, [delay, delay + 10], [0, 1], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            });
+        <h2 style={{ fontSize: isVertical ? '44px' : '52px', fontWeight: 900, margin: '0 0 12px 0' }}>{judul}</h2>
+        <div
+          style={{
+            width: `${garisLebar}%`,
+            height: '6px',
+            backgroundColor: isAnak ? '#F97316' : '#2563EB',
+            borderRadius: '4px',
+          }}
+        />
+      </div>
 
-            // Animasi gambar tanda centang SVG
-            const checkDraw = interpolate(frame, [delay + 6, delay + 20], [36, 0], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            });
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', margin: 'auto 0' }}>
+        {poin.map((teks, idx) => {
+          const delay = 10 + idx * Math.max(15, Math.floor((durationInFrames - 30) / Math.max(1, poin.length)));
+          const scale = spring({ frame: Math.max(0, frame - delay), fps, from: 0.85, to: 1, config: { damping: 12 } });
 
-            return (
-              <div
-                key={index}
+          return (
+            <div
+              key={idx}
+              style={{
+                opacity: frame >= delay ? 1 : 0,
+                transform: `scale(${frame >= delay ? scale : 0.85})`,
+                backgroundColor: '#FFFFFF',
+                border: '3px solid #0F172A',
+                boxShadow: '6px 6px 0 #0F172A',
+                borderRadius: '14px',
+                padding: isVertical ? '20px 22px' : '18px 26px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '18px',
+              }}
+            >
+              <span
                 style={{
-                  opacity: itemOpacity,
-                  transform: `scale(${itemOpacity > 0 ? popScale : 0.88})`,
-                  backgroundColor: '#FFFFFF',
-                  padding: isVertical ? '28px 30px' : '24px 30px',
-                  borderRadius: '18px',
-                  border: '3px solid #1B2A4A',
-                  boxShadow: '6px 6px 0px #1B2A4A',
+                  minWidth: '40px',
+                  height: '40px',
+                  borderRadius: '8px',
+                  backgroundColor: isAnak ? '#4ADE80' : '#FBBF24',
+                  border: '3px solid #0F172A',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '22px',
+                  justifyContent: 'center',
+                  fontWeight: 900,
+                  fontSize: '22px',
                 }}
               >
-                {/* Kotak Centang Sketsa Animasi */}
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '12px',
-                    backgroundColor: '#3D8B8B',
-                    border: '2.5px solid #1B2A4A',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M5 13L9 17L19 7"
-                      stroke="#FFFFFF"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeDasharray="36"
-                      strokeDashoffset={checkDraw}
-                    />
-                  </svg>
-                </div>
-
-                <p
-                  style={{
-                    fontSize: isVertical ? '36px' : '35px',
-                    fontWeight: 600,
-                    lineHeight: 1.35,
-                    margin: 0,
-                    color: '#1B2A4A',
-                  }}
-                >
-                  {item}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+                ✓
+              </span>
+              <span style={{ fontSize: isVertical ? '29px' : '31px', fontWeight: 700, lineHeight: 1.35 }}>{teks}</span>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Indikator Progres Gaya Penggaris Bawah */}
-      <div
-        style={{
-          width: '100%',
-          height: '12px',
-          backgroundColor: '#FFFFFF',
-          border: '2.5px solid #1B2A4A',
-          borderRadius: '8px',
-          overflow: 'hidden',
-        }}
-      >
-        <div style={{ width: `${progressWidth}%`, height: '100%', backgroundColor: '#C9A961' }} />
-      </div>
+      <SubtitleWhiteboard narasi={narasiScene} />
     </AbsoluteFill>
   );
 };
 
-// 3. OUTRO PENUTUP GAYA WHITEBOARD
-export const WhiteboardOutro: React.FC<{ judul: string; pesan: string }> = ({ judul, pesan }) => {
-  const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+export const WhiteboardOutro: React.FC<{
+  brand: string;
+  tagline: string;
+  judul: string;
+  pesan: string;
+}> = ({ brand, tagline, judul, pesan }) => {
+  const { width, height } = useVideoConfig();
   const isVertical = height > width;
-
-  const scale = spring({ frame, fps, from: 0.92, to: 1, config: { damping: 14 } });
-  const opacity = interpolate(frame, [0, 18], [0, 1], { extrapolateRight: 'clamp' });
 
   return (
     <AbsoluteFill
       style={{
-        ...whiteboardPattern,
-        color: '#1B2A4A',
-        padding: isVertical ? '110px 60px' : '80px 100px',
+        backgroundColor: '#F8FAFC',
+        backgroundImage: 'radial-gradient(#CBD5E1 1.5px, transparent 1.5px)',
+        backgroundSize: '28px 28px',
+        color: '#0F172A',
+        fontFamily: 'system-ui, -apple-system, sans-serif',
         display: 'flex',
-        flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        textAlign: 'center',
-        fontFamily: '"Segoe UI", system-ui, -apple-system, sans-serif',
+        padding: isVertical ? '72px 48px 180px 48px' : '56px 90px 120px 90px',
       }}
     >
       <div
         style={{
-          opacity,
-          transform: `scale(${scale})`,
           backgroundColor: '#FFFFFF',
-          border: '4px solid #1B2A4A',
-          borderRadius: '28px',
-          boxShadow: '12px 12px 0px #3D8B8B',
-          padding: isVertical ? '72px 48px' : '64px 80px',
-          maxWidth: isVertical ? '900px' : '1260px',
-          width: '100%',
+          border: '4px solid #0F172A',
+          borderRadius: '24px',
+          boxShadow: '12px 12px 0 #0F172A',
+          padding: isVertical ? '54px 36px' : '56px 72px',
+          textAlign: 'center',
+          maxWidth: '1250px',
         }}
       >
-        <h1
-          style={{
-            fontSize: isVertical ? '62px' : '66px',
-            fontWeight: 900,
-            lineHeight: 1.25,
-            color: '#1B2A4A',
-            margin: '0 0 24px 0',
-          }}
-        >
-          {judul}
-        </h1>
-
-        <p
-          style={{
-            fontSize: isVertical ? '36px' : '35px',
-            lineHeight: 1.5,
-            color: '#334155',
-            fontWeight: 500,
-            margin: '0 0 48px 0',
-          }}
-        >
-          {pesan}
-        </p>
-
-        {/* Logo Penutup */}
-        <div
-          style={{
-            width: isVertical ? '420px' : '380px',
-            height: isVertical ? '140px' : '125px',
-            margin: '0 auto',
-            overflow: 'hidden',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Img
-            src={staticFile('logo.png')}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              transform: 'scale(1.55)',
-            }}
-          />
-        </div>
+        <h1 style={{ fontSize: isVertical ? '52px' : '62px', fontWeight: 900, margin: '0 0 20px 0' }}>{judul}</h1>
+        <p style={{ fontSize: '31px', color: '#334155', margin: '0 0 32px 0' }}>{pesan}</p>
+        {tampilkanLogo ? (
+          <div style={{ width: '280px', height: '84px', margin: '0 auto 16px auto', overflow: 'hidden' }}>
+            <Img
+              src={staticFile('logo.png')}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scale(1.5)' }}
+            />
+          </div>
+        ) : (
+          <div style={{ fontSize: '28px', fontWeight: 900, marginBottom: '12px' }}>{brand}</div>
+        )}
+        <div style={{ fontSize: '23px', fontWeight: 700, color: '#475569' }}>{tagline}</div>
       </div>
+
+      <SubtitleWhiteboard narasi={config.outro?.narasi} />
     </AbsoluteFill>
   );
 };

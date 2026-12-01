@@ -143,42 +143,81 @@ function pilihIkonOtomatis(kalimat) {
   return isMateriAnak ? 'tong_sampah' : 'dokumen';
 }
 
+const STOPWORDS_AKHIR = new Set([
+  'yang', 'dan', 'atau', 'di', 'ke', 'dari', 'untuk', 'dengan', 'pada',
+  'adalah', 'sedang', 'akan', 'tidak', 'telah', 'sudah', 'harus', 'bisa',
+  'dapat', 'oleh', 'dalam', 'secara', 'terlebih', 'lebih', 'no', 'tahun',
+]);
+
+function pecahKalimatBersih(barisList) {
+  const gabungIsi =
+    barisList
+      .map((b) => b.trim())
+      .filter(Boolean)
+      .reduce((acc, cur) => {
+        if (!acc) return cur;
+        return /[.!?:;]$/.test(acc) ? `${acc} ${cur}` : `${acc}. ${cur}`;
+      }, '') || '';
+
+  const penandaTitik = '\u0000';
+  const teksAman = gabungIsi
+    .replace(/\b(No|Th|Thn|Rp|dll|dsb|dkk|Prof|Dr|Ir|H|Hj|a\.n|u\.p|s\.d)\./gi, `$1${penandaTitik}`)
+    .replace(/(\d)\.(\d)/g, `$1${penandaTitik}$2`);
+
+  return teksAman
+    .split(/[.!?]+/)
+    .map((s) => s.replaceAll(penandaTitik, '.').replace(/\s+/g, ' ').trim())
+    .filter((s) => s.length > 5);
+}
+
+function ekstrakLabelRingkas(kalimat, fallbackIdx) {
+  const bagianJudul = kalimat.split(/\s*[—–:]\s*/)[0].trim();
+  const sumber = bagianJudul.length >= 6 && bagianJudul.length <= 45 ? bagianJudul : kalimat;
+
+  const bersih = sumber
+    .replace(/^(pertama|kedua|ketiga|keempat|contohnya|tetapi|sedangkan|sebaliknya|catatan penting|penting)[,:\s]*/i, '')
+    .replace(/[.,;:!?]+$/g, '');
+
+  const kata = bersih.split(/\s+/).filter(Boolean).slice(0, 3);
+  while (kata.length > 1 && STOPWORDS_AKHIR.has(kata[kata.length - 1].toLowerCase())) {
+    kata.pop();
+  }
+
+  return (kata.join(' ') || `POIN ${fallbackIdx + 1}`).toUpperCase();
+}
+
+function pastikanTitikAkhir(teks) {
+  const rapi = teks.trim();
+  if (!rapi) return '';
+  return /[.!?]$/.test(rapi) ? rapi : `${rapi}.`;
+}
+
 const barisCover = blokList[0].split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 const judulCover = barisCover[0] || 'JUDUL MATERI';
-const subjudulCover = barisCover[1] || 'Ringkasan Materi Edukasi';
+const subjudulCover = (barisCover[1] || 'Ringkasan Materi Edukasi').replace(/[.]+$/, '');
 
 // Batasi maksimal 12 adegan agar durasi video tetap padat dan enak ditonton
 const scenes = blokList.slice(1, 13).map((blok, idx) => {
   const baris = blok.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const judul = baris[0].toUpperCase();
-  const gabungIsi = baris.slice(1).join('. ') || baris[0];
-
-  const kalimatList = gabungIsi
-    .split(/[.!?]+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 5);
+  const kalimatList = pecahKalimatBersih(baris.length > 1 ? baris.slice(1) : [baris[0]]);
 
   // Ambil maksimal 4 kalimat inti per adegan agar narasi ringkas (~15-20 detik/adegan)
   const kalimatInti = kalimatList.slice(0, 4);
-  const narasi = kalimatInti.join('. ') + '.';
+  const narasi = kalimatInti.map((k) => pastikanTitikAkhir(k.replace(/:$/, ''))).join(' ');
   const jumlahKata = narasi.split(/\s+/).length;
   const estimasiDurasi = Math.max(8, Math.round((jumlahKata / 2.2) * 10) / 10);
   const intervalDetik = estimasiDurasi / Math.max(1, kalimatInti.length);
 
   const elemen = kalimatInti.map((kal, kIdx) => {
-    const kataKunci = kal
-      .replace(/^(pertama|kedua|ketiga|keempat|contohnya|tetapi|sedangkan|sebaliknya|catatan penting|penting)[,:\s]*/i, '')
-      .split(/\s+/)
-      .slice(0, 3)
-      .join(' ')
-      .toUpperCase();
+    const kataKunci = ekstrakLabelRingkas(kal, kIdx);
 
     const isSalah = /\b(tidak boleh|jangan|salah|kotor|banjir|berbahaya|melanggar|mengabaikan|mengira|bingung)\b/i.test(kal);
     const isBenar = /\b(wajib|bisa dimanfaatkan|bersih|kompos|daur ulang|benar|tepat|prioritas|kunci)\b/i.test(kal);
 
     return {
       ikon: pilihIkonOtomatis(kal),
-      label: kataKunci || `POIN ${kIdx + 1}`,
+      label: kataKunci,
       ...(isSalah ? { status: 'salah' } : isBenar ? { status: 'benar' } : {}),
       detik: Math.round((1.0 + kIdx * intervalDetik) * 10) / 10,
     };

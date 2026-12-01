@@ -13,13 +13,15 @@ const scenesFrames = data.scenes.reduce(
   0
 );
 const totalFrames = coverFrames + scenesFrames + outroFrames;
+const jedaTransisiT4 = Math.round(0.5 * data.fps); // Jeda 0,5 detik antar adegan di Template 4
+const totalFramesT4 = totalFrames + (data.scenes.length + 1) * jedaTransisiT4;
 
 // TEMPLATE 1: INFOGRAFIS
 const VideoTemplate1: React.FC = () => {
   let offset = coverFrames;
   return (
     <>
-      <Sequence from={0} durationInFrames={coverFrames}>
+      <Sequence durationInFrames={coverFrames}>
         <CoverScene
           brand={data.brand}
           tagline={data.tagline}
@@ -65,7 +67,7 @@ const VideoTemplate2: React.FC = () => {
   let offset = coverFrames;
   return (
     <>
-      <Sequence from={0} durationInFrames={coverFrames}>
+      <Sequence durationInFrames={coverFrames}>
         <WhiteboardCover
           brand={data.brand}
           tagline={data.tagline}
@@ -111,7 +113,7 @@ const VideoTemplate3: React.FC = () => {
   let offset = coverFrames;
   return (
     <>
-      <Sequence from={0} durationInFrames={coverFrames}>
+      <Sequence durationInFrames={coverFrames}>
         <VisualCover
           brand={data.brand}
           tagline={data.tagline}
@@ -125,13 +127,14 @@ const VideoTemplate3: React.FC = () => {
         const durasi = Math.round(scene.durasiDetik * data.fps);
         const fromFrame = offset;
         offset += durasi;
-        const gambar = (scene as { gambar?: string }).gambar;
+        const mediaScene = scene as { gambar?: string; video?: string };
+        const gambar = mediaScene.gambar || mediaScene.video;
         return (
           <Sequence key={scene.id} from={fromFrame} durationInFrames={durasi}>
             <VisualScene
               brand={data.brand}
-              nomor={idx + 1}
-              total={data.scenes.length}
+              nomorSlide={idx + 1}
+              totalSlide={data.scenes.length}
               judul={scene.judul}
               poin={scene.poin}
               gambar={gambar}
@@ -142,12 +145,7 @@ const VideoTemplate3: React.FC = () => {
       })}
 
       <Sequence from={offset} durationInFrames={outroFrames}>
-        <VisualOutro
-          brand={data.brand}
-          tagline={data.tagline}
-          judul={data.outro.judul}
-          pesan={data.outro.pesan}
-        />
+        <VisualOutro judul={data.outro.judul} pesan={data.outro.pesan} />
         <Audio src={staticFile('audio/outro.mp3')} />
       </Sequence>
     </>
@@ -156,12 +154,11 @@ const VideoTemplate3: React.FC = () => {
 
 // TEMPLATE 4: 2D VECTOR EXPLAINER + SUBTITLE OTOMATIS
 const VideoTemplate4: React.FC = () => {
-  const jedaTransisi = Math.round(0.5 * data.fps); // Jeda 0,5 detik antar adegan
   let offset = coverFrames;
 
   return (
     <>
-      <Sequence from={0} durationInFrames={coverFrames}>
+      <Sequence durationInFrames={coverFrames}>
         <ExplainerCover
           brand={data.brand}
           tagline={data.tagline}
@@ -174,7 +171,7 @@ const VideoTemplate4: React.FC = () => {
 
       {data.scenes.map((scene) => {
         const durasiAudio = Math.round(scene.durasiDetik * data.fps);
-        const totalDurasiScene = durasiAudio + jedaTransisi;
+        const totalDurasiScene = durasiAudio + jedaTransisiT4;
         const fromFrame = offset;
         offset += totalDurasiScene;
 
@@ -195,21 +192,23 @@ const VideoTemplate4: React.FC = () => {
               elemen={s.elemen}
               poin={s.poin}
               narasi={s.narasi}
+              jedaAudioFrames={jedaTransisiT4}
             />
-            <Sequence from={jedaTransisi} durationInFrames={durasiAudio}>
+            <Sequence from={jedaTransisiT4} durationInFrames={durasiAudio}>
               <Audio src={staticFile(`audio/${s.id}.mp3`)} />
             </Sequence>
           </Sequence>
         );
       })}
 
-      <Sequence from={offset} durationInFrames={outroFrames + jedaTransisi}>
+      <Sequence from={offset} durationInFrames={outroFrames + jedaTransisiT4}>
         <ExplainerOutro
           judul={data.outro.judul}
           pesan={data.outro.pesan}
           narasi={data.outro.narasi}
+          jedaAudioFrames={jedaTransisiT4}
         />
-        <Sequence from={jedaTransisi} durationInFrames={outroFrames}>
+        <Sequence from={jedaTransisiT4} durationInFrames={outroFrames}>
           <Audio src={staticFile('audio/outro.mp3')} />
         </Sequence>
       </Sequence>
@@ -274,7 +273,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="T4-Explainer-Landscape"
         component={VideoTemplate4}
-        durationInFrames={totalFrames}
+        durationInFrames={totalFramesT4}
         fps={data.fps}
         width={1920}
         height={1080}
@@ -282,7 +281,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="T4-Explainer-Vertikal"
         component={VideoTemplate4}
-        durationInFrames={totalFrames}
+        durationInFrames={totalFramesT4}
         fps={data.fps}
         width={1080}
         height={1920}
