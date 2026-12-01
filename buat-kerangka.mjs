@@ -129,7 +129,13 @@ function pilihIkonOtomatis(kalimat) {
   if (k.includes('kompos') || k.includes('pupuk')) return 'kompos';
   if (k.includes('banjir') || k.includes('selokan') || k.includes('sumbat')) return 'banjir';
   if (k.includes('bumi') || k.includes('lingkungan')) return 'bumi';
-  if (k.includes('perpres') || k.includes('perlem') || k.includes('aturan') || k.includes('dokumen') || k.includes('bast')) return 'dokumen';
+  if (/\b(tender|lelang|seleksi|kompetisi|pemilihan penyedia)\b/.test(k)) return 'palu_lelang';
+  if (/\b(hukum|peraturan|perpres|perlem|pasal|undang|sanksi|keputusan)\b/.test(k)) return 'timbangan';
+  if (/\b(wajib|larangan|pengawasan|pengendalian|aman|lindung|aturan)\b/.test(k)) return 'perisai_aturan';
+  if (/\b(efisiensi|meningkat|target|hasil|output|kinerja|evaluasi)\b/.test(k)) return 'grafik_naik';
+  if (/\b(diskusi|rapat|tim|pokja|ppk|asn|pa\/kpa|konsultasi|negosiasi)\b/.test(k)) return 'orang_diskusi';
+  if (/\b(metode|pilihan|jalur|bercabang|atau|alternatif)\b/.test(k)) return 'jalan_bercabang';
+  if (k.includes('dokumen') || k.includes('bast') || k.includes('kak') || k.includes('laporan')) return 'dokumen';
   if (k.includes('kontrak') || k.includes('jaminan') || k.includes('pesanan')) return 'kontrak';
   if (k.includes('uang') || k.includes('harga') || k.includes('hps') || k.includes('juta') || k.includes('anggaran')) return 'koin';
   if (k.includes('jadwal') || k.includes('waktu') || k.includes('persiapan')) return 'kalender';
@@ -141,6 +147,26 @@ function pilihIkonOtomatis(kalimat) {
   if (k.includes('identifikasi') || k.includes('perencanaan') || k.includes('periksa')) return 'kaca_pembesar';
   if (k.includes('bingung') || k.includes('masalah')) return 'orang_bingung';
   return isMateriAnak ? 'tong_sampah' : 'dokumen';
+}
+
+function pilihTataLetakOtomatis(judul, jumlahElemen) {
+  const j = judul.toLowerCase();
+  if (jumlahElemen >= 5 && /\b(siklus|berulang|evaluasi|pengendalian)\b/.test(j)) {
+    return 'siklus';
+  }
+  if (jumlahElemen >= 2 && jumlahElemen <= 3 && /\b(masalah|solusi|perubahan|sebelum|perbedaan|perbandingan)\b/.test(j)) {
+    return 'jembatan';
+  }
+  if (jumlahElemen >= 2 && jumlahElemen <= 4 && /\b(tahap|proses|prosedur|alur|langkah|cara|serah terima)\b/.test(j)) {
+    return 'alur';
+  }
+  if (jumlahElemen === 4 || /\b(checklist|syarat|output|kesalahan|kunci)\b/.test(j)) {
+    return 'checklist';
+  }
+  if (jumlahElemen >= 3 && /\b(dasar aturan|jenis|tipe|metode|kategori)\b/.test(j)) {
+    return 'peta_konsep';
+  }
+  return 'baris';
 }
 
 const STOPWORDS_AKHIR = new Set([
@@ -202,8 +228,9 @@ const scenes = blokList.slice(1, 13).map((blok, idx) => {
   const judul = baris[0].toUpperCase();
   const kalimatList = pecahKalimatBersih(baris.length > 1 ? baris.slice(1) : [baris[0]]);
 
-  // Ambil maksimal 4 kalimat inti per adegan agar narasi ringkas (~15-20 detik/adegan)
-  const kalimatInti = kalimatList.slice(0, 4);
+  // Ambil maksimal 5 kalimat jika cocok untuk tata letak siklus, selain itu maksimal 4 kalimat inti
+  const adalahSiklus = kalimatList.length >= 5 && /\b(siklus|berulang|evaluasi|pengendalian)\b/i.test(judul);
+  const kalimatInti = kalimatList.slice(0, adalahSiklus ? 5 : 4);
   const narasi = kalimatInti.map((k) => pastikanTitikAkhir(k.replace(/:$/, ''))).join(' ');
   const jumlahKata = narasi.split(/\s+/).length;
   const estimasiDurasi = Math.max(8, Math.round((jumlahKata / 2.2) * 10) / 10);
@@ -226,7 +253,7 @@ const scenes = blokList.slice(1, 13).map((blok, idx) => {
   return {
     id: `scene-${idx + 1}`,
     judul,
-    tataLetak: elemen.length === 4 ? 'checklist' : 'baris',
+    tataLetak: pilihTataLetakOtomatis(judul, elemen.length),
     elemen,
     poin: kalimatInti,
     narasi,

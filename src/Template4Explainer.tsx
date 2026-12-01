@@ -9,7 +9,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import artikelData from './artikel.json';
-import { SubtitleDinamis as SubtitleBersama } from './components/SubtitleDinamis';
+import { SubtitleDinamis as SubtitleBersama, type SubtitleTiming } from './components/SubtitleDinamis';
 
 const configGlobal = artikelData as {
   tampilkanLogo?: boolean;
@@ -22,16 +22,18 @@ const tampilkanSubtitle = configGlobal.tampilkanSubtitle !== false;
 // ==========================================
 // 1. KOMPONEN SUBTITLE OTOMATIS (AUTO-CAPTIONS)
 // ==========================================
-const SubtitleDinamis: React.FC<{ narasi?: string; delayFrames?: number }> = ({
-  narasi,
-  delayFrames = 0,
-}) => {
+const SubtitleDinamis: React.FC<{
+  narasi?: string;
+  timings?: SubtitleTiming[];
+  delayFrames?: number;
+}> = ({ narasi, timings, delayFrames = 0 }) => {
   const { width, height } = useVideoConfig();
   const isVertical = height > width;
 
   return (
     <SubtitleBersama
       narasi={narasi}
+      timings={timings}
       tampilkan={tampilkanSubtitle}
       delayFrames={delayFrames}
       maxKataPerLayar={isVertical ? 5 : 7}
@@ -375,6 +377,51 @@ const IkonVektor: React.FC<{ nama: string; ukuran?: number }> = ({ nama, ukuran 
         </svg>
       );
 
+    case 'palu_lelang':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <rect
+            x="38"
+            y="22"
+            width="44"
+            height="24"
+            rx="6"
+            transform="rotate(-28 60 34)"
+            fill="#F59E0B"
+            stroke={stroke}
+            strokeWidth={sw}
+          />
+          <line x1="60" y1="42" x2="88" y2="74" stroke="#92400E" strokeWidth={9} strokeLinecap="round" />
+          <line x1="60" y1="42" x2="88" y2="74" stroke={stroke} strokeWidth={sw} strokeLinecap="round" />
+          <rect x="22" y="84" width="58" height="16" rx="6" fill="#CBD5E1" stroke={stroke} strokeWidth={sw} />
+        </svg>
+      );
+
+    case 'perisai_aturan':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <path
+            d="M60 18L94 30V58C94 79 78 96 60 104C42 96 26 79 26 58V30L60 18Z"
+            fill="#38BDF8"
+            stroke={stroke}
+            strokeWidth={sw}
+            strokeLinejoin="round"
+          />
+          <path d="M44 60L55 71L78 48" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case 'grafik_naik':
+      return (
+        <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
+          <rect x="22" y="70" width="16" height="28" rx="3" fill="#93C5FD" stroke={stroke} strokeWidth={sw} />
+          <rect x="50" y="52" width="16" height="46" rx="3" fill="#38BDF8" stroke={stroke} strokeWidth={sw} />
+          <rect x="78" y="34" width="16" height="64" rx="3" fill="#22C55E" stroke={stroke} strokeWidth={sw} />
+          <path d="M24 54L52 34L86 20" stroke="#F59E0B" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+          <polyline points="74,18 88,18 88,32" stroke="#F59E0B" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
     default:
       return (
         <svg width={ukuran} height={ukuran} viewBox="0 0 120 120" fill="none">
@@ -402,6 +449,7 @@ interface ExplainerSceneProps {
   elemen?: ElemenVisual[];
   poin?: string[];
   narasi?: string;
+  timings?: SubtitleTiming[];
   jedaAudioFrames?: number;
 }
 
@@ -414,7 +462,8 @@ export const ExplainerCover: React.FC<{
   judul: string;
   subjudul: string;
   narasi?: string;
-}> = ({ tagline, judul, subjudul, narasi }) => {
+  timings?: SubtitleTiming[];
+}> = ({ tagline, judul, subjudul, narasi, timings }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -513,7 +562,7 @@ export const ExplainerCover: React.FC<{
         </div>
       </div>
 
-      <SubtitleDinamis narasi={narasi} />
+      <SubtitleDinamis narasi={narasi} timings={timings} />
     </AbsoluteFill>
   );
 };
@@ -527,6 +576,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
   elemen,
   poin = [],
   narasi,
+  timings,
   jedaAudioFrames = 0,
 }) => {
   const frame = useCurrentFrame();
@@ -875,7 +925,7 @@ export const ExplainerScene: React.FC<ExplainerSceneProps> = ({
       </div>
 
       {/* SUBTITLE OTOMATIS */}
-      <SubtitleDinamis narasi={narasi} delayFrames={jedaAudioFrames} />
+      <SubtitleDinamis narasi={narasi} timings={timings} delayFrames={jedaAudioFrames} />
 
       {/* GARIS PROGRESS TIPIS DI PALING BAWAH */}
       <div
@@ -909,8 +959,9 @@ export const ExplainerOutro: React.FC<{
   judul: string;
   pesan: string;
   narasi?: string;
+  timings?: SubtitleTiming[];
   jedaAudioFrames?: number;
-}> = ({ judul, pesan, narasi, jedaAudioFrames = 0 }) => {
+}> = ({ judul, pesan, narasi, timings, jedaAudioFrames = 0 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -957,7 +1008,7 @@ export const ExplainerOutro: React.FC<{
         )}
       </div>
 
-      <SubtitleDinamis narasi={narasi} delayFrames={jedaAudioFrames} />
+      <SubtitleDinamis narasi={narasi} timings={timings} delayFrames={jedaAudioFrames} />
     </AbsoluteFill>
   );
 };

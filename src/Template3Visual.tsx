@@ -9,6 +9,36 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import artikelData from './artikel.json';
+import { SubtitleDinamis, type SubtitleTiming } from './components/SubtitleDinamis';
+
+const config = artikelData as {
+  brand?: string;
+  tampilkanLogo?: boolean;
+  tampilkanSubtitle?: boolean;
+  cover?: { narasi?: string; timings?: SubtitleTiming[] };
+  scenes?: { narasi?: string; timings?: SubtitleTiming[] }[];
+  outro?: { narasi?: string; timings?: SubtitleTiming[] };
+};
+
+const tampilkanLogo = config.tampilkanLogo !== false;
+const tampilkanSubtitle = config.tampilkanSubtitle !== false;
+
+const SubtitleVisual: React.FC<{ narasi?: string; timings?: SubtitleTiming[] }> = ({
+  narasi,
+  timings,
+}) => (
+  <SubtitleDinamis
+    narasi={narasi}
+    timings={timings}
+    tampilkan={tampilkanSubtitle}
+    backgroundColor="rgba(27, 42, 74, 0.94)"
+    borderColor="#C9A961"
+    bottomVertical={76}
+    bottomLandscape={30}
+    boxShadow="0 8px 20px rgba(0, 0, 0, 0.22)"
+  />
+);
 
 // Fungsi bantu untuk mendeteksi apakah file berformat video (.mp4 / .webm)
 const isVideoFile = (filename?: string): boolean => {
@@ -24,7 +54,9 @@ export const VisualCover: React.FC<{
   judul: string;
   subjudul: string;
   gambarCover?: string;
-}> = ({ tagline, judul, subjudul, gambarCover }) => {
+  narasi?: string;
+  timings?: SubtitleTiming[];
+}> = ({ brand, tagline, judul, subjudul, gambarCover, narasi, timings }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -101,30 +133,48 @@ export const VisualCover: React.FC<{
         }}
       >
         <div style={{ opacity, transform: `scale(${scale})`, maxWidth: isVertical ? '920px' : '1380px' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: '#F8F8F6',
-              width: isVertical ? '440px' : '400px',
-              height: isVertical ? '150px' : '135px',
-              borderRadius: '22px',
-              overflow: 'hidden',
-              marginBottom: isVertical ? '44px' : '34px',
-              boxShadow: '0 10px 25px rgba(0,0,0,0.25)',
-            }}
-          >
-            <Img
-              src={staticFile('logo.png')}
+          {tampilkanLogo ? (
+            <div
               style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                transform: 'scale(1.55)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: '#F8F8F6',
+                width: isVertical ? '440px' : '400px',
+                height: isVertical ? '150px' : '135px',
+                borderRadius: '22px',
+                overflow: 'hidden',
+                marginBottom: isVertical ? '44px' : '34px',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.25)',
               }}
-            />
-          </div>
+            >
+              <Img
+                src={staticFile('logo.png')}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  transform: 'scale(1.55)',
+                }}
+              />
+            </div>
+          ) : (
+            <div
+              style={{
+                display: 'inline-block',
+                backgroundColor: '#3D8B8B',
+                color: '#FFFFFF',
+                padding: '12px 32px',
+                borderRadius: '999px',
+                fontSize: isVertical ? '28px' : '26px',
+                fontWeight: 800,
+                marginBottom: isVertical ? '38px' : '30px',
+                border: '3px solid #C9A961',
+              }}
+            >
+              {brand}
+            </div>
+          )}
 
           <h1
             style={{
@@ -155,7 +205,7 @@ export const VisualCover: React.FC<{
         <div
           style={{
             position: 'absolute',
-            bottom: isVertical ? '110px' : '46px',
+            bottom: isVertical ? (tampilkanSubtitle ? '170px' : '110px') : tampilkanSubtitle ? '115px' : '46px',
             fontSize: isVertical ? '26px' : '24px',
             color: '#C9A961',
           }}
@@ -163,6 +213,8 @@ export const VisualCover: React.FC<{
           {tagline}
         </div>
       </div>
+
+      <SubtitleVisual narasi={narasi ?? config.cover?.narasi} timings={timings ?? config.cover?.timings} />
     </AbsoluteFill>
   );
 };
@@ -175,6 +227,8 @@ interface VisualSceneProps {
   nomorSlide: number;
   totalSlide: number;
   gambar?: string;
+  narasi?: string;
+  timings?: SubtitleTiming[];
 }
 
 export const VisualScene: React.FC<VisualSceneProps> = ({
@@ -184,6 +238,8 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
   nomorSlide,
   totalSlide,
   gambar,
+  narasi,
+  timings,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
@@ -198,13 +254,22 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
   const cardScale = spring({ frame, fps, from: 0.94, to: 1, config: { damping: 14 } });
 
   const showMedia = Boolean(gambar) && !mediaError;
+  const sceneData = config.scenes?.[nomorSlide - 1];
+  const narasiScene = narasi ?? sceneData?.narasi;
+  const timingsScene = timings ?? sceneData?.timings;
 
   return (
     <AbsoluteFill
       style={{
         backgroundColor: '#F8F8F6',
         color: '#1B2A4A',
-        padding: isVertical ? '95px 56px 125px 56px' : '54px 80px',
+        padding: isVertical
+          ? tampilkanSubtitle
+            ? '80px 56px 175px 56px'
+            : '95px 56px 125px 56px'
+          : tampilkanSubtitle
+            ? '42px 80px 115px 80px'
+            : '54px 80px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -213,27 +278,33 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
     >
       {/* Header Atas */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div
-          style={{
-            width: isVertical ? '330px' : '290px',
-            height: isVertical ? '100px' : '85px',
-            overflow: 'hidden',
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          <Img
-            src={staticFile('logo.png')}
+        {tampilkanLogo ? (
+          <div
             style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              objectPosition: 'left center',
-              transform: 'scale(1.55)',
-              transformOrigin: 'left center',
+              width: isVertical ? '330px' : '290px',
+              height: isVertical ? '100px' : '85px',
+              overflow: 'hidden',
+              display: 'flex',
+              alignItems: 'center',
             }}
-          />
-        </div>
+          >
+            <Img
+              src={staticFile('logo.png')}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                objectPosition: 'left center',
+                transform: 'scale(1.55)',
+                transformOrigin: 'left center',
+              }}
+            />
+          </div>
+        ) : (
+          <span style={{ fontSize: isVertical ? '28px' : '26px', fontWeight: 800, color: '#3D8B8B' }}>
+            {brand || config.brand || 'Edukasi'}
+          </span>
+        )}
 
         <span
           style={{
@@ -426,12 +497,21 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
       <div style={{ width: '100%', height: '10px', backgroundColor: '#E2E8F0', borderRadius: '5px', overflow: 'hidden' }}>
         <div style={{ width: `${progressWidth}%`, height: '100%', backgroundColor: '#C9A961' }} />
       </div>
+
+      <SubtitleVisual narasi={narasiScene} timings={timingsScene} />
     </AbsoluteFill>
   );
 };
 
 // 3. OUTRO PENUTUP VISUAL EXPLAINER
-export const VisualOutro: React.FC<{ judul: string; pesan: string }> = ({ judul, pesan }) => {
+export const VisualOutro: React.FC<{
+  brand?: string;
+  tagline?: string;
+  judul: string;
+  pesan: string;
+  narasi?: string;
+  timings?: SubtitleTiming[];
+}> = ({ brand, tagline, judul, pesan, narasi, timings }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -443,7 +523,7 @@ export const VisualOutro: React.FC<{ judul: string; pesan: string }> = ({ judul,
       style={{
         backgroundColor: '#1B2A4A',
         color: '#F8F8F6',
-        padding: isVertical ? '120px 64px' : '100px',
+        padding: isVertical ? '100px 64px 180px 64px' : '80px 100px 130px 100px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -475,30 +555,41 @@ export const VisualOutro: React.FC<{ judul: string; pesan: string }> = ({ judul,
           {pesan}
         </p>
 
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: '#F8F8F6',
-            width: isVertical ? '440px' : '400px',
-            height: isVertical ? '150px' : '135px',
-            borderRadius: '22px',
-            overflow: 'hidden',
-            boxShadow: '0 10px 25px rgba(0,0,0,0.22)',
-          }}
-        >
-          <Img
-            src={staticFile('logo.png')}
+        {tampilkanLogo ? (
+          <div
             style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              transform: 'scale(1.55)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: '#F8F8F6',
+              width: isVertical ? '440px' : '400px',
+              height: isVertical ? '150px' : '135px',
+              borderRadius: '22px',
+              overflow: 'hidden',
+              boxShadow: '0 10px 25px rgba(0,0,0,0.22)',
             }}
-          />
-        </div>
+          >
+            <Img
+              src={staticFile('logo.png')}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                transform: 'scale(1.55)',
+              }}
+            />
+          </div>
+        ) : (
+          <div>
+            <div style={{ fontSize: '30px', fontWeight: 800, color: '#3D8B8B', marginBottom: '8px' }}>
+              {brand || config.brand}
+            </div>
+            {tagline && <div style={{ fontSize: '24px', color: '#C9A961' }}>{tagline}</div>}
+          </div>
+        )}
       </div>
+
+      <SubtitleVisual narasi={narasi ?? config.outro?.narasi} timings={timings ?? config.outro?.timings} />
     </AbsoluteFill>
   );
 };

@@ -8,19 +8,21 @@ import {
   useVideoConfig,
 } from 'remotion';
 import artikelData from './artikel.json';
-import { SubtitleDinamis } from './components/SubtitleDinamis';
+import { SubtitleDinamis, type SubtitleTiming } from './components/SubtitleDinamis';
 
 const config = artikelData as {
   tampilkanLogo?: boolean;
   tampilkanSubtitle?: boolean;
-  cover?: { narasi?: string };
-  scenes?: { narasi?: string }[];
-  outro?: { narasi?: string };
+  cover?: { narasi?: string; timings?: SubtitleTiming[] };
+  scenes?: { narasi?: string; timings?: SubtitleTiming[] }[];
+  outro?: { narasi?: string; timings?: SubtitleTiming[] };
 };
 
 const tampilkanLogo = config.tampilkanLogo !== false;
 const tampilkanSubtitle = config.tampilkanSubtitle !== false;
 const isAnak = !tampilkanLogo;
+
+export const bgTemaInfografis = isAnak ? '#FFFBEB' : '#0F172A';
 
 const tema = isAnak
   ? {
@@ -42,9 +44,13 @@ const tema = isAnak
       border: '#334155',
     };
 
-const SubtitleInfografis: React.FC<{ narasi?: string }> = ({ narasi }) => (
+const SubtitleInfografis: React.FC<{ narasi?: string; timings?: SubtitleTiming[] }> = ({
+  narasi,
+  timings,
+}) => (
   <SubtitleDinamis
     narasi={narasi}
+    timings={timings}
     tampilkan={tampilkanSubtitle}
     backgroundColor="rgba(15, 23, 42, 0.92)"
     borderColor={tema.aksen}
@@ -139,7 +145,7 @@ export const CoverScene: React.FC<{
         </div>
       </div>
 
-      <SubtitleInfografis narasi={config.cover?.narasi} />
+      <SubtitleInfografis narasi={config.cover?.narasi} timings={config.cover?.timings} />
     </AbsoluteFill>
   );
 };
@@ -154,7 +160,9 @@ export const EduScene: React.FC<{
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
   const isVertical = height > width;
-  const narasiScene = config.scenes?.[nomor - 1]?.narasi;
+  const sceneData = config.scenes?.[nomor - 1];
+  const narasiScene = sceneData?.narasi;
+  const timingsScene = sceneData?.timings;
 
   return (
     <AbsoluteFill
@@ -258,7 +266,7 @@ export const EduScene: React.FC<{
         })}
       </div>
 
-      <SubtitleInfografis narasi={narasiScene} />
+      <SubtitleInfografis narasi={narasiScene} timings={timingsScene} />
     </AbsoluteFill>
   );
 };
@@ -306,7 +314,7 @@ export const OutroScene: React.FC<{
         <div style={{ fontSize: '24px', fontWeight: 700, color: tema.aksen }}>{tagline}</div>
       </div>
 
-      <SubtitleInfografis narasi={config.outro?.narasi} />
+      <SubtitleInfografis narasi={config.outro?.narasi} timings={config.outro?.timings} />
     </AbsoluteFill>
   );
 };

@@ -1,8 +1,15 @@
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 
+export interface SubtitleTiming {
+  teks: string;
+  mulai: number;
+  selesai: number;
+}
+
 export interface SubtitleDinamisProps {
   narasi?: string;
+  timings?: SubtitleTiming[];
   tampilkan?: boolean;
   delayFrames?: number;
   maxKataPerLayar?: number;
@@ -16,12 +23,46 @@ export interface SubtitleDinamisProps {
   boxShadow?: string;
 }
 
+function bagiTeksMenjadiPotongan(teks: string, perLayar: number): string[] {
+  const kataList = teks.trim().split(/\s+/).filter(Boolean);
+  const potonganList: string[] = [];
+  for (let i = 0; i < kataList.length; i += perLayar) {
+    potonganList.push(kataList.slice(i, i + perLayar).join(' '));
+  }
+  return potonganList;
+}
+
+function pilihPotonganProporsional(
+  potonganList: string[],
+  posisi: number,
+  totalDurasi: number
+): string {
+  if (potonganList.length === 0) return '';
+  if (potonganList.length === 1) return potonganList[0];
+
+  const totalKata = potonganList.reduce((acc, p) => acc + p.split(/\s+/).length, 0);
+  let akumulasi = 0;
+  let teksAktif = potonganList[potonganList.length - 1];
+
+  for (const bagian of potonganList) {
+    const porsi = (bagian.split(/\s+/).length / Math.max(1, totalKata)) * totalDurasi;
+    if (posisi >= akumulasi && posisi < akumulasi + porsi) {
+      teksAktif = bagian;
+      break;
+    }
+    akumulasi += porsi;
+  }
+
+  return teksAktif;
+}
+
 /**
  * Menampilkan subtitle otomatis yang dipecah per beberapa kata
- * dan disinkronkan secara proporsional dengan durasi audio.
+ * dan disinkronkan dengan timings per kalimat (jika tersedia) atau durasi total audio.
  */
 export const SubtitleDinamis: React.FC<SubtitleDinamisProps> = ({
   narasi,
+  timings,
   tampilkan = true,
   delayFrames = 0,
   maxKataPerLayar,
@@ -35,41 +76,54 @@ export const SubtitleDinamis: React.FC<SubtitleDinamisProps> = ({
   boxShadow = '0 8px 20px rgba(0, 0, 0, 0.18)',
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames, width, height } = useVideoConfig();
+  const { fps, durationInFrames, width, height } = useVideoConfig();
   const isVertical = height > width;
 
-  if (!tampilkan || !narasi || !narasi.trim()) {
+  if (!tampilkan) {
     return null;
   }
 
-  // Jangan tampilkan subtitle sebelum jeda transisi audio selesai
+  const punyaTimings = Array.isArray(timings) && timings.length > 0;
+  if (!punyaTimings && (!narasi || !narasi.trim())) {
+    return null;
+  }
+
   if (frame < delayFrames) {
     return null;
   }
 
   const frameAktif = frame - delayFrames;
   const durasiEfektif = Math.max(1, durationInFrames - delayFrames);
-
-  const kataList = narasi.trim().split(/\s+/);
   const perLayar = maxKataPerLayar ?? (isVertical ? 5 : 8);
-  const potonganList: string[] = [];
 
-  for (let i = 0; i < kataList.length; i += perLayar) {
-    potonganList.push(kataList.slice(i, i + perLayar).join(' '));
+  let teksAktif = '';
+
+  if (punyaTimings) {
+    const detikAktif = frameAktif / fps;
+    let segmenAktif = timings[timings.length - 1];
+
+    if (detikAktif < timings[0].mulai) {
+      segmenAktif = timings[0];
+    } else {
+      for (const seg of timings) {
+        if (detikAktif >= seg.mulai && detikAktif < seg.selesai) {
+          segmenAktif = seg;
+          break;
+        }
+      }
+    }
+
+    const potonganSegmen = bagiTeksMenjadiPotongan(segmenAktif.teks, perLayar);
+    const durasiSegmen = Math.max(0.1, segmenAktif.selesai - segmenAktif.mulai);
+    const posisiDalamSegmen = Math.max(0, Math.min(durasiSegmen, detikAktif - segmenAktif.mulai));
+    teksAktif = pilihPotonganProporsional(potonganSegmen, posisiDalamSegmen, durasiSegmen);
+  } else if (narasi) {
+    const potonganList = bagiTeksMenjadiPotongan(narasi, perLayar);
+    teksAktif = pilihPotonganProporsional(potonganList, frameAktif, durasiEfektif);
   }
 
-  const totalKata = kataList.length;
-  let frameAkumulasi = 0;
-  let teksAktif = potonganList[potonganList.length - 1];
-
-  for (const bagian of potonganList) {
-    const jumlahKataBagian = bagian.split(/\s+/).length;
-    const durasiBagian = Math.max(1, Math.round((jumlahKataBagian / totalKata) * durasiEfektif));
-    if (frameAktif >= frameAkumulasi && frameAktif < frameAkumulasi + durasiBagian) {
-      teksAktif = bagian;
-      break;
-    }
-    frameAkumulasi += durasiBagian;
+  if (!teksAktif) {
+    return null;
   }
 
   return (

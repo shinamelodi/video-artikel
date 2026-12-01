@@ -9,23 +9,27 @@ import {
   useVideoConfig,
 } from 'remotion';
 import artikelData from './artikel.json';
-import { SubtitleDinamis } from './components/SubtitleDinamis';
+import { SubtitleDinamis, type SubtitleTiming } from './components/SubtitleDinamis';
 
 const config = artikelData as {
   tampilkanLogo?: boolean;
   tampilkanSubtitle?: boolean;
-  cover?: { narasi?: string };
-  scenes?: { narasi?: string }[];
-  outro?: { narasi?: string };
+  cover?: { narasi?: string; timings?: SubtitleTiming[] };
+  scenes?: { narasi?: string; timings?: SubtitleTiming[] }[];
+  outro?: { narasi?: string; timings?: SubtitleTiming[] };
 };
 
 const tampilkanLogo = config.tampilkanLogo !== false;
 const tampilkanSubtitle = config.tampilkanSubtitle !== false;
 const isAnak = !tampilkanLogo;
 
-const SubtitleWhiteboard: React.FC<{ narasi?: string }> = ({ narasi }) => (
+const SubtitleWhiteboard: React.FC<{ narasi?: string; timings?: SubtitleTiming[] }> = ({
+  narasi,
+  timings,
+}) => (
   <SubtitleDinamis
     narasi={narasi}
+    timings={timings}
     tampilkan={tampilkanSubtitle}
     backgroundColor="#1E293B"
     borderColor={isAnak ? '#F97316' : '#2563EB'}
@@ -116,7 +120,7 @@ export const WhiteboardCover: React.FC<{
         </div>
       </div>
 
-      <SubtitleWhiteboard narasi={config.cover?.narasi} />
+      <SubtitleWhiteboard narasi={config.cover?.narasi} timings={config.cover?.timings} />
     </AbsoluteFill>
   );
 };
@@ -131,7 +135,9 @@ export const WhiteboardScene: React.FC<{
   const frame = useCurrentFrame();
   const { fps, durationInFrames, width, height } = useVideoConfig();
   const isVertical = height > width;
-  const narasiScene = config.scenes?.[nomor - 1]?.narasi;
+  const sceneData = config.scenes?.[nomor - 1];
+  const narasiScene = sceneData?.narasi;
+  const timingsScene = sceneData?.timings;
   const garisLebar = interpolate(frame, [0, 20], [0, 100], { extrapolateRight: 'clamp' });
 
   return (
@@ -236,7 +242,7 @@ export const WhiteboardScene: React.FC<{
         })}
       </div>
 
-      <SubtitleWhiteboard narasi={narasiScene} />
+      <SubtitleWhiteboard narasi={narasiScene} timings={timingsScene} />
     </AbsoluteFill>
   );
 };
@@ -290,7 +296,7 @@ export const WhiteboardOutro: React.FC<{
         <div style={{ fontSize: '23px', fontWeight: 700, color: '#475569' }}>{tagline}</div>
       </div>
 
-      <SubtitleWhiteboard narasi={config.outro?.narasi} />
+      <SubtitleWhiteboard narasi={config.outro?.narasi} timings={config.outro?.timings} />
     </AbsoluteFill>
   );
 };

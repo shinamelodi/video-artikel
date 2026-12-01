@@ -1,10 +1,20 @@
 import React from 'react';
 import { Audio, Composition, Sequence, staticFile } from 'remotion';
 import data from './artikel.json';
-import { CoverScene, EduScene, OutroScene } from './Template1Infografis';
+import { bgTemaInfografis, CoverScene, EduScene, OutroScene } from './Template1Infografis';
 import { WhiteboardCover, WhiteboardScene, WhiteboardOutro } from './Template2Whiteboard';
 import { VisualCover, VisualScene, VisualOutro } from './Template3Visual';
 import { ExplainerCover, ExplainerScene, ExplainerOutro, ElemenVisual } from './Template4Explainer';
+import { SceneTransition } from './components/SceneTransition';
+import type { SubtitleTiming } from './components/SubtitleDinamis';
+
+type BagianDenganTimings = {
+  narasi?: string;
+  timings?: SubtitleTiming[];
+};
+
+const coverMeta = data.cover as BagianDenganTimings;
+const outroMeta = data.outro as BagianDenganTimings;
 
 const coverFrames = Math.round(data.cover.durasiDetik * data.fps);
 const outroFrames = Math.round(data.outro.durasiDetik * data.fps);
@@ -22,12 +32,14 @@ const VideoTemplate1: React.FC = () => {
   return (
     <>
       <Sequence durationInFrames={coverFrames}>
-        <CoverScene
-          brand={data.brand}
-          tagline={data.tagline}
-          judul={data.cover.judul}
-          subjudul={data.cover.subjudul}
-        />
+        <SceneTransition backgroundColor={bgTemaInfografis}>
+          <CoverScene
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.cover.judul}
+            subjudul={data.cover.subjudul}
+          />
+        </SceneTransition>
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
@@ -37,25 +49,29 @@ const VideoTemplate1: React.FC = () => {
         offset += durasi;
         return (
           <Sequence key={scene.id} from={fromFrame} durationInFrames={durasi}>
-            <EduScene
-              brand={data.brand}
-              nomor={idx + 1}
-              total={data.scenes.length}
-              judul={scene.judul}
-              poin={scene.poin}
-            />
+            <SceneTransition backgroundColor={bgTemaInfografis}>
+              <EduScene
+                brand={data.brand}
+                nomor={idx + 1}
+                total={data.scenes.length}
+                judul={scene.judul}
+                poin={scene.poin}
+              />
+            </SceneTransition>
             <Audio src={staticFile(`audio/${scene.id}.mp3`)} />
           </Sequence>
         );
       })}
 
       <Sequence from={offset} durationInFrames={outroFrames}>
-        <OutroScene
-          brand={data.brand}
-          tagline={data.tagline}
-          judul={data.outro.judul}
-          pesan={data.outro.pesan}
-        />
+        <SceneTransition backgroundColor={bgTemaInfografis}>
+          <OutroScene
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.outro.judul}
+            pesan={data.outro.pesan}
+          />
+        </SceneTransition>
         <Audio src={staticFile('audio/outro.mp3')} />
       </Sequence>
     </>
@@ -68,12 +84,14 @@ const VideoTemplate2: React.FC = () => {
   return (
     <>
       <Sequence durationInFrames={coverFrames}>
-        <WhiteboardCover
-          brand={data.brand}
-          tagline={data.tagline}
-          judul={data.cover.judul}
-          subjudul={data.cover.subjudul}
-        />
+        <SceneTransition backgroundColor="#F8FAFC">
+          <WhiteboardCover
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.cover.judul}
+            subjudul={data.cover.subjudul}
+          />
+        </SceneTransition>
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
@@ -83,25 +101,29 @@ const VideoTemplate2: React.FC = () => {
         offset += durasi;
         return (
           <Sequence key={scene.id} from={fromFrame} durationInFrames={durasi}>
-            <WhiteboardScene
-              brand={data.brand}
-              nomor={idx + 1}
-              total={data.scenes.length}
-              judul={scene.judul}
-              poin={scene.poin}
-            />
+            <SceneTransition backgroundColor="#F8FAFC">
+              <WhiteboardScene
+                brand={data.brand}
+                nomor={idx + 1}
+                total={data.scenes.length}
+                judul={scene.judul}
+                poin={scene.poin}
+              />
+            </SceneTransition>
             <Audio src={staticFile(`audio/${scene.id}.mp3`)} />
           </Sequence>
         );
       })}
 
       <Sequence from={offset} durationInFrames={outroFrames}>
-        <WhiteboardOutro
-          brand={data.brand}
-          tagline={data.tagline}
-          judul={data.outro.judul}
-          pesan={data.outro.pesan}
-        />
+        <SceneTransition backgroundColor="#F8FAFC">
+          <WhiteboardOutro
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.outro.judul}
+            pesan={data.outro.pesan}
+          />
+        </SceneTransition>
         <Audio src={staticFile('audio/outro.mp3')} />
       </Sequence>
     </>
@@ -114,12 +136,16 @@ const VideoTemplate3: React.FC = () => {
   return (
     <>
       <Sequence durationInFrames={coverFrames}>
-        <VisualCover
-          brand={data.brand}
-          tagline={data.tagline}
-          judul={data.cover.judul}
-          subjudul={data.cover.subjudul}
-        />
+        <SceneTransition backgroundColor="#1B2A4A">
+          <VisualCover
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.cover.judul}
+            subjudul={data.cover.subjudul}
+            narasi={coverMeta.narasi}
+            timings={coverMeta.timings}
+          />
+        </SceneTransition>
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
@@ -127,25 +153,43 @@ const VideoTemplate3: React.FC = () => {
         const durasi = Math.round(scene.durasiDetik * data.fps);
         const fromFrame = offset;
         offset += durasi;
-        const mediaScene = scene as { gambar?: string; video?: string };
+        const mediaScene = scene as {
+          gambar?: string;
+          video?: string;
+          narasi?: string;
+          timings?: SubtitleTiming[];
+        };
         const gambar = mediaScene.gambar || mediaScene.video;
         return (
           <Sequence key={scene.id} from={fromFrame} durationInFrames={durasi}>
-            <VisualScene
-              brand={data.brand}
-              nomorSlide={idx + 1}
-              totalSlide={data.scenes.length}
-              judul={scene.judul}
-              poin={scene.poin}
-              gambar={gambar}
-            />
+            <SceneTransition backgroundColor="#F8F8F6">
+              <VisualScene
+                brand={data.brand}
+                nomorSlide={idx + 1}
+                totalSlide={data.scenes.length}
+                judul={scene.judul}
+                poin={scene.poin}
+                gambar={gambar}
+                narasi={mediaScene.narasi}
+                timings={mediaScene.timings}
+              />
+            </SceneTransition>
             <Audio src={staticFile(`audio/${scene.id}.mp3`)} />
           </Sequence>
         );
       })}
 
       <Sequence from={offset} durationInFrames={outroFrames}>
-        <VisualOutro judul={data.outro.judul} pesan={data.outro.pesan} />
+        <SceneTransition backgroundColor="#1B2A4A">
+          <VisualOutro
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.outro.judul}
+            pesan={data.outro.pesan}
+            narasi={outroMeta.narasi}
+            timings={outroMeta.timings}
+          />
+        </SceneTransition>
         <Audio src={staticFile('audio/outro.mp3')} />
       </Sequence>
     </>
@@ -159,13 +203,16 @@ const VideoTemplate4: React.FC = () => {
   return (
     <>
       <Sequence durationInFrames={coverFrames}>
-        <ExplainerCover
-          brand={data.brand}
-          tagline={data.tagline}
-          judul={data.cover.judul}
-          subjudul={data.cover.subjudul}
-          narasi={data.cover.narasi}
-        />
+        <SceneTransition backgroundColor="#FFFFFF">
+          <ExplainerCover
+            brand={data.brand}
+            tagline={data.tagline}
+            judul={data.cover.judul}
+            subjudul={data.cover.subjudul}
+            narasi={coverMeta.narasi}
+            timings={coverMeta.timings}
+          />
+        </SceneTransition>
         <Audio src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
@@ -179,6 +226,7 @@ const VideoTemplate4: React.FC = () => {
           id: string;
           judul: string;
           narasi?: string;
+          timings?: SubtitleTiming[];
           poin?: string[];
           tataLetak?: 'baris' | 'siklus' | 'jembatan' | 'alur' | 'checklist' | 'peta_konsep';
           elemen?: ElemenVisual[];
@@ -186,14 +234,17 @@ const VideoTemplate4: React.FC = () => {
 
         return (
           <Sequence key={s.id} from={fromFrame} durationInFrames={totalDurasiScene}>
-            <ExplainerScene
-              judul={s.judul}
-              tataLetak={s.tataLetak}
-              elemen={s.elemen}
-              poin={s.poin}
-              narasi={s.narasi}
-              jedaAudioFrames={jedaTransisiT4}
-            />
+            <SceneTransition backgroundColor="#FFFFFF">
+              <ExplainerScene
+                judul={s.judul}
+                tataLetak={s.tataLetak}
+                elemen={s.elemen}
+                poin={s.poin}
+                narasi={s.narasi}
+                timings={s.timings}
+                jedaAudioFrames={jedaTransisiT4}
+              />
+            </SceneTransition>
             <Sequence from={jedaTransisiT4} durationInFrames={durasiAudio}>
               <Audio src={staticFile(`audio/${s.id}.mp3`)} />
             </Sequence>
@@ -202,12 +253,15 @@ const VideoTemplate4: React.FC = () => {
       })}
 
       <Sequence from={offset} durationInFrames={outroFrames + jedaTransisiT4}>
-        <ExplainerOutro
-          judul={data.outro.judul}
-          pesan={data.outro.pesan}
-          narasi={data.outro.narasi}
-          jedaAudioFrames={jedaTransisiT4}
-        />
+        <SceneTransition backgroundColor="#FFFFFF">
+          <ExplainerOutro
+            judul={data.outro.judul}
+            pesan={data.outro.pesan}
+            narasi={outroMeta.narasi}
+            timings={outroMeta.timings}
+            jedaAudioFrames={jedaTransisiT4}
+          />
+        </SceneTransition>
         <Sequence from={jedaTransisiT4} durationInFrames={outroFrames}>
           <Audio src={staticFile('audio/outro.mp3')} />
         </Sequence>
