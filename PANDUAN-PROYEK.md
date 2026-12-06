@@ -3,7 +3,7 @@
 Sistem produksi video edukasi otomatis berbasis Remotion untuk kanal **"Sobat Pengadaan"** (*"Memahami Aturan, Memudahkan Pengadaan"*) maupun materi edukasi umum/anak (`tampilkanLogo: false`). Seluruh video diproduksi dengan **narasi suara bersih tanpa musik latar belakang**.
 
 ## 1. Spesifikasi Lingkungan & Desain
-- **Folder Proyek:** `C:\Users\BP2JK JABAR\Desktop\video-artikel`
+- **Folder Proyek:** `D:\Apk\video-artikel` (folder relatif ke `../video-manim` untuk aset hybrid)
 - **Framework & Paket:** Remotion 4 (React/TypeScript), `msedge-tts` (TTS Bahasa Indonesia gratis), `music-metadata` & `ffprobe` (pengukuran durasi & sinkronisasi segmen kalimat otomatis).
 - **Aset Visual & Audio:**
   - `public/logo.png`: Logo resmi Sobat Pengadaan (aktif saat `tampilkanLogo: true`).
