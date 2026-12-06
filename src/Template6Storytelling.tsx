@@ -587,7 +587,6 @@ export const StorytellingScene: React.FC<{
 
   const showMedia = Boolean(gambar) && !mediaError;
   const titleSlide = spring({ frame, fps, from: 22, to: 0, config: { damping: 14 } });
-  const zoomMedia = interpolate(frame, [0, durationInFrames], [1, 1.07], { extrapolateRight: 'clamp' });
   const progressBar = interpolate(frame, [0, durationInFrames], [0, 100], { extrapolateRight: 'clamp' });
   const frameDetik = frame / fps;
 
@@ -697,7 +696,7 @@ export const StorytellingScene: React.FC<{
               <Img
                 src={staticFile(`images/${gambar}`)}
                 onError={() => setMediaError(true)}
-                style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoomMedia})` }}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#FFFFFF' }}
               />
             )
           ) : (
@@ -708,7 +707,9 @@ export const StorytellingScene: React.FC<{
         {/* NARASI POIN & KOTAK KUTIPAN INTI */}
         <div
           style={{
-            width: isVertical ? '100%' : '48%',
+            flex: isVertical ? undefined : 1,
+            minWidth: 0,
+            width: isVertical ? '100%' : undefined,
             display: 'flex',
             flexDirection: 'column',
             gap: isVertical ? '14px' : '18px',

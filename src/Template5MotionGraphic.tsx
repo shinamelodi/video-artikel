@@ -687,7 +687,6 @@ export const MotionScene: React.FC<MotionSceneProps> = ({
   const titleOpacity = interpolate(frame, [0, 14], [0, 1], { extrapolateRight: 'clamp' });
   const barWidth = interpolate(frame, [6, 26], [0, 140], { extrapolateRight: 'clamp' });
   const progressWidth = interpolate(frame, [0, durationInFrames], [0, 100], { extrapolateRight: 'clamp' });
-  const imageZoom = interpolate(frame, [0, durationInFrames], [1, 1.08], { extrapolateRight: 'clamp' });
   const frameDetik = frame / fps;
 
   const getPoinTiming = (idx: number) => {
@@ -844,8 +843,8 @@ export const MotionScene: React.FC<MotionSceneProps> = ({
                 style={{
                   width: '100%',
                   height: '100%',
-                  objectFit: 'cover',
-                  transform: `scale(${imageZoom})`,
+                  objectFit: 'contain',
+                  backgroundColor: '#F8F8F6',
                 }}
               />
             )
@@ -857,7 +856,9 @@ export const MotionScene: React.FC<MotionSceneProps> = ({
         {/* PANEL PENJELASAN BERTAHAP DENGAN SOROTAN AKTIF */}
         <div
           style={{
-            width: isVertical ? '100%' : '56%',
+            flex: isVertical ? undefined : 1,
+            minWidth: 0,
+            width: isVertical ? '100%' : undefined,
             display: 'flex',
             flexDirection: 'column',
             gap: isVertical ? '16px' : '18px',

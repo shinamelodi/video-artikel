@@ -20,7 +20,8 @@
         "mulai": 6.34,
         "selesai": 9.19
       }
-    ]
+    ],
+    "gambar": "cover.svg"
   },
   "scenes": [
     {
@@ -51,7 +52,8 @@
           "mulai": 12.77,
           "selesai": 18
         }
-      ]
+      ],
+      "gambar": "scene-1.svg"
     },
     {
       "id": "scene-2",
@@ -86,7 +88,8 @@
           "mulai": 14.66,
           "selesai": 19.61
         }
-      ]
+      ],
+      "gambar": "scene-2.svg"
     },
     {
       "id": "scene-3",
@@ -111,7 +114,8 @@
           "mulai": 10.78,
           "selesai": 21.31
         }
-      ]
+      ],
+      "gambar": "scene-3.svg"
     },
     {
       "id": "scene-4",
@@ -136,7 +140,8 @@
           "mulai": 11.57,
           "selesai": 23.76
         }
-      ]
+      ],
+      "gambar": "scene-4.svg"
     }
   ],
   "outro": {

@@ -121,54 +121,75 @@ function generatePromptPack() {
   console.log(`✅ Prompt pack dibuat: ASET-PROMPTS.md (${(artikel.scenes || []).length + 1} aset).`);
 }
 
-function renderLocalSvgAsset({ id, judul, subjudul, poin = [], nomorLabel = 'COVER' }) {
+function renderLocalSvgAsset({ id, judul, subjudul, poin = [] }) {
   const isChild = artikel.tampilkanLogo === false;
   const bg = isChild ? '#FFFBEB' : '#F8F8F6';
   const primary = isChild ? '#F97316' : '#1B2A4A';
   const accent = isChild ? '#38BDF8' : '#C9A961';
   const teal = isChild ? '#4ADE80' : '#3D8B8B';
-  const textDark = '#1E293B';
+  const card = '#FFFFFF';
+  const teks = `${judul} ${subjudul} ${poin.join(' ')}`.toLowerCase();
 
-  const titleLines = wrapText(judul, 30, 3);
-  const subLines = wrapText(subjudul || poin[0] || '', 44, 2);
-  const bullets = poin.slice(0, 3);
-
-  const titleSvg = titleLines
-    .map(
-      (l, i) =>
-        `<text x="96" y="${260 + i * 58}" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" fill="${primary}">${escapeXml(l)}</text>`
-    )
-    .join('\n  ');
-
-  const subSvg = subLines
-    .map(
-      (l, i) =>
-        `<text x="96" y="${455 + i * 36}" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="500" fill="#475569">${escapeXml(l)}</text>`
-    )
-    .join('\n  ');
-
-  const bulletSvg = bullets
-    .map((b, i) => {
-      const wrapped = wrapText(b, 48, 1)[0] || b;
-      const y = 550 + i * 68;
-      return `
-  <rect x="96" y="${y - 34}" width="1088" height="52" rx="12" fill="#FFFFFF" stroke="${teal}" stroke-width="2"/>
-  <circle cx="128" cy="${y - 8}" r="10" fill="${accent}"/>
-  <text x="154" y="${y}" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="${textDark}">${escapeXml(wrapped)}</text>`;
-    })
-    .join('');
+  // Pilih ilustrasi vektor murni tanpa teks agar tidak menumpuk/terpotong di template
+  let motif = '';
+  if (id === 'cover') {
+    motif = `
+    <rect x="260" y="140" width="760" height="440" rx="36" fill="${card}" stroke="${primary}" stroke-width="8"/>
+    <rect x="320" y="200" width="260" height="320" rx="22" fill="${primary}"/>
+    <circle cx="450" cy="300" r="54" fill="${accent}"/>
+    <rect x="365" y="385" width="170" height="22" rx="11" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="390" y="425" width="120" height="18" rx="9" fill="${teal}"/>
+    <rect x="630" y="210" width="320" height="44" rx="14" fill="${teal}" opacity="0.2"/>
+    <rect x="630" y="280" width="290" height="24" rx="12" fill="${primary}" opacity="0.16"/>
+    <rect x="630" y="326" width="240" height="24" rx="12" fill="${primary}" opacity="0.12"/>
+    <rect x="630" y="390" width="140" height="120" rx="20" fill="${accent}" opacity="0.22" stroke="${accent}" stroke-width="4"/>
+    <rect x="795" y="390" width="140" height="120" rx="20" fill="${teal}" opacity="0.22" stroke="${teal}" stroke-width="4"/>`;
+  } else if (/\b(aturan|hukum|perpres|manfaat|konsekuensi|perbandingan|vs)\b/.test(teks)) {
+    motif = `
+    <line x1="640" y1="140" x2="640" y2="550" stroke="${primary}" stroke-width="14" stroke-linecap="round"/>
+    <rect x="520" y="540" width="240" height="32" rx="16" fill="${primary}"/>
+    <line x1="380" y1="220" x2="900" y2="220" stroke="${accent}" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="640" cy="220" r="24" fill="${accent}" stroke="${primary}" stroke-width="6"/>
+    <path d="M380 220 L310 380 L450 380 Z" fill="${teal}" opacity="0.22" stroke="${teal}" stroke-width="6"/>
+    <path d="M295 380 Q380 445 465 380 Z" fill="${teal}"/>
+    <path d="M900 220 L830 380 L970 380 Z" fill="${accent}" opacity="0.25" stroke="${accent}" stroke-width="6"/>
+    <path d="M815 380 Q900 445 985 380 Z" fill="${accent}"/>`;
+  } else if (/\b(mengapa|penting|tujuan|peluang|anggaran|apbn|apbd|uang|nilai)\b/.test(teks)) {
+    motif = `
+    <rect x="260" y="160" width="760" height="400" rx="30" fill="${card}" stroke="${primary}" stroke-width="7"/>
+    <rect x="340" y="360" width="110" height="140" rx="16" fill="${teal}"/>
+    <rect x="495" y="295" width="110" height="205" rx="16" fill="${accent}"/>
+    <rect x="650" y="230" width="110" height="270" rx="16" fill="${primary}"/>
+    <circle cx="885" cy="285" r="76" fill="${accent}" opacity="0.25" stroke="${accent}" stroke-width="7"/>
+    <path d="M850 285 L875 312 L925 258" fill="none" stroke="${primary}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else if (/\b(penasaran|cari|identifikasi|definisi|apa itu|konsep)\b/.test(teks)) {
+    motif = `
+    <rect x="280" y="150" width="440" height="420" rx="28" fill="${card}" stroke="${primary}" stroke-width="8"/>
+    <rect x="340" y="220" width="240" height="28" rx="14" fill="${primary}" opacity="0.22"/>
+    <rect x="340" y="275" width="300" height="22" rx="11" fill="${teal}" opacity="0.35"/>
+    <rect x="340" y="325" width="270" height="22" rx="11" fill="${primary}" opacity="0.16"/>
+    <rect x="340" y="395" width="200" height="95" rx="18" fill="${accent}" opacity="0.25" stroke="${accent}" stroke-width="4"/>
+    <circle cx="770" cy="320" r="135" fill="#FFFFFF" stroke="${teal}" stroke-width="18"/>
+    <circle cx="770" cy="320" r="88" fill="${teal}" opacity="0.14"/>
+    <line x1="868" y1="418" x2="975" y2="525" stroke="${primary}" stroke-width="26" stroke-linecap="round"/>`;
+  } else {
+    motif = `
+    <rect x="260" y="180" width="220" height="340" rx="24" fill="${card}" stroke="${primary}" stroke-width="7"/>
+    <rect x="530" y="180" width="220" height="340" rx="24" fill="${card}" stroke="${teal}" stroke-width="7"/>
+    <rect x="800" y="180" width="220" height="340" rx="24" fill="${card}" stroke="${accent}" stroke-width="7"/>
+    <circle cx="370" cy="275" r="46" fill="${primary}"/>
+    <circle cx="640" cy="275" r="46" fill="${teal}"/>
+    <circle cx="910" cy="275" r="46" fill="${accent}"/>
+    <rect x="305" y="360" width="130" height="20" rx="10" fill="${primary}" opacity="0.2"/>
+    <rect x="575" y="360" width="130" height="20" rx="10" fill="${teal}" opacity="0.25"/>
+    <rect x="845" y="360" width="130" height="20" rx="10" fill="${accent}" opacity="0.35"/>`;
+  }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
   <rect width="1280" height="720" fill="${bg}"/>
-  <circle cx="1140" cy="110" r="170" fill="${accent}" opacity="0.16"/>
-  <circle cx="1200" cy="640" r="140" fill="${teal}" opacity="0.14"/>
-  <rect x="96" y="72" width="12" height="620" rx="6" fill="${accent}" opacity="0.25"/>
-  <rect x="96" y="88" width="220" height="44" rx="22" fill="${primary}"/>
-  <text x="206" y="117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">${escapeXml(nomorLabel)}</text>
-  <text x="340" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="${teal}">${escapeXml(artikel.brand || 'Sobat Pengadaan')}</text>
-  ${titleSvg}
-  ${subSvg}
-  ${bulletSvg}
+  <circle cx="150" cy="120" r="160" fill="${accent}" opacity="0.14"/>
+  <circle cx="1140" cy="600" r="190" fill="${teal}" opacity="0.14"/>
+  ${motif}
 </svg>`;
 }
 
