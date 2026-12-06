@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#F8F8F6"/>
+  <circle cx="1140" cy="110" r="170" fill="#C9A961" opacity="0.16"/>
+  <circle cx="1200" cy="640" r="140" fill="#3D8B8B" opacity="0.14"/>
+  <rect x="96" y="72" width="12" height="620" rx="6" fill="#C9A961" opacity="0.25"/>
+  <rect x="96" y="88" width="220" height="44" rx="22" fill="#1B2A4A"/>
+  <text x="206" y="117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">COVER</text>
+  <text x="340" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#3D8B8B">Sobat Pengadaan</text>
+  <text x="96" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" fill="#1B2A4A">MENGENAL PENGADAAN BARANG &amp;</text>
+  <text x="96" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" fill="#1B2A4A">JASA PEMERINTAH</text>
+  <text x="96" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="500" fill="#475569">Dari Rasa Penasaran Hingga Memahami Aturan</text>
+  <text x="96" y="491" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="500" fill="#475569">Dasar</text>
+  
+</svg>

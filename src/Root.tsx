@@ -159,6 +159,7 @@ const VideoTemplate3: React.FC = () => {
             tagline={data.tagline}
             judul={data.cover.judul}
             subjudul={data.cover.subjudul}
+            gambarCover={coverMeta.gambar}
             narasi={coverMeta.narasi}
             timings={coverMeta.timings}
           />

@@ -32,7 +32,8 @@
     "kerangka": "node buat-kerangka.mjs",
     "suara": "node buat-suara.mjs",
     "produksi": "node produksi.mjs",
-    "sync-hybrid": "node sync-hybrid.mjs"
+    "sync-hybrid": "node sync-hybrid.mjs",
+    "aset": "node buat-aset.mjs"
   },
   "allowScripts": {
     "esbuild": false
