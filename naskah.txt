@@ -1,250 +1,200 @@
-TAHAPAN PENGADAAN BARANG/JASA PEMERINTAH
+SIAPA SAJA YANG TERLIBAT DALAM PBJ?
 Memahami Aturan, Memudahkan Pengadaan.
 
-MASALAH: KENAPA HARUS PAHAM TAHAPAN PBJ?
-Bayangkan Anda sedang membangun rumah. Anda tidak akan langsung memesan semen dan bata tanpa terlebih dahulu:
-Merencanakan berapa kamar yang dibutuhkan
-Menghitung anggaran yang tersedia
-Memilih kontraktor yang tepat
-Mengawasi proses pembangunan
-Memeriksa hasil akhir sebelum menempati
-Sama halnya dengan Pengadaan Barang/Jasa Pemerintah (PBJ). Proses ini tidak bisa dilakukan sembarangan. Ada tahapan yang harus dilalui secara berurutan, dari awal hingga akhir.
-Masalahnya: Banyak penyedia yang hanya fokus pada tahap "ikut tender" tanpa memahami keseluruhan proses. Akibatnya, mereka tidak siap ketika harus menghadapi tahapan lain seperti pelaksanaan kontrak atau serah terima. Sebaliknya, banyak ASN yang baru ditugaskan di bagian pengadaan merasa bingung karena tidak memahami alur lengkap PBJ.
-Memahami tahapan PBJ adalah kunci untuk:
-Penyedia: Mengetahui kapan harus bersiap, apa yang harus disiapkan, dan bagaimana mengikuti proses dengan benar
-PPK/Pokja/Pejabat Pengadaan: Menjalankan tugas sesuai aturan dan menghindari kesalahan prosedur
+MASALAH: KENAPA HARUS TAHU SIAPA SAJA YANG TERLIBAT?
+Bayangkan Anda sedang mengikuti sebuah pertandingan sepak bola. Anda tahu ada pemain, wasit, pelatih, dan penonton. Tapi bayangkan jika Anda tidak tahu siapa wasitnya, siapa yang boleh menendang bola, dan siapa yang hanya boleh menonton dari bangku cadangan. Kacau, bukan?
+Begitu pula dengan Pengadaan Barang/Jasa Pemerintah (PBJ). Banyak penyedia yang gagal bukan karena penawarannya mahal, tetapi karena salah alamat — mengirim dokumen ke pihak yang tidak berwenang, atau tidak memahami siapa yang sebenarnya mengevaluasi penawaran mereka.
+Di sisi lain, banyak ASN yang baru ditugaskan di bidang pengadaan masih bingung dengan pertanyaan mendasar: "Siapa saja pelaku PBJ? Apa bedanya PPK, Pejabat Pengadaan, dan Pokja Pemilihan? Lalu, siapa yang memeriksa hasil pekerjaan dan menandatangani BAST?"
+Memahami siapa saja yang terlibat dalam PBJ adalah kunci untuk:
+Penyedia: Mengetahui kepada siapa harus berkomunikasi, siapa yang berwenang menetapkan pemenang, dan siapa yang memeriksa hasil pekerjaan
+PPK/Pokja/Pejabat Pengadaan: Menjalankan tugas sesuai kewenangan masing-masing tanpa tumpang tindih
+Semua pihak: Menghindari konflik kepentingan dan memahami batas tanggung jawab
 
-DASAR ATURAN: LANDASAN HUKUM TAHAPAN PBJ
+DASAR ATURAN: LANDASAN HUKUM PELAKU PBJ
 Perpres No. 16 Tahun 2018 — Pengadaan Barang/Jasa Pemerintah (aturan pokok)
-Perpres No. 12 Tahun 2021 — Perubahan Pertama atas Perpres 16/2018
-Perpres No. 46 Tahun 2025 — Perubahan Kedua atas Perpres 16/2018
-Peraturan LKPP No. 11 Tahun 2021 — Pedoman Perencanaan PBJ
+Perpres No. 12 Tahun 2021 — Perubahan pertama Perpres 16/2018
+Perpres No. 46 Tahun 2025 — Perubahan kedua Perpres 16/2018
 Peraturan LKPP No. 12 Tahun 2021 — Pedoman Pelaksanaan PBJ Melalui Penyedia
-Peraturan LKPP No. 2 Tahun 2026 — Katalog Elektronik dalam PBJ (baru, mencabut Perlem 9/2021)
-Keputusan Kepala LKPP No. 93 Tahun 2025 — Pelaksanaan E-Purchasing via Mini Kompetisi
-Catatan penting: Perpres 46/2025 memperkuat penggunaan sistem elektronik dan e-purchasing melalui e-Katalog yang terintegrasi. Perlem LKPP No. 2 Tahun 2026 memperbarui aturan Katalog Elektronik, dan E-Purchasing kini memiliki 3 metode: Pembelian Langsung, Negosiasi Harga, dan Mini Kompetisi.
-Perubahan penting lainnya: Perpres 46/2025 menaikkan batas nilai Pengadaan Langsung untuk Pekerjaan Konstruksi menjadi Rp400 juta (dari sebelumnya Rp200 juta), serta mewajibkan penggunaan SPSE untuk pengadaan langsung di atas Rp50 juta.
+Peraturan LKPP No. 11 Tahun 2021 — Pedoman Perencanaan PBJ
+Catatan penting: Sejak Perpres No. 12 Tahun 2021, keberadaan PjPHP/PPHP (Pejabat/Panitia Pemeriksa Hasil Pekerjaan) telah dihapus. Penghapusan Pasal 15 Perpres 16/2018 ini membuat fungsi pemeriksaan hasil pekerjaan terkonsolidasi sepenuhnya menjadi tanggung jawab Pejabat Pembuat Komitmen (PPK). Perpres 46/2025 melanjutkan dan menegaskan struktur pelaku pengadaan tanpa PjPHP/PPHP.
 
-PENJELASAN: TAHAPAN PBJ SECARA UMUM
-Secara umum, Pengadaan Barang/Jasa Pemerintah dimulai dari perencanaan, persiapan pengadaan, melakukan pengadaan (melalui swakelola atau pemilihan penyedia), pelaksanaan kontrak, dan serah terima barang/jasa.
+PENJELASAN: SIAPA SAJA PELAKU PBJ?
+Berdasarkan Perpres No. 16 Tahun 2018 Pasal 8 sebagaimana diubah dengan Perpres No. 12 Tahun 2021 dan dilanjutkan oleh Perpres No. 46 Tahun 2025, Pelaku Pengadaan Barang/Jasa terdiri atas:
+PA — Pengguna Anggaran
+KPA — Kuasa Pengguna Anggaran
+PPK — Pejabat Pembuat Komitmen
+Pejabat Pengadaan
+Pokja Pemilihan
+Agen Pengadaan
+Penyelenggara Swakelola
+Penyedia
+Penting: PjPHP/PPHP sudah tidak ada lagi dalam struktur pelaku PBJ. Ketentuan huruf g Pasal 8 yang sebelumnya mengatur PjPHP/PPHP telah dihapus.
 
-TAHAP 1: PERENCANAAN PENGADAAN
-Tahap ini adalah fondasi seluruh proses PBJ. Jika perencanaan buruk, maka seluruh proses selanjutnya akan bermasalah.
-Apa yang dilakukan?
-Identifikasi Kebutuhan Menentukan apa yang benar-benar dibutuhkan sesuai Rencana Kerja Anggaran. Melakukan analisis kebutuhan bersama pengguna anggaran.
-Penyusunan Spesifikasi Teknis/KAK Menyusun spesifikasi teknis atau Kerangka Acuan Kerja (KAK) yang jelas. Spesifikasi harus netral, tidak mengarah ke merek tertentu.
-Analisis Ketersediaan Mengecek ketersediaan barang/jasa di pasar. Memprioritaskan produk dalam negeri.
-Penyusunan HPS Menyusun Harga Perkiraan Sendiri berdasarkan data pasar yang valid.
-Pemaketan dan Konsolidasi Mengelompokkan pekerjaan sejenis untuk efisiensi. Memperhatikan larangan memecah paket untuk menghindari tender.
-Penetapan Metode Pengadaan Menentukan cara pengadaan: swakelola atau pemilihan penyedia. Menentukan metode pemilihan: e-purchasing, tender, seleksi, pengadaan langsung, dll.
-Publikasi RUP Memasukkan paket pengadaan ke Rencana Umum Pengadaan (RUP).
-Output Tahap Ini:
-Dokumen perencanaan yang lengkap
-RUP yang sudah dipublikasikan
-HPS yang sudah disusun
+PA — PENGGUNA ANGGARAN
+Pengguna Anggaran (PA) adalah pejabat pemegang kewenangan penggunaan anggaran Kementerian Negara/Lembaga/Perangkat Daerah.
+Tugas dan kewenangan PA:
+Melakukan tindakan yang mengakibatkan pengeluaran anggaran belanja
+Mengadakan perjanjian dengan pihak lain dalam batas anggaran belanja yang telah ditetapkan
+Menetapkan perencanaan pengadaan
+Menetapkan dan mengumumkan RUP (Rencana Umum Pengadaan)
+Melaksanakan konsolidasi PBJ
+Menetapkan PPK
+Menetapkan Pejabat Pengadaan
+Menetapkan Penyelenggara Swakelola
+Menetapkan pemenang pemilihan untuk paket bernilai di atas Rp100 miliar (barang/konstruksi/jasa lainnya) atau di atas Rp10 miliar (jasa konsultansi)
+Analogi sederhana: PA seperti "pemilik rumah" yang punya kuasa penuh atas anggaran. Ia menentukan apa yang mau dibangun, siapa yang mengerjakan, dan berapa anggarannya.
 
-TAHAP 2: PERSIAPAN PENGADAAN
-Kapan dimulai? Persiapan pengadaan dapat dilaksanakan setelah RKA-K/L disetujui oleh DPR atau RKA Perangkat Daerah disetujui oleh DPRD.
-Apa yang dilakukan?
-Penetapan Tim/Pokja Menetapkan Pokja Pemilihan atau Pejabat Pengadaan. Menetapkan PPK (Pejabat Pembuat Komitmen).
-Finalisasi Dokumen Menyempurnakan KAK/Spesifikasi Teknis. Menyusun Rancangan Kontrak. Menyusun Dokumen Pemilihan.
-Penetapan Jadwal Menyusun jadwal pemilihan yang realistis.
-Persetujuan Mendapatkan persetujuan dari PA/KPA.
-Output Tahap Ini:
-Dokumen pemilihan yang siap
-Tim yang sudah ditetapkan
-Jadwal pemilihan
+KPA — KUASA PENGGUNA ANGGARAN
+Kuasa Pengguna Anggaran (KPA) adalah pejabat yang diberi kewenangan oleh PA untuk menggunakan anggaran.
+Tugas dan kewenangan KPA:
+Melaksanakan pendelegasian sesuai dengan pelimpahan dari PA
+Menjawab Sanggah Banding peserta Tender Pekerjaan Konstruksi
+Catatan penting: KPA dapat menugaskan PPK untuk melakukan tindakan yang mengakibatkan pengeluaran anggaran dan/atau mengadakan perjanjian. Dalam hal tidak ada personel yang dapat ditunjuk sebagai PPK, KPA dapat merangkap sebagai PPK dengan syarat tertentu sesuai Perpres 46/2025.
+Analogi sederhana: KPA seperti "mandor" yang diberi kuasa oleh pemilik rumah untuk mengelola proyek sehari-hari.
 
-TAHAP 3: PELAKSANAAN PENGADAAN
-Ini adalah tahap yang paling dikenal oleh penyedia. Ada dua cara pelaksanaan pengadaan:
+PPK — PEJABAT PEMBUAT KOMITMEN
+Pejabat Pembuat Komitmen (PPK) adalah pejabat yang diberi kewenangan oleh PA/KPA untuk mengambil keputusan dan/atau melakukan tindakan yang dapat mengakibatkan pengeluaran anggaran belanja negara.
+Tugas dan kewenangan PPK:
+Menyusun perencanaan pengadaan
+Menetapkan spesifikasi teknis/Kerangka Acuan Kerja (KAK)
+Menetapkan rancangan kontrak
+Menetapkan HPS (Harga Perkiraan Sendiri)
+Menetapkan besaran uang muka
+Melaksanakan E-purchasing untuk nilai paling sedikit di atas Rp200 juta
+Menetapkan Surat Penunjukan Penyedia Barang/Jasa (SPPBJ)
+Mengendalikan pelaksanaan kontrak
+Memeriksa dan menerima hasil pekerjaan
+Menandatangani Berita Acara Serah Terima (BAST)
+Melakukan penilaian kinerja penyedia
+Melaporkan pelaksanaan dan penyerapan anggaran
+Catatan penting: Sejak dihapusnya PjPHP/PPHP, PPK adalah satu-satunya pihak yang berwenang memeriksa hasil pekerjaan dan menandatangani BAST. Seluruh fungsi yang sebelumnya dilekatkan pada PjPHP/PPHP — terutama yang berkaitan dengan pemeriksaan, pengujian, dan penerimaan hasil pekerjaan — terkonsolidasi dan menjadi tanggung jawab penuh PPK. PPK tidak lagi dapat memposisikan PjPHP/PPHP sebagai "buffer tanggung jawab".
+Analogi sederhana: PPK seperti "manajer proyek" yang bertanggung jawab memastikan proyek berjalan sesuai rencana, mulai dari perencanaan hingga serah terima — termasuk memeriksa hasil akhir dan menandatangani berita acara.
 
-A. SWAKELOLA
-Pengadaan Barang/Jasa melalui swakelola adalah cara memperoleh barang/jasa yang dikerjakan sendiri oleh Kementerian/Lembaga/Perangkat Daerah, Kementerian/Lembaga/Perangkat Daerah lain, organisasi kemasyarakatan, atau kelompok masyarakat.
-Tipe Swakelola:
-Tipe I — Pelaksana: K/L/PD sendiri — Tim ditetapkan oleh: PA/KPA Tipe II — Pelaksana: K/L/PD lain — Tim ditetapkan oleh: Pimpinan K/L/PD pelaksana Tipe III — Pelaksana: Organisasi Kemasyarakatan — Tim ditetapkan oleh: Penanggung jawab ormas Tipe IV — Pelaksana: Kelompok Masyarakat — Tim ditetapkan oleh: Penanggung jawab pokmas
-Prosedur Swakelola:
-Perencanaan
-Persiapan
-Pelaksanaan
-Pengawasan dan Pengendalian
-Penyerahan Swakelola
-Pelaporan dan Pertanggungjawaban
+PEJABAT PENGADAAN
+Pejabat Pengadaan (PP) adalah pejabat administrasi/pejabat fungsional/personel yang bertugas melaksanakan pengadaan langsung, penunjukan langsung, dan/atau E-purchasing.
+Tugas dan kewenangan Pejabat Pengadaan:
+Menyusun rencana pemilihan penyedia melalui metode pengadaan langsung
+Menetapkan dokumen pengadaan
+Membandingkan harga dan kualitas dari minimal 2 sumber informasi yang berbeda
+Menilai kualifikasi penyedia
+Melakukan evaluasi administrasi, teknis, dan harga
+Melakukan klarifikasi dan negosiasi teknis dan harga
+Menetapkan pemenang/penyedia
+Menyampaikan hasil pemilihan kepada PPK
+Membuat laporan kepada PA/KPA
 
-B. PEMILIHAN PENYEDIA
-Pengadaan Barang/Jasa melalui penyedia adalah cara memperoleh barang/jasa yang disediakan oleh Pelaku Usaha.
-Proses Pemilihan Penyedia:
-Persiapan Pemilihan Penyedia
-Perencanaan Pemilihan Penyedia
-Melakukan Pemilihan Penyedia — melalui berbagai metode:
-Metode Pemilihan dan Keterangan:
-
-E-Purchasing — Melalui Katalog Elektronik — WAJIB jika barang/jasa tersedia
-Tender — Untuk nilai besar & kompleks (> Rp200 juta)
-Seleksi — Untuk jasa konsultansi
-Pengadaan Langsung — Untuk nilai kecil:
+Batas nilai Pengadaan Langsung (Perpres 46/2025):
 Barang/Jasa Lainnya: ≤ Rp200 juta
-Pekerjaan Konstruksi: ≤ Rp400 juta (Perpres 46/2025)
+Pekerjaan Konstruksi: ≤ Rp400 juta
 Jasa Konsultansi: ≤ Rp100 juta
-Penunjukan Langsung — Untuk keadaan tertentu
-Tender Cepat — Untuk kebutuhan mendesak
-Pelaksanaan Kontrak Pengadaan
-Pengawasan dan Pengendalian
-Penyerahan Hasil Pengadaan
 
-E-PURCHASING: METODE DAN MINI KOMPETISI
+Batas nilai E-Purchasing:
+Pembelian Langsung, Negosiasi, Mini Kompetisi: ≤ Rp200 juta
+Wilayah Papua: ≤ Rp1 miliar
+Larangan merangkap: Pejabat Pengadaan dilarang merangkap sebagai Pejabat Penandatangan Surat Perintah Membayar (PPSPM), PPK, PPTK, PPHP, Bendahara, atau Pegawai Inspektorat.
+Analogi sederhana: Pejabat Pengadaan seperti "petugas belanja" yang khusus menangani pembelian bernilai kecil hingga menengah.
 
-E-Purchasing adalah tata cara pembelian barang/jasa melalui sistem Katalog Elektronik (Perlem LKPP No. 2 Tahun 2026).
-Kewajiban E-Purchasing: E-Purchasing WAJIB dilakukan jika barang/jasa yang dibutuhkan tersedia dalam Katalog Elektronik. Pengecualian diberikan jika:
-Tidak dapat memenuhi kebutuhan (volume, spesifikasi, waktu, lokasi, layanan), atau
-Lebih efisien/efektif dengan metode lain
-Pengecualian dilakukan berdasarkan penilaian PPK dengan analisa pasar.
-Tiga Metode E-Purchasing:
-Pembelian Langsung — Untuk produk dengan harga tetap atau kebutuhan rutin — Pelaksana: Pejabat Pengadaan / PPK
-Negosiasi Harga — Untuk produk yang dapat dinegosiasikan — Pelaksana: Pejabat Pengadaan / PPK / Pokja
-Mini Kompetisi — Kompetisi antar 2+ Penyedia Katalog untuk harga terbaik — Pelaksana: Pejabat Pengadaan / PPK / Pokja
+POKJA PEMILIHAN
+Pokja Pemilihan (Kelompok Kerja Pemilihan) adalah tim yang ditetapkan oleh Kepala UKPBJ untuk melaksanakan pemilihan penyedia melalui metode tender, seleksi, atau penunjukan langsung.
+Tugas dan kewenangan Pokja Pemilihan:
+Menyusun rencana pemilihan penyedia dan menetapkan Dokumen Pemilihan
+Menetapkan besaran nominal jaminan penawaran
+Melaksanakan pemilihan penyedia mulai dari pengumuman sampai menjawab sanggah
+Melakukan evaluasi administrasi, teknis, harga, dan kualifikasi
+Menetapkan pemenang tender atau penunjukan langsung untuk paket bernilai paling tinggi Rp100 miliar (barang/konstruksi/jasa lainnya) atau Rp10 miliar (jasa konsultansi)
+Mengusulkan penetapan pemenang kepada PA untuk paket bernilai di atas batas tersebut
+Tugas Baru Pokja (Sejak Perlem LKPP 2/2026):
+Melaksanakan Mini Kompetisi > Rp200 juta (jika fitur tersedia di e-Katalog)
+Melaksanakan Negosiasi Harga > Rp200 juta
+Melakukan evaluasi Mini Kompetisi (teknis, PDN, SKP, kewajaran harga)
+Catatan penting: Pokja Pemilihan bekerja secara independen dan menjaga kerahasiaan dokumen penawaran.
+Analogi sederhana: Pokja Pemilihan seperti "panitia lomba" yang menilai semua peserta secara adil dan transparan.
 
-Batas Nilai E-Purchasing:
-Pembelian Langsung:
-≤ Rp50 juta (kategori tertentu/Toko Daring) → Pejabat Pengadaan
-≤ Rp200 juta (harga tetap) → Pejabat Pengadaan
-Rp200 juta (harga tetap) → PPK
-Negosiasi Harga:
-≤ Rp200 juta → Pejabat Pengadaan
-Rp200 juta → PPK / Pokja
-Mini Kompetisi:
-≤ Rp200 juta → Pejabat Pengadaan
-Rp200 juta → PPK / Pokja
-Wilayah Papua:
-≤ Rp1 miliar → Pejabat Pengadaan
-Rp1 miliar → PPK
+AGEN PENGADAAN
+Agen Pengadaan adalah perorangan, badan usaha, atau Unit Kerja Pengadaan Barang/Jasa (UKPBJ) yang melaksanakan sebagian atau seluruh proses pengadaan barang/jasa yang dipercayakan oleh K/L/D/I.
+Tugas dan kewenangan Agen Pengadaan:
+Melaksanakan proses pemilihan penyedia
+Tugasnya bersifat mutatis mutandis (sejalan) dengan tugas Pokja Pemilihan dan/atau PPK
+Kapan digunakan? Agen Pengadaan digunakan apabila satuan kerja tidak memiliki SDM pengadaan yang memadai, atau untuk efisiensi dan profesionalisme.
+Analogi sederhana: Agen Pengadaan seperti "kontraktor pengadaan" yang dipanggil ketika instansi tidak punya tim sendiri.
 
-BATAS NILAI PENGADAAN LANGSUNG (PERPRES 46/2025)
-Selain E-Purchasing, Pengadaan Langsung juga memiliki batas nilai yang perlu dipahami:
-Jenis Pengadaan Langsung:
-Barang/Jasa Lainnya: ≤ Rp200 juta — Tidak berubah
-Pekerjaan Konstruksi: ≤ Rp400 juta — NAIK dari Rp200 juta (Perpres 46/2025)
-Jasa Konsultansi: ≤ Rp100 juta — Tidak berubah
-Kewajiban SPSE: Pelaksanaan Pengadaan Barang/Pekerjaan Konstruksi/Jasa Lainnya dengan metode Pengadaan Langsung dengan nilai paling sedikit di atas Rp50 juta wajib menggunakan aplikasi SPSE dengan fitur transaksional. Untuk Jasa Konsultansi, pengadaan langsung juga wajib menggunakan SPSE.
+PENYELENGGARA SWAKELOLA
+Penyelenggara Swakelola adalah pihak yang melaksanakan pengadaan barang/jasa melalui swakelola, terdiri dari:
+Tim Persiapan — Tugas: Menyusun sasaran, rencana kegiatan, jadwal pelaksanaan, dan rencana biaya Tim Pelaksana — Tugas: Melaksanakan, mencatat, mengevaluasi, dan melaporkan kemajuan pelaksanaan dan penyerapan anggaran Tim Pengawas — Tugas: Mengawasi persiapan dan pelaksanaan fisik maupun administrasi swakelola
+Analogi sederhana: Penyelenggara Swakelola seperti "tim gotong royong" yang mengerjakan proyek sendiri tanpa pihak ketiga.
 
-APA ITU MINI KOMPETISI?
-Mini Kompetisi adalah metode E-Purchasing melalui Katalog Elektronik yang dilakukan terhadap 2 (dua) atau lebih Penyedia Katalog yang memiliki produk sama atau spesifikasi sejenis, dengan tujuan mendapatkan harga terbaik.
-Tiga Jenis Mini Kompetisi:
-Mini Kompetisi Barang/Jasa Lainnya — Kategori Produk Tingkat III
-Itemized: Pemenang bisa berbeda per item produk
-Non-Itemized: Hanya 1 pemenang per paket
-Mini Kompetisi Pekerjaan Konstruksi
-Mini Kompetisi Jasa Konsultansi — jika fitur tersedia
-Tahapan Mini Kompetisi (Barang/Jasa Lainnya):
-Pembuatan Paket Kompetisi (pilih RUP, jadwal, kualifikasi, produk)
-Perubahan Paket (jika perlu)
-Penawaran Kompetisi (peserta wajib punya KBLI & produk tayang)
-Perubahan Penawaran (sebelum jadwal berakhir)
-Pemberian Penjelasan (jika fitur tersedia)
-Papan Peringkat Kompetisi (otomatis oleh sistem)
-Evaluasi Penawaran (teknis + PDN + SKP + kewajaran harga)
-Penetapan Pemenang (konfirmasi ≤ 3 hari kerja)
-Pengumuman
-Pembatalan (jika memenuhi kriteria)
-Sistem Penilaian Papan Peringkat:
-Mini Kompetisi Itemized: Prioritas PDN (TKDN+BMP) → Harga Terendah
-Mini Kompetisi Non-Itemized: Skor PDN (50%) + Skor Harga (50%)
-Mini Kompetisi Konstruksi: Harga terendah → evaluasi SKP + kewajaran harga
-Penting: Mini Kompetisi hanya bisa dibatalkan jika memenuhi kriteria tertentu, salah satunya jika hanya 1 penyedia yang memasukkan penawaran.
-Bentuk Kontrak: Surat/Bukti Pesanan yang ditandatangani secara elektronik oleh PPK dan Penyedia melalui sistem Katalog Elektronik.
+PENYEDIA
+Penyedia Barang/Jasa adalah pelaku usaha yang menyediakan barang/jasa untuk memenuhi kebutuhan instansi pemerintah.
+Peran Penyedia:
+Mengikuti proses pemilihan penyedia (tender, seleksi, pengadaan langsung, e-purchasing)
+Menyampaikan penawaran sesuai persyaratan
+Melaksanakan pekerjaan sesuai kontrak
+Menyerahkan hasil pekerjaan langsung kepada PPK
+Catatan penting: Dengan dihapusnya PPHP, penyedia langsung menyerahkan barang atau jasa kepada PPK tanpa perantara PPHP.
+Analogi sederhana: Penyedia seperti "pemasok" yang menyediakan barang/jasa yang dibutuhkan pemerintah.
 
-TAHAP 4: PELAKSANAAN KONTRAK
-Setelah pemenang ditetapkan dan kontrak ditandatangani, tahap pelaksanaan dimulai.
-Jenis Kontrak:
-Lumpsum — Harga pasti dan tetap, berorientasi keluaran Harga Satuan — Harga per unit, pembayaran berdasarkan pengukuran Gabungan — Kombinasi lumpsum dan harga satuan Payung — Untuk kebutuhan berulang Biaya Plus Imbalan — Untuk keadaan darurat Berbasis Kinerja — Berdasarkan tingkat layanan Turnkey — Siap operasi
-Jaminan dalam PBJ:
-Jaminan Penawaran (untuk konstruksi/terintegrasi)
-Jaminan Sanggah Banding (konstruksi)
-Jaminan Pelaksanaan (≥ Rp200 juta, umumnya 5%)
-Jaminan Uang Muka
-Jaminan Pemeliharaan (umumnya 5% bila ada retensi)
-Pembayaran:
-Dapat dilakukan bulanan, termin, atau sekaligus
-Mengacu pada kemajuan pekerjaan yang telah diterima
-Dikurangi angsuran uang muka, retensi, dan denda bila ada
-
-TAHAP 5: SERAH TERIMA
-Tahap akhir adalah serah terima hasil pekerjaan.
-Proses:
-Penyedia mengajukan permohonan serah terima
-PPK melakukan pemeriksaan
-Jika sesuai, dibuat BAST (Berita Acara Serah Terima)
-Pembayaran termin terakhir dilakukan setelah 100% selesai dan BAST ditandatangani
-Retensi dibayar setelah berakhir masa pemeliharaan
-Catatan: Sejak dihapusnya PPHP, BAST ditandatangani oleh PPK.
-
-CONTOH: ALUR PBJ DALAM PRAKTIK
-Skenario 1: Pengadaan Alat Tulis Kantor (ATK) untuk Dinas Kesehatan
-Tahap Perencanaan — Aktivitas: Identifikasi kebutuhan ATK, penyusunan spesifikasi, HPS — Output: RUP, KAK, HPS
-Tahap Persiapan — Aktivitas: Penetapan Pejabat Pengadaan, finalisasi dokumen — Output: Dokumen pemilihan
-Tahap Pemilihan — Aktivitas: Cek e-Katalog → Mini Kompetisi (jika ada 2+ penyedia) atau Pembelian Langsung (harga tetap) — Output: Pemenang, Surat Pesanan
-Tahap Kontrak — Aktivitas: Penandatanganan Surat/Bukti Pesanan elektronik, pengiriman barang — Output: Kontrak elektronik
-Tahap Serah Terima — Aktivitas: Pemeriksaan oleh PPK, BAST — Output: BAST, pembayaran
-Skenario 2: Pengadaan Perbaikan Jalan Lingkungan
-Nilai pagu: Rp350 juta (Pekerjaan Konstruksi)
-Tersedia di e-Katalog: Tidak tersedia
-Tahap Perencanaan — Aktivitas: Identifikasi kebutuhan, penyusunan spesifikasi, HPS — Output: RUP, KAK, HPS
-Tahap Persiapan — Aktivitas: Penetapan Pejabat Pengadaan, finalisasi dokumen — Output: Dokumen pengadaan langsung
-Tahap Pemilihan — Aktivitas: Pengadaan Langsung oleh Pejabat Pengadaan (≤ Rp400 juta) — Output: Pemenang
-Tahap Kontrak — Aktivitas: Penandatanganan kontrak oleh PPK — Output: Kontrak
-Tahap Serah Terima — Aktivitas: Pemeriksaan oleh PPK, BAST — Output: BAST, pembayaran
+CONTOH: ALUR PELAKU PBJ DALAM PRAKTIK
+Skenario: Pengadaan Alat Kesehatan di Dinas Kesehatan
+PA — Menetapkan anggaran dan perencanaan pengadaan alat kesehatan
+KPA — Mendelegasikan kewenangan kepada PPK untuk melaksanakan pengadaan
+PPK — Menyusun KAK, HPS, dan rancangan kontrak; mengendalikan pelaksanaan; memeriksa hasil pekerjaan dan menandatangani BAST
+Pejabat Pengadaan — Melakukan pengadaan langsung jika nilai ≤ Rp200 juta (barang/jasa lainnya) atau ≤ Rp400 juta (pekerjaan konstruksi)
+Pokja Pemilihan — Melakukan tender jika nilai > Rp200 juta
+Penyedia — Mengirimkan alat kesehatan sesuai spesifikasi langsung kepada PPK
 
 KESALAHAN UMUM: YANG SERING TERJADI
-Perencanaan tidak matang — Dampak: Spesifikasi berubah, tender ulang
-Tidak menggunakan e-Katalog padahal tersedia — Dampak: Melanggar kewajiban E-Purchasing
-Tidak memahami metode E-Purchasing — Dampak: Salah pilih metode, proses terhambat
-Menganggap Mini Kompetisi sama dengan Tender — Dampak: Salah strategi penawaran
-Tidak cek TKDN saat Mini Kompetisi — Dampak: Kalah prioritas PDN
-Tidak konfirmasi sebagai calon pemenang — Dampak: Digugurkan, bisa kena sanksi
-Menganggap batas Pengadaan Langsung Konstruksi masih Rp200 juta — Dampak: Salah metode, potensi temuan audit
-Tidak menggunakan SPSE untuk pengadaan langsung > Rp50 juta — Dampak: Melanggar kewajiban Perpres 46/2025
+"PPHP masih ada dan bertugas memeriksa hasil pekerjaan" Fakta: PPHP sudah dihapus sejak Perpres 12/2021.
+"BAST ditandatangani PPHP" Fakta: BAST ditandatangani PPK.
+"PjPHP untuk ≤Rp100 juta, PPHP untuk >Rp100 juta" Fakta: Tidak berlaku lagi; semua menjadi tugas PPK.
+"PPK hanya menandatangani kontrak, tidak memeriksa pekerjaan" Fakta: PPK adalah pengendali utama pelaksanaan kontrak secara end-to-end, termasuk pemeriksaan dan penerimaan hasil pekerjaan.
+"Penyedia menyerahkan hasil pekerjaan ke PPHP" Fakta: Penyedia langsung menyerahkan kepada PPK.
+"PPHP bisa dijadikan buffer tanggung jawab PPK" Fakta: PPK tidak lagi dapat memposisikan PjPHP/PPHP sebagai buffer tanggung jawab.
+"Pejabat Pengadaan bisa merangkap PPK" Fakta: Dilarang merangkap sebagai PPK, PPHP, Bendahara, dll.
+"Batas Pengadaan Langsung Konstruksi masih Rp200 juta" Fakta: Sejak Perpres 46/2025, batasnya naik menjadi Rp400 juta.
 
 CARA MENERAPKAN: APA YANG HARUS ANDA LAKUKAN?
 Jika Anda Penyedia/PJ:
-Pantau RUP — ketahui paket yang akan ditenderkan
-Pastikan produk tayang di Katalog Elektronik — syarat utama ikut Mini Kompetisi
-Cek KBLI dan kategori produk — harus sesuai Kategori Produk Tingkat III
-Hitung TKDN — prioritas PDN menentukan peringkat
-Siapkan dokumen — brosur, sertifikat, data produk
-Pahami batas nilai Pengadaan Langsung Konstruksi (≤ Rp400 juta)
+Kenali peran masing-masing pihak — ketahui siapa yang berwenang dalam setiap tahap
+Pahami batas nilai — Pejabat Pengadaan untuk pengadaan langsung: Barang/Jasa Lainnya ≤ Rp200 juta, Pekerjaan Konstruksi ≤ Rp400 juta, Jasa Konsultansi ≤ Rp100 juta
+Komunikasi ke pihak yang tepat — sampaikan sanggah ke Pokja, bukan ke PPK
+Ketahui bahwa BAST ditandatangani PPK — serahkan hasil pekerjaan langsung kepada PPK
+Siapkan dokumen sesuai persyaratan — setiap pihak punya kriteria evaluasi berbeda
 Jika Anda PPK/Pokja/Pejabat Pengadaan:
-Cek ketersediaan di e-Katalog — wajib E-Purchasing jika tersedia
-Pilih metode E-Purchasing yang tepat — Pembelian Langsung, Negosiasi, atau Mini Kompetisi
-Tentukan kualifikasi usaha peserta — sesuai batas nilai
-Publikasikan paket kompetisi — min. 1 hari kerja untuk Barang/Jasa Lainnya, 3 hari untuk Konstruksi
-Lakukan evaluasi dengan teliti — teknis, PDN, SKP, kewajaran harga
+Pahami kewenangan Anda — jangan melampaui batas yang ditetapkan
+PPK harus aktif mengendalikan pelaksanaan kontrak — jangan pasif, karena PPK adalah pengendali utama
+Hindari rangkap jabatan — Pejabat Pengadaan dilarang merangkap PPK atau PPHP
+Jaga independensi — terutama Pokja Pemilihan dalam evaluasi penawaran
+Dokumentasikan semua proses — untuk audit dan pertanggungjawaban
 Gunakan SPSE untuk pengadaan langsung > Rp50 juta
 
-CHECKLIST: TAHAPAN PBJ YANG HARUS DIPASTIKAN
-Tahap Perencanaan: [ ] Identifikasi kebutuhan sudah dilakukan? [ ] Spesifikasi teknis/KAK sudah disusun? [ ] HPS sudah dihitung berdasarkan data pasar? [ ] Metode pengadaan sudah ditentukan? [ ] RUP sudah dipublikasikan?
-Tahap Persiapan: [ ] Pokja/Pejabat Pengadaan sudah ditetapkan? [ ] Dokumen pemilihan sudah lengkap? [ ] Jadwal sudah ditetapkan? [ ] Persetujuan PA/KPA sudah diperoleh?
-Tahap Pemilihan: [ ] Pengumuman sudah dipublikasikan? [ ] Evaluasi penawaran sudah dilakukan? [ ] Pemenang sudah ditetapkan? [ ] Sanggah sudah ditangani? [ ] Cek e-Katalog: apakah barang/jasa tersedia? [ ] Jika ya — sudah dilakukan E-Purchasing dengan metode yang tepat? [ ] Jika Mini Kompetisi — sudah cek TKDN, SKP, kewajaran harga? [ ] Cek batas nilai: Pengadaan Langsung Pekerjaan Konstruksi ≤ Rp400 juta [ ] Cek batas nilai: Pengadaan Langsung Barang/Jasa Lainnya ≤ Rp200 juta [ ] Cek batas nilai: Pengadaan Langsung Jasa Konsultansi ≤ Rp100 juta [ ] Cek kewajiban SPSE untuk pengadaan langsung > Rp50 juta
-Tahap Pelaksanaan Kontrak: [ ] Kontrak sudah ditandatangani? [ ] Jaminan sudah diserahkan? [ ] Monitoring kemajuan dilakukan?
-Tahap Serah Terima: [ ] Pemeriksaan sudah dilakukan? [ ] BAST sudah ditandatangani? [ ] Pembayaran sudah diproses?
+CHECKLIST: MEMAHAMI PELAKU PBJ
+[ ] Saya tahu siapa PA dan KPA di instansi saya? [ ] Saya memahami tugas dan kewenangan PPK? [ ] Saya tahu batas nilai Pejabat Pengadaan (barang/jasa lainnya ≤ Rp200 juta) [ ] Saya tahu batas nilai Pejabat Pengadaan (pekerjaan konstruksi ≤ Rp400 juta) [ ] Saya tahu batas nilai Pejabat Pengadaan (jasa konsultansi ≤ Rp100 juta) [ ] Saya tahu batas nilai Pokja vs Pejabat Pengadaan? [ ] Saya memahami bahwa PPHP sudah dihapus dan BAST ditandatangani PPK? [ ] Saya tahu kapan Agen Pengadaan digunakan? [ ] Saya memahami struktur Penyelenggara Swakelola? [ ] Saya tahu siapa yang berwenang menetapkan pemenang? [ ] Saya memahami larangan rangkap jabatan?
 
 KESIMPULAN
-Tahapan Pengadaan Barang/Jasa Pemerintah terdiri dari lima tahap utama:
-Perencanaan
-Persiapan
-Pelaksanaan Pengadaan — Swakelola atau Pemilihan Penyedia
+Pelaku Pengadaan Barang/Jasa Pemerintah berdasarkan Perpres 46/2025 terdiri dari 8 pihak (setelah penghapusan PjPHP/PPHP):
+PA — Pemegang kewenangan anggaran
+KPA — Pelaksana kewenangan PA
+PPK — Pengendali kontrak, pemeriksa hasil pekerjaan, penandatangan BAST
+Pejabat Pengadaan — Pengadaan langsung & e-purchasing
+Pokja Pemilihan — Tender, seleksi, evaluasi penawaran
+Agen Pengadaan — Pelaksana pengadaan oleh pihak ketiga
+Penyelenggara Swakelola — Pelaksana swakelola
+Penyedia — Penyedia barang/jasa
 
-E-Purchasing kini punya 3 metode: Pembelian Langsung, Negosiasi Harga, dan Mini Kompetisi
-Pengadaan Langsung: Barang/Jasa Lainnya ≤ Rp200 juta, Pekerjaan Konstruksi ≤ Rp400 juta, Jasa Konsultansi ≤ Rp100 juta
-Pelaksanaan Kontrak
-Serah Terima
-Ingat:
-Sejak Perlem LKPP No. 2 Tahun 2026, E-Purchasing wajib dilakukan jika barang/jasa tersedia di Katalog Elektronik
-Sejak Perpres 46/2025, batas Pengadaan Langsung Pekerjaan Konstruksi naik menjadi Rp400 juta
-Pengadaan langsung di atas Rp50 juta wajib menggunakan SPSE
-Perpres No. 16 Tahun 2018 tentang Pengadaan Barang/Jasa Pemerintah
-Perpres No. 12 Tahun 2021 tentang Perubahan Pertama atas Perpres 16/2018
+Batas nilai Pejabat Pengadaan (Perpres 46/2025):
+Barang/Jasa Lainnya: ≤ Rp200 juta
+Pekerjaan Konstruksi: ≤ Rp400 juta
+Jasa Konsultansi: ≤ Rp100 juta
+Memahami peran masing-masing pihak adalah kunci untuk:
+Penyedia: Mengetahui ke mana harus berkomunikasi dan siapa yang mengevaluasi
+ASN: Menjalankan tugas sesuai kewenangan tanpa tumpang tindih
+Semua pihak: Menghindari konflik kepentingan dan memastikan PBJ berjalan transparan
+Ingat: PBJ bukan hanya tentang "beli barang". Ini adalah sistem yang melibatkan banyak pihak dengan peran dan kewenangan masing-masing. Pahami peran Anda — dan peran orang lain.
+Perpres No. 16 Tahun 2018 tentang Pengadaan Barang/Jasa Pemerintah (Pasal 8)
+Perpres No. 12 Tahun 2021 tentang Perubahan atas Perpres 16/2018
 Perpres No. 46 Tahun 2025 tentang Perubahan Kedua atas Perpres 16/2018
-Peraturan LKPP No. 11 Tahun 2021 tentang Pedoman Perencanaan PBJ
-Peraturan LKPP No. 12 Tahun 2021 tentang Pedoman Pelaksanaan PBJ
+Peraturan LKPP No. 12 Tahun 2021 tentang Pedoman Pelaksanaan PBJ Melalui Penyedia
 Peraturan LKPP No. 2 Tahun 2026 tentang Katalog Elektronik dalam PBJ
-Keputusan Kepala LKPP No. 93 Tahun 2025 tentang Pelaksanaan E-Purchasing via Mini Kompetisi
+LKPP: https://www.lkpp.go.id
+JDIH BPK: https://peraturan.bpk.go.id
 Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan.

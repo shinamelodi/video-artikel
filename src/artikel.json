@@ -1,159 +1,409 @@
 {
+  "fps": 30,
   "brand": "Sobat Pengadaan",
   "tagline": "Memahami Aturan, Memudahkan Pengadaan",
-  "fps": 30,
   "tampilkanLogo": true,
   "tampilkanSubtitle": true,
+  "suara": "id-ID-ArdiNeural",
   "cover": {
-    "judul": "MENGENAL PENGADAAN BARANG & JASA PEMERINTAH",
-    "subjudul": "Dari Rasa Penasaran Hingga Memahami Aturan Dasar dari Hulu ke Hilir",
-    "narasi": "Pernahkah kamu mendengar istilah pengadaan barang dan jasa pemerintah, tapi belum tahu pasti bagaimana cara kerjanya? Mari kita ikuti kisahnya dari awal.",
-    "durasiDetik": 9.7,
+    "judul": "PERBEDAAN PPK, POKJA PEMILIHAN, DAN PEJABAT PENGADAAN",
+    "subjudul": "Memahami Aturan, Memudahkan Pengadaan",
+    "promptIlustrasi": "Professional office setting with diverse government procurement team discussing documents and charts, bright lighting, modern corporate style.",
+    "narasi": "Halo Sobat Pengadaan! Sering bingung harus mengirim dokumen penawaran atau sanggahan ke mana? Mari kita bedah tuntas perbedaan peran PPK, Pokja Pemilihan, dan Pejabat Pengadaan agar komunikasi dan proses pengadaan Anda tidak salah alamat!",
+    "durasiDetik": 16.5,
     "timings": [
       {
-        "teks": "Pernahkah kamu mendengar istilah pengadaan barang dan jasa pemerintah, tapi belum tahu pasti bagaimana cara kerjanya?",
+        "teks": "Halo Sobat Pengadaan!",
         "mulai": 0,
-        "selesai": 6.34
+        "selesai": 2.28
       },
       {
-        "teks": "Mari kita ikuti kisahnya dari awal.",
-        "mulai": 6.34,
-        "selesai": 9.19
+        "teks": "Sering bingung harus mengirim dokumen penawaran atau sanggahan ke mana?",
+        "mulai": 2.28,
+        "selesai": 6.31
+      },
+      {
+        "teks": "Mari kita bedah tuntas perbedaan peran PPK, Pokja Pemilihan, dan Pejabat Pengadaan agar komunikasi dan proses pengadaan Anda tidak salah alamat!",
+        "mulai": 6.31,
+        "selesai": 15.96
       }
-    ]
+    ],
+    "gambar": "images/cover.svg"
   },
   "scenes": [
     {
       "id": "scene-1",
-      "tipeCerita": "pencarian",
-      "judul": "AWAL RASA PENASARAN TENTANG PBJ",
-      "kutipan": "Setiap jalan raya, gedung sekolah, hingga layanan digital pemerintah berawal dari proses pengadaan.",
-      "poin": [
-        "Berawal dari pertanyaan sederhana: bagaimana pemerintah membeli barang dan membangun fasilitas publik?",
-        "Semua proses belanja pemerintah memiliki aturan baku agar tidak dilakukan sembarangan.",
-        "Dari sinilah kita mulai menelusuri konsep dasar Pengadaan Barang dan Jasa Pemerintah."
+      "judul": "KENAPA HARUS PAHAM PERBEDAAN INI?",
+      "tataLetak": "alur",
+      "tipeCerita": "masalah",
+      "promptIlustrasi": "Confused business person holding documents looking at three different directional road signs, office background, cinematic lighting.",
+      "elemen": [
+        {
+          "ikon": "orang_diskusi",
+          "label": "SALAH ALAMAT",
+          "detik": 0.1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "DOKUMEN TENDER",
+          "detik": 7
+        },
+        {
+          "ikon": "perisai_aturan",
+          "label": "ATURAN PBJ",
+          "detik": 9.7
+        }
       ],
-      "narasi": "Bayangkan seseorang yang melihat pembangunan jalan, pengadaan komputer kantor, hingga layanan publik di sekitarnya. Ia mulai bertanya-tanya, bagaimana pemerintah membelanjakan anggaran tersebut secara sah dan tertib? Dari rasa penasaran inilah ia mulai mempelajari Pengadaan Barang dan Jasa Pemerintah.",
-      "durasiDetik": 18.5,
+      "poin": [
+        "Penyedia sering bingung menyerahkan dokumen ke PPK, Pokja, atau Pejabat Pengadaan.",
+        "ASN baru sering tertukar dalam memahami tugas dan batas kewenangan.",
+        "Kesalahan alamat seperti mengirim sanggah ke PPK membuat proses terhambat.",
+        "Perpres Nomor 46 Tahun 2025 membawa perubahan penting pada batas nilai pengadaan."
+      ],
+      "narasi": "Sobat Pengadaan, bayangkan Anda sudah menyiapkan dokumen penawaran dengan rapi, tapi bingung harus diserahkan ke siapa. Apakah PPK, Pokja, atau Pejabat Pengadaan? Banyak penyedia salah alamat, seperti mengirim sanggah ke PPK padahal seharusnya ke Pokja. Padahal, ketiganya memiliki tugas, kewenangan, dan batas nilai yang berbeda!",
+      "durasiDetik": 25.9,
       "timings": [
         {
-          "teks": "Bayangkan seseorang yang melihat pembangunan jalan, pengadaan komputer kantor, hingga layanan publik di sekitarnya.",
+          "teks": "Sobat Pengadaan, bayangkan Anda sudah menyiapkan dokumen penawaran dengan rapi, tapi bingung harus diserahkan ke siapa.",
           "mulai": 0,
-          "selesai": 6.84
+          "selesai": 7.2
         },
         {
-          "teks": "Ia mulai bertanya-tanya, bagaimana pemerintah membelanjakan anggaran tersebut secara sah dan tertib?",
-          "mulai": 6.84,
-          "selesai": 12.77
+          "teks": "Apakah PPK, Pokja, atau Pejabat Pengadaan?",
+          "mulai": 7.2,
+          "selesai": 12.53
         },
         {
-          "teks": "Dari rasa penasaran inilah ia mulai mempelajari Pengadaan Barang dan Jasa Pemerintah.",
-          "mulai": 12.77,
-          "selesai": 18
+          "teks": "Banyak penyedia salah alamat, seperti mengirim sanggah ke PPK padahal seharusnya ke Pokja.",
+          "mulai": 12.53,
+          "selesai": 19.39
+        },
+        {
+          "teks": "Padahal, ketiganya memiliki tugas, kewenangan, dan batas nilai yang berbeda!",
+          "mulai": 19.39,
+          "selesai": 25.39
         }
-      ]
+      ],
+      "kutipan": "Salah alamat dalam pengadaan bisa berakibat fatal pada dokumen dan proses Anda.",
+      "gambar": "images/scene-1.svg"
     },
     {
       "id": "scene-2",
-      "tipeCerita": "urgensi",
-      "judul": "MENGAPA KITA PERLU MENGETAHUINYA?",
-      "kutipan": "Memahami PBJ bukan hanya tugas panitia, tetapi bekal penting bagi aparatur, pelaku usaha, dan masyarakat.",
-      "poin": [
-        "Bagi Aparatur & Pengelola Anggaran: memastikan setiap rupiah APBN dan APBD dibelanjakan tepat sasaran.",
-        "Bagi Pelaku Usaha & UMKM: membuka akses resmi untuk ikut serta menjadi penyedia pemerintah.",
-        "Bagi Masyarakat Umum: memahami bagaimana uang pajak diwujudkan menjadi fasilitas publik."
+      "judul": "LANDASAN HUKUM TERBARU",
+      "tataLetak": "peta_konsep",
+      "tipeCerita": "solusi",
+      "promptIlustrasi": "Stack of official government law books with a gavel resting on top, wooden desk, professional legal context.",
+      "elemen": [
+        {
+          "ikon": "perisai_aturan",
+          "label": "PERPRES TERBARU",
+          "detik": 0.1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "PEDOMAN LKPP",
+          "detik": 11.4
+        },
+        {
+          "ikon": "timbangan",
+          "label": "DASAR HUKUM",
+          "detik": 5.6
+        }
       ],
-      "narasi": "Mengapa kita perlu memahami pengadaan barang dan jasa pemerintah? Bagi aparatur negara, pemahaman ini menjaga penggunaan anggaran tetap akuntabel. Bagi pelaku usaha dan UMKM, ini adalah pintu masuk peluang pasar resmi. Sementara bagi masyarakat, ini membantu mengawal kualitas layanan publik.",
-      "durasiDetik": 20.1,
+      "poin": [
+        "Diatur dalam Perpres No. 16 Tahun 2018 beserta perubahannya hingga Perpres No. 46 Tahun 2025.",
+        "Peraturan LKPP No. 12 Tahun 2021 dan Peraturan LKPP No. 2 Tahun 2026 sebagai pedoman.",
+        "PPHP resmi dihapus, fungsi pemeriksaan hasil pekerjaan kini sepenuhnya dipegang PPK.",
+        "Batas nilai Pengadaan Langsung Konstruksi naik menjadi Rp400 juta melalui Perpres 46/2025."
+      ],
+      "narasi": "Perbedaan tugas dan kewenangan ini dilandasi oleh regulasi yang jelas, mulai dari Perpres Nomor 16 Tahun 2018 hingga perubahan terbarunya yaitu Perpres Nomor 46 Tahun 2025. Perlu dicatat, fungsi PPHP kini sudah ditiadakan dan melekat pada PPK, serta ada kenaikan batas nilai konstruksi menjadi 400 juta rupiah.",
+      "durasiDetik": 21,
       "timings": [
         {
-          "teks": "Mengapa kita perlu memahami pengadaan barang dan jasa pemerintah?",
+          "teks": "Perbedaan tugas dan kewenangan ini dilandasi oleh regulasi yang jelas, mulai dari Perpres Nomor 16 Tahun 2018 hingga perubahan terbarunya yaitu Perpres Nomor 46 Tahun 2025.",
+          "mulai": 0,
+          "selesai": 10.9
+        },
+        {
+          "teks": "Perlu dicatat, fungsi PPHP kini sudah ditiadakan dan melekat pada PPK, serta ada kenaikan batas nilai konstruksi menjadi 400 juta rupiah.",
+          "mulai": 10.9,
+          "selesai": 20.54
+        }
+      ],
+      "kutipan": "Kepatuhan terhadap regulasi terbaru menjamin kelancaran proses pengadaan.",
+      "gambar": "images/scene-2.svg"
+    },
+    {
+      "id": "scene-3",
+      "judul": "PERAN UTAMA: PPK (PEJABAT PEMBUAT KOMITMEN)",
+      "tataLetak": "baris",
+      "tipeCerita": "analogi",
+      "promptIlustrasi": "Project manager reviewing blueprints and construction schedule on a digital tablet, modern office environment.",
+      "elemen": [
+        {
+          "ikon": "kontrak",
+          "label": "PENGENDALI KONTRAK",
+          "detik": 0.1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "HPS DAN KAK",
+          "detik": 4.2
+        },
+        {
+          "ikon": "palu_lelang",
+          "label": "TANDA TANGAN BAST",
+          "detik": 10.1
+        }
+      ],
+      "poin": [
+        "Menyusun perencanaan, spesifikasi teknis, HPS, rancangan kontrak, dan menetapkan SPPBJ.",
+        "Mengendalikan pelaksanaan kontrak secara menyeluruh tanpa batas nilai.",
+        "Memeriksa hasil pekerjaan dan menandatangani Berita Acara Serah Terima (BAST).",
+        "Dilarang merangkap jabatan sebagai Pejabat Pengadaan, PPSPM, PPTK, atau Bendahara."
+      ],
+      "narasi": "PPK diibaratkan sebagai manajer proyek. Mereka diberi kewenangan oleh PA atau KPA untuk mengambil keputusan yang mengakibatkan pengeluaran anggaran. Tugas PPK sangat vital mulai dari menyusun perencanaan, menetapkan HPS, mengendalikan kontrak, hingga memeriksa hasil pekerjaan dan menandatangani BAST.",
+      "durasiDetik": 25.2,
+      "timings": [
+        {
+          "teks": "PPK diibaratkan sebagai manajer proyek.",
           "mulai": 0,
           "selesai": 4.06
         },
         {
-          "teks": "Bagi aparatur negara, pemahaman ini menjaga penggunaan anggaran tetap akuntabel.",
+          "teks": "Mereka diberi kewenangan oleh PA atau KPA untuk mengambil keputusan yang mengakibatkan pengeluaran anggaran.",
           "mulai": 4.06,
-          "selesai": 9.48
+          "selesai": 10.03
         },
         {
-          "teks": "Bagi pelaku usaha dan UMKM, ini adalah pintu masuk peluang pasar resmi.",
-          "mulai": 9.48,
-          "selesai": 14.66
-        },
-        {
-          "teks": "Sementara bagi masyarakat, ini membantu mengawal kualitas layanan publik.",
-          "mulai": 14.66,
-          "selesai": 19.61
+          "teks": "Tugas PPK sangat vital mulai dari menyusun perencanaan, menetapkan HPS, mengendalikan kontrak, hingga memeriksa hasil pekerjaan dan menandatangani BAST.",
+          "mulai": 10.03,
+          "selesai": 24.7
         }
-      ]
-    },
-    {
-      "id": "scene-3",
-      "tipeCerita": "perbandingan",
-      "judul": "MANFAAT PAHAM VS KONSEKUENSI TIDAK PAHAM",
-      "kutipan": "Aturan yang dipahami dengan benar menjadi pelindung; aturan yang diabaikan menjadi sumber risiko.",
-      "poin": [
-        "Manfaat Paham PBJ: proses berjalan transparan, efisien, bersaing sehat, dan aman dari temuan audit.",
-        "Konsekuensi Tidak Paham bagi Pelaku Usaha: gugur di tahap administrasi atau salah menyusun penawaran.",
-        "Konsekuensi Tidak Paham bagi Pelaksana: kesalahan prosedur, keterlambatan pekerjaan, hingga risiko sanksi hukum."
       ],
-      "narasi": "Jika kita memahami aturannya, manfaatnya sangat nyata: proses belanja negara berjalan transparan, pelaku usaha bisa bersaing sehat, dan pelaksana terlindungi dari kesalahan administrasi. Sebaliknya, jika tidak paham, pelaku usaha mudah gugur saat evaluasi, sementara pelaksana berisiko mengalami gagal bayar, temuan audit, hingga sanksi hukum.",
-      "durasiDetik": 21.8,
-      "timings": [
-        {
-          "teks": "Jika kita memahami aturannya, manfaatnya sangat nyata: proses belanja negara berjalan transparan, pelaku usaha bisa bersaing sehat, dan pelaksana terlindungi dari kesalahan administrasi.",
-          "mulai": 0,
-          "selesai": 10.78
-        },
-        {
-          "teks": "Sebaliknya, jika tidak paham, pelaku usaha mudah gugur saat evaluasi, sementara pelaksana berisiko mengalami gagal bayar, temuan audit, hingga sanksi hukum.",
-          "mulai": 10.78,
-          "selesai": 21.31
-        }
-      ]
+      "kutipan": "PPK adalah manajer proyek yang mengendalikan seluruh perjalanan pengadaan dari awal hingga tuntas.",
+      "gambar": "images/scene-3.svg"
     },
     {
       "id": "scene-4",
-      "tipeCerita": "definisi",
-      "judul": "APA ITU PBJ PEMERINTAH SECARA UMUM?",
-      "kutipan": "Pengadaan mencakup seluruh siklus sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan.",
-      "poin": [
-        "Dilaksanakan oleh Kementerian, Lembaga, atau Perangkat Daerah (K/L/PD) yang dibiayai APBN/APBD.",
-        "Prosesnya utuh dari hulu ke hilir: mulai dari identifikasi kebutuhan sampai serah terima hasil pekerjaan.",
-        "Mencakup Barang, Pekerjaan Konstruksi, Jasa Konsultansi, dan Jasa Lainnya melalui Swakelola atau Penyedia."
-      ],
-      "narasi": "Secara umum mengacu pada peraturan pengadaan pemerintah, Pengadaan Barang dan Jasa Pemerintah adalah kegiatan pengadaan oleh Kementerian, Lembaga, atau Perangkat Daerah yang dibiayai APBN maupun APBD. Prosesnya dimulai sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan, meliputi barang, konstruksi, jasa konsultansi, dan jasa lainnya, baik lewat swakelola maupun penyedia.",
-      "durasiDetik": 24.3,
-      "timings": [
+      "judul": "PERAN UTAMA: POKJA PEMILIHAN",
+      "tataLetak": "baris",
+      "tipeCerita": "solusi",
+      "promptIlustrasi": "A team of procurement evaluators carefully examining bids and documents together in a collaborative meeting room.",
+      "elemen": [
         {
-          "teks": "Secara umum mengacu pada peraturan pengadaan pemerintah, Pengadaan Barang dan Jasa Pemerintah adalah kegiatan pengadaan oleh Kementerian, Lembaga, atau Perangkat Daerah yang dibiayai APBN maupun APBD.",
-          "mulai": 0,
-          "selesai": 11.57
+          "ikon": "orang_diskusi",
+          "label": "TIM INDEPENDEN",
+          "detik": 0.1
         },
         {
-          "teks": "Prosesnya dimulai sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan, meliputi barang, konstruksi, jasa konsultansi, dan jasa lainnya, baik lewat swakelola maupun penyedia.",
-          "mulai": 11.57,
-          "selesai": 23.76
+          "ikon": "kaca_pembesar",
+          "label": "EVALUASI TENDER",
+          "detik": 8.4
+        },
+        {
+          "ikon": "dokumen",
+          "label": "JAWAB SANGGAH",
+          "detik": 5.6
         }
-      ]
+      ],
+      "poin": [
+        "Ditetapkan oleh Kepala UKPBJ untuk melaksanakan tender, seleksi, atau penunjukan langsung.",
+        "Menyusun dokumen pemilihan, mengevaluasi penawaran, dan menetapkan pemenang.",
+        "Menjawab sanggahan dari penyedia secara profesional dan transparan.",
+        "Menjalankan tugas baru seperti Mini Kompetisi dan Negosiasi Harga di atas 200 juta rupiah."
+      ],
+      "narasi": "Berikutnya adalah Pokja Pemilihan, sebuah tim yang ditetapkan oleh Kepala UKPBJ untuk melaksanakan pemilihan penyedia seperti tender atau seleksi. Bagaikan panitia lomba, Pokja mengevaluasi penawaran secara independen, menetapkan pemenang, menjawab sangahan, serta menangani mini kompetisi di atas 200 juta rupiah.",
+      "durasiDetik": 20.1,
+      "timings": [
+        {
+          "teks": "Berikutnya adalah Pokja Pemilihan, sebuah tim yang ditetapkan oleh Kepala UKPBJ untuk melaksanakan pemilihan penyedia seperti tender atau seleksi.",
+          "mulai": 0,
+          "selesai": 8.47
+        },
+        {
+          "teks": "Bagaikan panitia lomba, Pokja mengevaluasi penawaran secara independen, menetapkan pemenang, menjawab sangahan, serta menangani mini kompetisi di atas 200 juta rupiah.",
+          "mulai": 8.47,
+          "selesai": 19.58
+        }
+      ],
+      "kutipan": "Pokja Pemilihan bekerja secara independen bagaikan panitia lomba yang menilai peserta secara adil.",
+      "gambar": "images/scene-4.svg"
+    },
+    {
+      "id": "scene-5",
+      "judul": "PERAN UTAMA: PEJABAT PENGADAAN",
+      "tataLetak": "checklist",
+      "tipeCerita": "solusi",
+      "promptIlustrasi": "Procurement officer analyzing price comparisons and supplier lists on a computer screen in a bright office.",
+      "elemen": [
+        {
+          "ikon": "koin",
+          "label": "PENGADAAN LANGSUNG",
+          "detik": 0.1
+        },
+        {
+          "ikon": "timbangan",
+          "label": "BATAS NILAI BARU",
+          "detik": 7.9
+        },
+        {
+          "ikon": "kaca_pembesar",
+          "label": "CEK PENYEDIA",
+          "detik": 5.6
+        }
+      ],
+      "poin": [
+        "Melaksanakan Pengadaan Langsung, Penunjukan Langsung, dan E-Purchasing skala tertentu.",
+        "Membandingkan harga dari minimal dua sumber dan menilai kualifikasi penyedia.",
+        "Batas Pengadaan Langsung Barang/Jasa Lainnya tetap hingga 200 juta rupiah.",
+        "Batas Pengadaan Langsung Pekerjaan Konstruksi naik menjadi hingga 400 juta rupiah."
+      ],
+      "narasi": "Pejabat Pengadaan bertindak sebagai petugas belanja yang khusus menangani pengadaan bernilai kecil hingga menengah melalui metode yang sederhana. Berdasarkan Perpres Nomor 46 Tahun 2025, batas pengadaan langsung untuk pekerjaan konstruksi kini naik menjadi 400 juta rupiah, sementara barang atau jasa lainnya tetap di angka 200 juta rupiah.",
+      "durasiDetik": 20.2,
+      "timings": [
+        {
+          "teks": "Pejabat Pengadaan bertindak sebagai petugas belanja yang khusus menangani pengadaan bernilai kecil hingga menengah melalui metode yang sederhana.",
+          "mulai": 0,
+          "selesai": 7.58
+        },
+        {
+          "teks": "Berdasarkan Perpres Nomor 46 Tahun 2025, batas pengadaan langsung untuk pekerjaan konstruksi kini naik menjadi 400 juta rupiah, sementara barang atau jasa lainnya tetap di angka 200 juta rupiah.",
+          "mulai": 7.58,
+          "selesai": 19.7
+        }
+      ],
+      "kutipan": "Pejabat Pengadaan adalah petugas belanja yang khusus menangani paket bernilai kecil hingga menengah.",
+      "gambar": "images/scene-5.svg"
+    },
+    {
+      "id": "scene-6",
+      "judul": "PANDUAN PRAKTIS: KAPAN HARUS KE SIAPA?",
+      "tataLetak": "alur",
+      "tipeCerita": "analogi",
+      "promptIlustrasi": "Clear roadmap graphic showing directional paths pointing to different government officials: PPK, Pokja, and Pejabat Pengadaan.",
+      "elemen": [
+        {
+          "ikon": "jalan_bercabang",
+          "label": "PILIH JALUR TEPAT",
+          "detik": 0.1
+        },
+        {
+          "ikon": "palu_lelang",
+          "label": "URUSAN TENDER",
+          "detik": 2.2
+        },
+        {
+          "ikon": "kontrak",
+          "label": "URUSAN KONTRAK",
+          "detik": 7
+        }
+      ],
+      "poin": [
+        "Ingin ikut Tender? Tuju Pokja Pemilihan sebagai evaluator penawaran.",
+        "Pengadaan Langsung Konstruksi hingga 400 juta? Tuju Pejabat Pengadaan.",
+        "Ingin menanyakan kontrak atau serah terima? Hubungi PPK sebagai pengendali kontrak.",
+        "Ingin menyampaikan sanggah hasil tender? Alamatkan kepada Pokja Pemilihan."
+      ],
+      "narasi": "Lalu, kapan harus ke siapa? Jika Anda ingin ikut tender atau menyanggah hasilnya, tuju Pokja Pemilihan. Untuk pengadaan langsung konstruksi hingga 400 juta rupiah, tuju Pejabat Pengadaan. Sedangkan untuk urusan kontrak, pelaksanaan, hingga penandatanganan BAST, pihak yang berwenang penuh adalah PPK.",
+      "durasiDetik": 23.5,
+      "timings": [
+        {
+          "teks": "Lalu, kapan harus ke siapa?",
+          "mulai": 0,
+          "selesai": 3
+        },
+        {
+          "teks": "Jika Anda ingin ikut tender atau menyanggah hasilnya, tuju Pokja Pemilihan.",
+          "mulai": 3,
+          "selesai": 8.3
+        },
+        {
+          "teks": "Untuk pengadaan langsung konstruksi hingga 400 juta rupiah, tuju Pejabat Pengadaan.",
+          "mulai": 8.3,
+          "selesai": 14.04
+        },
+        {
+          "teks": "Sedangkan untuk urusan kontrak, pelaksanaan, hingga penandatanganan BAST, pihak yang berwenang penuh adalah PPK.",
+          "mulai": 14.04,
+          "selesai": 23.04
+        }
+      ],
+      "kutipan": "Pastikan tujuan Anda tepat agar proses pengadaan berjalan mulus tanpa hambatan.",
+      "gambar": "images/scene-6.svg"
+    },
+    {
+      "id": "scene-7",
+      "judul": "KESIMPULAN & CATATAN PENTING",
+      "tataLetak": "baris",
+      "tipeCerita": "kesimpulan",
+      "promptIlustrasi": "Successful conclusion of a business meeting with handshakes, digital summary screen in the background, professional atmosphere.",
+      "elemen": [
+        {
+          "ikon": "perisai_aturan",
+          "label": "PAHAMI ATURAN",
+          "detik": 0.1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "PROSES LANCAR",
+          "detik": 11.9
+        },
+        {
+          "ikon": "orang_diskusi",
+          "label": "BEBAS SALAH ALAMAT",
+          "detik": 5.6
+        }
+      ],
+      "poin": [
+        "PPK mengendalikan kontrak dari perencanaan hingga penandatanganan BAST.",
+        "Pokja Pemilihan mengevaluasi tender dan menangani sanggahan secara independen.",
+        "Pejabat Pengadaan menangani pengadaan langsung dan e-purchasing sesuai batas nilai.",
+        "Jangan sampai salah alamat agar dokumen dan komunikasi Anda diproses dengan cepat."
+      ],
+      "narasi": "Sebagai kesimpulan, ingat kembali pembagian peran ini: PPK adalah pengendali kontrak dan penandatangan BAST, Pokja Pemilihan menangani tender dan sanggah, serta Pejabat Pengadaan fokus pada pengadaan langsung. Pahami aturannya agar komunikasi Anda tidak salah alamat dan proses pengadaan berjalan lancar!",
+      "durasiDetik": 22.5,
+      "timings": [
+        {
+          "teks": "Sebagai kesimpulan, ingat kembali pembagian peran ini: PPK adalah pengendali kontrak dan penandatangan BAST, Pokja Pemilihan menangani tender dan sanggah, serta Pejabat Pengadaan fokus pada pengadaan langsung.",
+          "mulai": 0,
+          "selesai": 16.51
+        },
+        {
+          "teks": "Pahami aturannya agar komunikasi Anda tidak salah alamat dan proses pengadaan berjalan lancar!",
+          "mulai": 16.51,
+          "selesai": 21.96
+        }
+      ],
+      "kutipan": "Memahami aturan dan peran masing-masing pejabat adalah kunci kesuksesan pengadaan.",
+      "gambar": "images/scene-7.svg"
     }
   ],
   "outro": {
-    "judul": "PAHAMI DASARNYA, KUASAI PROSESNYA",
-    "pesan": "Ikuti seri pembelajaran berikutnya di Sobat Pengadaan untuk mendalami setiap tahapan pengadaan secara praktis.",
-    "narasi": "Kini gambaran besar pengadaan barang dan jasa pemerintah sudah semakin jelas. Mari terus belajar bersama Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan.",
-    "durasiDetik": 10.5,
+    "judul": "MARI WUJUDKAN PENGADAAN YANG TEPAT SASARAN",
+    "pesan": "Simpan video ini dan bagikan ke rekan kerja atau sesama penyedia agar tidak salah alamat dalam pengadaan!",
+    "narasi": "Terima kasih telah menyimak video dari kanal Sobat Pengadaan. Jangan lupa like, subscribe, dan bagikan video ini ke rekan-rekan Anda. Sampai jumpa di pembahasan regulasi pengadaan menarik lainnya. Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan!",
+    "durasiDetik": 18,
     "timings": [
       {
-        "teks": "Kini gambaran besar pengadaan barang dan jasa pemerintah sudah semakin jelas.",
+        "teks": "Terima kasih telah menyimak video dari kanal Sobat Pengadaan.",
         "mulai": 0,
-        "selesai": 4.58
+        "selesai": 3.91
       },
       {
-        "teks": "Mari terus belajar bersama Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan.",
-        "mulai": 4.58,
-        "selesai": 10.01
+        "teks": "Jangan lupa like, subscribe, dan bagikan video ini ke rekan-rekan Anda.",
+        "mulai": 3.91,
+        "selesai": 9.24
+      },
+      {
+        "teks": "Sampai jumpa di pembahasan regulasi pengadaan menarik lainnya.",
+        "mulai": 9.24,
+        "selesai": 13.37
+      },
+      {
+        "teks": "Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan!",
+        "mulai": 13.37,
+        "selesai": 17.52
       }
     ]
   }

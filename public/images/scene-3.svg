@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
+  <!-- Definitions for clean flat layers and clipping paths -->
+  <defs>
+    <clipPath id="tablet-screen">
+      <rect x="520" y="240" width="240" height="150" rx="4" />
+    </clipPath>
+  </defs>
+
+  <!-- Background Layer -->
+  <rect width="1280" height="720" fill="#F8F8F6" />
+
+  <!-- Background Modern Office Architecture / Geometric Accents -->
+  <!-- Large structural window/wall panel outline in Teal -->
+  <path d="M 120 120 L 320 80 L 320 600 L 120 640 Z" fill="none" stroke="#3D8B8B" stroke-width="2" stroke-opacity="0.2" />
+  <rect x="920" y="100" width="240" height="520" fill="#1B2A4A" fill-opacity="0.03" />
+  
+  <!-- Abstract blueprint lines on the wall (background) -->
+  <line x1="960" y1="160" x2="1120" y2="160" stroke="#3D8B8B" stroke-width="2" stroke-opacity="0.3" />
+  <line x1="960" y1="200" x2="1080" y2="200" stroke="#3D8B8B" stroke-width="1.5" stroke-opacity="0.3" />
+  <line x1="960" y1="240" x2="1040" y2="240" stroke="#3D8B8B" stroke-width="1.5" stroke-opacity="0.3" />
+  <rect x="960" y="280" width="120" height="80" fill="none" stroke="#C9A961" stroke-width="1.5" stroke-opacity="0.4" />
+  <circle cx="1090" cy="320" r="20" fill="none" stroke="#3D8B8B" stroke-width="1.5" stroke-opacity="0.4" />
+
+  <!-- Floor line -->
+  <line x1="160" y1="600" x2="1120" y2="600" stroke="#1B2A4A" stroke-width="3" stroke-opacity="0.8" />
+
+  <!-- Modern Office Desk -->
+  <path d="M 360 480 L 920 480 L 960 560 L 320 560 Z" fill="#1B2A4A" />
+  <rect x="340" y="560" width="20" height="40" fill="#3D8B8B" />
+  <rect x="920" y="560" width="20" height="40" fill="#3D8B8B" />
+  <!-- Desk minimalist accent line in gold -->
+  <line x1="360" y1="490" x2="920" y2="490" stroke="#C9A961" stroke-width="2" />
+
+  <!-- Project Manager Figure (Torso, Shoulders, Head) -->
+  <!-- Body/Suit in Navy -->
+  <path d="M 520 600 C 520 530, 580 480, 640 480 C 700 480, 760 530, 760 600 Z" fill="#1B2A4A" />
+  
+  <!-- Shirt collar / inner in Off-white -->
+  <polygon points="620,480 640,520 660,480" fill="#F8F8F6" />
+  <!-- Necktie in Champagne Gold -->
+  <polygon points="635,500 645,500 648,560 640,580 632,560" fill="#C9A961" />
+
+  <!-- Shoulders / Jacket Lapels -->
+  <path d="M 560 480 L 620 560 L 640 520 L 660 560 L 720 480" fill="none" stroke="#3D8B8B" stroke-width="3" />
+
+  <!-- Head & Hair (Minimalist professional silhouette) -->
+  <!-- Neck -->
+  <rect x="625" y="440" width="30" height="50" fill="#3D8B8B" fill-opacity="0.3" />
+  <!-- Head -->
+  <circle cx="640" cy="390" r="45" fill="#1B2A4A" />
+  <!-- Hair styling -->
+  <path d="M 595 380 C 595 350, 615 335, 645 335 C 675 335, 685 360, 685 390 L 685 400 L 595 400 Z" fill="#3D8B8B" />
+
+  <!-- Arms / Hands holding Tablet -->
+  <!-- Left arm -->
+  <path d="M 540 520 C 500 520, 480 380, 540 320" fill="none" stroke="#1B2A4A" stroke-width="32" stroke-linecap="round" />
+  <!-- Right arm -->
+  <path d="M 740 520 C 780 520, 800 380, 740 320" fill="none" stroke="#1B2A4A" stroke-width="32" stroke-linecap="round" />
+
+  <!-- Digital Tablet (Angled/Isometric-ish central focus) -->
+  <!-- Tablet Body (Dark casing) -->
+  <rect x="490" y="210" width="300" height="200" rx="12" fill="#1B2A4A" />
+  <!-- Tablet Screen Background -->
+  <rect x="505" y="225" width="270" height="170" rx="6" fill="#F8F8F6" />
+
+  <!-- UI Elements on Tablet: Construction Schedule & Blueprints -->
+  <g clip-path="url(#tablet-screen)">
+    <!-- Blueprint grid pattern background -->
+    <path d="M 505 255 L 775 255 M 505 285 L 775 285 M 505 315 L 775 315 M 505 345 L 775 345 M 505 375 L 775 375" stroke="#3D8B8B" stroke-width="0.5" stroke-opacity="0.2" />
+    <path d="M 535 225 L 535 395 M 595 225 L 595 395 M 655 225 L 655 395 M 715 225 L 715 395" stroke="#3D8B8B" stroke-width="0.5" stroke-opacity="0.2" />
+
+    <!-- Architectural floor plan lines (Teal) -->
+    <rect x="525" y="245" width="90" height="60" fill="none" stroke="#3D8B8B" stroke-width="2" />
+    <line x1="565" y1="245" x2="565" y2="305" stroke="#3D8B8B" stroke-width="2" />
+    <rect x="635" y="245" width="120" height="90" fill="none" stroke="#3D8B8B" stroke-width="1.5" />
+    <line x1="635" y1="290" x2="755" y2="290" stroke="#3D8B8B" stroke-width="1.5" />
+
+    <!-- Construction Schedule / Gantt Chart bars (Champagne Gold & Navy) -->
+    <rect x="525" y="325" width="80" height="10" rx="2" fill="#C9A961" />
+    <rect x="555" y="345" width="110" height="10" rx="2" fill="#1B2A4A" />
+    <rect x="535" y="365" width="150" height="10" rx="2" fill="#3D8B8B" />
+
+    <!-- Interactive Data Points / Markers (Gold) -->
+    <circle cx="585" cy="330" r="4" fill="#F8F8F6" />
+    <circle cx="625" cy="350" r="4" fill="#C9A961" />
+    <circle cx="655" cy="370" r="4" fill="#F8F8F6" />
+  </g>
+
+  <!-- Tablet Bezel Highlight -->
+  <rect x="490" y="210" width="300" height="200" rx="12" fill="none" stroke="#C9A961" stroke-width="2" stroke-opacity="0.6" />
+  <!-- Home button / indicator dot -->
+  <circle cx="640" cy="403" r="3" fill="#C9A961" />
+
+  <!-- Foreground Desk Objects (Minimalist & Professional) -->
+  <!-- Coffee Cup / Tumbler in Teal -->
+  <rect x="390" y="500" width="40" height="60" rx="4" fill="#3D8B8B" />
+  <path d="M 385 510 L 390 510 L 390 540 L 385 540 Z" fill="#C9A961" /> <!-- Handle -->
+  <ellipse cx="410" cy="500" rx="20" ry="5" fill="#1B2A4A" />
+
+  <!-- Blueprint roll / Physical documents stacked -->
+  <g transform="translate(780, 510)">
+    <!-- Document 1 -->
+    <polygon points="0,30 100,10 120,40 20,60" fill="#F8F8F6" stroke="#3D8B8B" stroke-width="1" />
+    <!-- Document 2 (Top) -->
+    <polygon points="20,10 120,0 140,30 40,40" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5" />
+    <line x1="45" y1="18" x2="95" y2="13" stroke="#C9A961" stroke-width="2" />
+    <line x1="48" y1="25" x2="85" y2="20" stroke="#3D8B8B" stroke-width="1.5" />
+    
+    <!-- Rolled Blueprint Cylinder -->
+    <path d="M -60 40 L 20 20 L 35 45 L -45 65 Z" fill="#3D8B8B" />
+    <ellipse cx="-45" cy="52.5" rx="5" ry="12" fill="#C9A961" />
+    <ellipse cx="20" cy="32.5" rx="5" ry="12" fill="#C9A961" />
+  </g>
+
+  <!-- Abstract Geometric Accents (Floating/Modern Editorial feel) -->
+  <circle cx="200" cy="220" r="40" fill="none" stroke="#C9A961" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="1040" y="460" width="60" height="60" fill="none" stroke="#3D8B8B" stroke-width="2" />
+  <circle cx="1070" cy="490" r="8" fill="#C9A961" />
+  
+  <polygon points="640,80 660,110 620,110" fill="#C9A961" />
+  <line x1="640" y1="110" x2="640" y2="150" stroke="#C9A961" stroke-width="2" />
+
+</svg>

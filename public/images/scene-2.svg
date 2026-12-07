@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <!-- Simple drop shadow for depth without gradients -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1B2A4A" flood-opacity="0.15"/>
+    </filter>
+    <filter id="subtle-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#1B2A4A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#F8F8F6"/>
+
+  <!-- Background Geometric Accents (Minimalist Editorial Vibe) -->
+  <circle cx="1050" cy="180" r="140" fill="#3D8B8B" opacity="0.08"/>
+  <rect x="120" y="100" width="80" height="80" fill="#C9A961" opacity="0.1" transform="rotate(15 160 140)"/>
+  
+  <!-- Wooden Desk Surface -->
+  <rect x="0" y="520" width="1280" height="200" fill="#1B2A4A"/>
+  <rect x="0" y="520" width="1280" height="16" fill="#C9A961"/>
+
+  <!-- Central Composition Group -->
+  <g transform="translate(190, 80)">
+    
+    <!-- STACK OF OFFICIAL LAW BOOKS -->
+    
+    <!-- Book 4 (Bottom, Largest, Teal) -->
+    <g filter="url(#shadow)">
+      <!-- Pages -->
+      <polygon points="120,410 780,410 820,380 160,380" fill="#FFFFFF"/>
+      <polygon points="780,410 820,380 820,400 780,430" fill="#E2E2DE"/>
+      <!-- Cover -->
+      <path d="M 100,410 L 800,410 L 800,450 L 100,450 Z" fill="#3D8B8B"/>
+      <path d="M 800,410 L 840,380 L 840,420 L 800,450 Z" fill="#2C6666"/>
+      <!-- Spine/Gold Detail -->
+      <rect x="140" y="422" width="60" height="6" fill="#C9A961"/>
+      <line x1="220" y1="425" x2="760" y2="425" stroke="#2C6666" stroke-width="4"/>
+    </g>
+
+    <!-- Book 3 (Navy Blue) -->
+    <g filter="url(#shadow)">
+      <!-- Pages -->
+      <polygon points="150,340 750,340 780,315 180,315" fill="#FFFFFF"/>
+      <polygon points="750,340 780,315 780,335 750,360" fill="#E2E2DE"/>
+      <!-- Cover -->
+      <path d="M 130,340 L 770,340 L 770,375 L 130,375 Z" fill="#1B2A4A"/>
+      <path d="M 770,340 L 800,315 L 800,350 L 770,375 Z" fill="#121C31"/>
+      <!-- Gold Accents -->
+      <rect x="170" y="352" width="50" height="5" fill="#C9A961"/>
+      <circle cx="245" cy="357" r="3" fill="#C9A961"/>
+      <circle cx="260" cy="357" r="3" fill="#C9A961"/>
+    </g>
+
+    <!-- Book 2 (Teal) -->
+    <g filter="url(#shadow)">
+      <!-- Pages -->
+      <polygon points="180,270 720,270 750,245 210,245" fill="#FFFFFF"/>
+      <polygon points="720,270 750,245 750,265 720,290" fill="#E2E2DE"/>
+      <!-- Cover -->
+      <path d="M 160,270 L 740,270 L 740,305 L 160,305 Z" fill="#3D8B8B"/>
+      <path d="M 740,270 L 770,245 L 770,280 L 740,305 Z" fill="#2C6666"/>
+      <!-- Gold Accents -->
+      <rect x="200" y="282" width="40" height="5" fill="#C9A961"/>
+      <line x1="260" y1="285" x2="700" y2="285" stroke="#2C6666" stroke-width="3"/>
+    </g>
+
+    <!-- Book 1 (Top, Navy Blue) -->
+    <g filter="url(#shadow)">
+      <!-- Pages -->
+      <polygon points="210,200 690,200 715,180 235,180" fill="#FFFFFF"/>
+      <polygon points="690,200 715,180 715,200 690,220" fill="#E2E2DE"/>
+      <!-- Cover -->
+      <path d="M 195,200 L 705,200 L 705,232 L 195,232 Z" fill="#1B2A4A"/>
+      <path d="M 705,200 L 730,180 L 730,212 L 705,232 Z" fill="#121C31"/>
+      <!-- Gold Emblem / Details -->
+      <rect x="230" y="211" width="50" height="4" fill="#C9A961"/>
+      <circle cx="450" cy="216" r="6" fill="#C9A961"/>
+    </g>
+
+
+    <!-- THE GAVEL (Resting on top of the books) -->
+    <g transform="translate(320, 80)" filter="url(#subtle-shadow)">
+      
+      <!-- Gavel Base / Sounding Block -->
+      <g>
+        <!-- Block Bottom -->
+        <polygon points="180,130 380,130 400,105 160,105" fill="#1B2A4A"/>
+        <polygon points="380,130 400,105 400,115 380,140" fill="#121C31"/>
+        <!-- Block Top Plate -->
+        <polygon points="190,105 370,105 385,90 175,90" fill="#C9A961"/>
+        <polygon points="370,105 385,90 385,98 370,113" fill="#A88C4F"/>
+      </g>
+
+      <!-- Gavel Handle (Diagonal, stylized modern flat geometry) -->
+      <g>
+        <!-- Handle Rod -->
+        <path d="M 110,65 L 300,40" stroke="#1B2A4A" stroke-width="16" stroke-linecap="round"/>
+        <path d="M 110,65 L 300,40" stroke="#C9A961" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 10 50 10"/>
+        <!-- Handle Pommel/End -->
+        <circle cx="105" cy="66" r="14" fill="#3D8B8B"/>
+        <circle cx="105" cy="66" r="6" fill="#C9A961"/>
+      </g>
+
+      <!-- Gavel Head (Cylindrical mallet resting across) -->
+      <g transform="translate(245, 15) rotate(15)">
+        <!-- Back cylinder cap -->
+        <ellipse cx="0" cy="25" rx="10" ry="18" fill="#121C31"/>
+        <!-- Main Body -->
+        <rect x="0" y="7" width="80" height="36" fill="#1B2A4A"/>
+        <!-- Gold Accent Rings on Mallet -->
+        <rect x="20" y="7" width="8" height="36" fill="#C9A961"/>
+        <rect x="52" y="7" width="8" height="36" fill="#C9A961"/>
+        <!-- Front cylinder cap -->
+        <ellipse cx="80" cy="25" rx="10" ry="18" fill="#1B2A4A"/>
+        <ellipse cx="80" cy="25" rx="5" ry="10" fill="#C9A961"/>
+      </g>
+
+    </g>
+
+    <!-- Additional Editorial Legal Elements (Scales / Bookmark accents) -->
+    <!-- Hanging Bookmark Ribbon dropping from top book -->
+    <polygon points="260,232 285,232 285,280 272,265 260,280" fill="#C9A961"/>
+
+  </g>
+
+  <!-- Foreground Abstract Legal Scales / Balance Icon (Minimalist line art integrated into composition) -->
+  <g transform="translate(1000, 320)" opacity="0.8">
+    <line x1="0" y1="0" x2="80" y2="0" stroke="#3D8B8B" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="40" cy="0" r="8" fill="#C9A961"/>
+    <line x1="40" y1="0" x2="40" y2="80" stroke="#3D8B8B" stroke-width="4"/>
+    <polygon points="40,80 15,60 65,60" fill="#1B2A4A"/>
+    
+    <line x1="0" y1="0" x2="0" y2="40" stroke="#3D8B8B" stroke-width="3"/>
+    <path d="M -20,40 Q 0,60 20,40 Z" fill="none" stroke="#3D8B8B" stroke-width="3"/>
+    
+    <line x1="80" y1="0" x2="80" y2="50" stroke="#3D8B8B" stroke-width="3"/>
+    <path d="M 60,50 Q 80,70 100,50 Z" fill="none" stroke="#3D8B8B" stroke-width="3"/>
+  </g>
+
+</svg>

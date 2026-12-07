@@ -1,5 +1,6 @@
 import React from 'react';
-import { Audio, Composition, Sequence, staticFile } from 'remotion';
+import { Composition, Sequence, staticFile } from 'remotion';
+import { Audio } from '@remotion/media';
 import data from './artikel.json';
 import { bgTemaInfografis, CoverScene, EduScene, OutroScene } from './Template1Infografis';
 import { WhiteboardCover, WhiteboardScene, WhiteboardOutro } from './Template2Whiteboard';
@@ -14,7 +15,6 @@ import {
 } from './Template5MotionGraphic';
 import { SceneTransition } from './components/SceneTransition';
 import type { SubtitleTiming } from './components/SubtitleDinamis';
-// Tambahkan baris import ini di bagian atas src/Root.tsx:
 import {
   bgStoryGelap,
   bgStoryTerang,
@@ -40,7 +40,7 @@ const scenesFrames = data.scenes.reduce(
   0
 );
 const totalFrames = coverFrames + scenesFrames + outroFrames;
-const jedaTransisiT4 = Math.round(0.5 * data.fps); // Jeda 0,5 detik antar adegan di Template 4
+const jedaTransisiT4 = Math.round(0.5 * data.fps);
 const totalFramesT4 = totalFrames + (data.scenes.length + 1) * jedaTransisiT4;
 
 // TEMPLATE 1: INFOGRAFIS
@@ -159,6 +159,7 @@ const VideoTemplate3: React.FC = () => {
             tagline={data.tagline}
             judul={data.cover.judul}
             subjudul={data.cover.subjudul}
+            gambarCover={coverMeta.gambar}
             narasi={coverMeta.narasi}
             timings={coverMeta.timings}
           />
@@ -377,7 +378,7 @@ const VideoTemplate6: React.FC = () => {
             timings={coverMeta.timings}
           />
         </SceneTransition>
-        <Audio endAt={coverFrames} src={staticFile('audio/cover.mp3')} />
+        <Audio trimAfter={coverFrames} src={staticFile('audio/cover.mp3')} />
       </Sequence>
 
       {data.scenes.map((scene, idx) => {
@@ -412,7 +413,7 @@ const VideoTemplate6: React.FC = () => {
                 timings={s.timings}
               />
             </SceneTransition>
-            <Audio endAt={durasi} src={staticFile(`audio/${s.id}.mp3`)} />
+            <Audio trimAfter={durasi} src={staticFile(`audio/${s.id}.mp3`)} />
           </Sequence>
         );
       })}
@@ -428,7 +429,7 @@ const VideoTemplate6: React.FC = () => {
             timings={outroMeta.timings}
           />
         </SceneTransition>
-        <Audio endAt={outroFrames} src={staticFile('audio/outro.mp3')} />
+        <Audio trimAfter={outroFrames} src={staticFile('audio/outro.mp3')} />
       </Sequence>
     </>
   );
@@ -521,6 +522,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+
       <Composition
         id="T6-Storytelling-Landscape"
         component={VideoTemplate6}

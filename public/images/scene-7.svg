@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#F8F8F6"/>
+
+  <!-- Geometric Background Patterns (Minimalist Professional) -->
+  <g opacity="0.15">
+    <line x1="160" y1="0" x2="160" y2="720" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="10 10"/>
+    <line x1="640" y1="0" x2="640" y2="720" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="10 10"/>
+    <line x1="1120" y1="0" x2="1120" y2="720" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="10 10"/>
+    <circle cx="640" cy="360" r="300" fill="none" stroke="#3D8B8B" stroke-width="2"/>
+    <circle cx="640" cy="360" r="450" fill="none" stroke="#C9A961" stroke-width="1.5" stroke-dasharray="5 15"/>
+  </g>
+
+  <!-- Background Screen / Digital Summary Display -->
+  <g id="digital-screen" transform="translate(240, 90)">
+    <!-- Screen Frame -->
+    <rect x="0" y="0" width="800" height="320" rx="12" fill="#1B2A4A"/>
+    <rect x="15" y="15" width="770" height="290" rx="6" fill="#F8F8F6"/>
+    
+    <!-- UI Elements / Charts on Screen (Abstract, no text) -->
+    <!-- Bar Chart -->
+    <rect x="60" y="200" width="45" height="70" fill="#3D8B8B" rx="4"/>
+    <rect x="125" y="160" width="45" height="110" fill="#1B2A4A" rx="4"/>
+    <rect x="190" y="120" width="45" height="150" fill="#C9A961" rx="4"/>
+    <rect x="255" y="90" width="45" height="180" fill="#3D8B8B" rx="4"/>
+    
+    <!-- Line Graph / Network Nodes -->
+    <path d="M 450 230 Q 520 120 590 180 T 730 80" fill="none" stroke="#3D8B8B" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="450" cy="230" r="7" fill="#1B2A4A"/>
+    <circle cx="520" cy="158" r="7" fill="#C9A961"/>
+    <circle cx="590" cy="180" r="7" fill="#1B2A4A"/>
+    <circle cx="660" cy="120" r="7" fill="#3D8B8B"/>
+    <circle cx="730" cy="80" r="9" fill="#C9A961"/>
+
+    <!-- Geometric Dashboard Widgets -->
+    <rect x="450" y="220" width="280" height="4" fill="#1B2A4A" opacity="0.2" rx="2"/>
+    <circle cx="360" cy="170" r="50" fill="none" stroke="#C9A961" stroke-width="10" stroke-dasharray="235 80"/>
+  </g>
+
+  <!-- Conference Table -->
+  <g id="conference-table">
+    <path d="M 140 540 L 1140 540 L 1220 640 L 60 640 Z" fill="#1B2A4A"/>
+    <path d="M 160 520 L 1120 520 L 1140 540 L 140 540 Z" fill="#C9A961"/>
+    <!-- Table legs / base accents -->
+    <rect x="250" y="640" width="60" height="40" fill="#3D8B8B"/>
+    <rect x="970" y="640" width="60" height="40" fill="#3D8B8B"/>
+  </g>
+
+  <!-- Professional Left Figure (Standing/Leaning slightly forward) -->
+  <g id="person-left" transform="translate(200, 260)">
+    <!-- Torso -->
+    <path d="M 80 160 L 170 160 L 210 280 L 40 280 Z" fill="#1B2A4A"/>
+    <!-- Lapels / Shirt -->
+    <polygon points="125,160 100,220 150,220" fill="#F8F8F6"/>
+    <!-- Tie (Gold) -->
+    <polygon points="120,210 130,210 135,270 125,270" fill="#C9A961"/>
+    <!-- Head -->
+    <circle cx="125" cy="100" r="35" fill="#3D8B8B"/>
+    <!-- Hair -->
+    <path d="M 90 95 C 90 70 110 60 135 65 C 155 70 160 90 160 95 Z" fill="#1B2A4A"/>
+    <!-- Arm reaching for handshake -->
+    <path d="M 170 180 Q 240 220 290 250 L 285 275 Q 235 245 160 210 Z" fill="#1B2A4A"/>
+    <!-- Hand -->
+    <circle cx="295" cy="265" r="14" fill="#C9A961"/>
+  </g>
+
+  <!-- Professional Right Figure -->
+  <g id="person-right" transform="translate(760, 260)">
+    <!-- Torso -->
+    <path d="M 50 160 L 140 160 L 180 280 L 10 280 Z" fill="#3D8B8B"/>
+    <!-- Lapels / Shirt -->
+    <polygon points="95,160 70,220 120,220" fill="#F8F8F6"/>
+    <!-- Tie (Navy) -->
+    <polygon points="90,210 100,210 105,270 95,270" fill="#1B2A4A"/>
+    <!-- Head -->
+    <circle cx="95" cy="100" r="35" fill="#1B2A4A"/>
+    <!-- Hair -->
+    <path d="M 65 95 C 65 75 85 65 110 70 C 125 75 130 90 130 95 Z" fill="#C9A961"/>
+    <!-- Arm reaching for handshake -->
+    <path d="M 50 180 Q -20 220 -70 250 L -65 275 Q -15 245 40 210 Z" fill="#3D8B8B"/>
+    <!-- Hand -->
+    <circle cx="-75" cy="265" r="14" fill="#C9A961"/>
+  </g>
+
+  <!-- Central Handshake Overlap Connection -->
+  <g id="handshake-connection" transform="translate(610, 510)">
+    <circle cx="30" cy="15" r="18" fill="#C9A961"/>
+    <!-- Spark / Success Accent -->
+    <path d="M 30 -15 L 35 -5 L 45 0 L 35 5 L 30 15 L 25 5 L 15 0 L 25 -5 Z" fill="#C9A961"/>
+    <path d="M 50 -25 L 53 -18 L 60 -15 L 53 -12 L 50 -5 L 47 -12 L 40 -15 L 47 -18 Z" fill="#3D8B8B"/>
+  </g>
+
+  <!-- Foreground Documents & Details on Table -->
+  <g id="table-documents" transform="translate(540, 560)">
+    <!-- Document Stack 1 -->
+    <rect x="-40" y="0" width="100" height="70" rx="4" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2"/>
+    <line x1="-25" y1="20" x2="25" y2="20" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-25" y1="35" x2="45" y2="35" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-25" y1="50" x2="10" y2="50" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Golden Seal / Badge -->
+    <circle cx="35" cy="50" r="10" fill="#C9A961"/>
+
+    <!-- Document Stack 2 (Angled) -->
+    <g transform="translate(80, 10) rotate(15)">
+      <rect x="0" y="0" width="90" height="60" rx="4" fill="#FFFFFF" stroke="#3D8B8B" stroke-width="2"/>
+      <line x1="15" y1="20" x2="75" y2="20" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/>
+      <line x1="15" y1="35" x2="60" y2="35" stroke="#C9A961" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Modern Pen -->
+    <g transform="translate(-100, 30) rotate(-45)">
+      <rect x="0" y="0" width="60" height="8" rx="4" fill="#1B2A4A"/>
+      <polygon points="60,0 70,4 60,8" fill="#C9A961"/>
+    </g>
+  </g>
+
+  <!-- Ambient Minimalist Elements (Floating Geometric Accents) -->
+  <g id="ambient-accents">
+    <circle cx="150" cy="180" r="8" fill="#C9A961"/>
+    <circle cx="1130" cy="150" r="12" fill="#3D8B8B"/>
+    <rect x="1080" y="240" width="16" height="16" fill="#C9A961" transform="rotate(45 1088 248)"/>
+    <rect x="180" y="320" width="12" height="12" fill="#1B2A4A" transform="rotate(45 186 326)"/>
+  </g>
+</svg>

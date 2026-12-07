@@ -40,11 +40,17 @@ const SubtitleVisual: React.FC<{ narasi?: string; timings?: SubtitleTiming[] }> 
   />
 );
 
-// Fungsi bantu untuk mendeteksi apakah file berformat video (.mp4 / .webm)
+// Fungsi bantu untuk mendeteksi apakah file berformat video (.mp4 / .webm / .mov)
 const isVideoFile = (filename?: string): boolean => {
   if (!filename) return false;
   const lower = filename.toLowerCase();
   return lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov');
+};
+
+// Normalisasi jalur media agar mendukung "images/nama.svg" maupun "nama.svg"
+const resolveMediaPath = (filename: string): string => {
+  const clean = filename.replace(/^\/+/, '');
+  return staticFile(clean.startsWith('images/') ? clean : `images/${clean}`);
 };
 
 // 1. COVER PEMBUKA VISUAL EXPLAINER
@@ -82,7 +88,7 @@ export const VisualCover: React.FC<{
         <>
           {isVideoFile(gambarCover) ? (
             <Html5Video
-              src={staticFile(`images/${gambarCover}`)}
+              src={resolveMediaPath(gambarCover!)}
               muted
               loop
               onError={() => setMediaError(true)}
@@ -96,7 +102,7 @@ export const VisualCover: React.FC<{
             />
           ) : (
             <Img
-              src={staticFile(`images/${gambarCover}`)}
+              src={resolveMediaPath(gambarCover!)}
               onError={() => setMediaError(true)}
               style={{
                 position: 'absolute',
@@ -353,7 +359,7 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
           {showMedia ? (
             isVideoFile(gambar) ? (
               <Html5Video
-                src={staticFile(`images/${gambar}`)}
+                src={resolveMediaPath(gambar!)}
                 muted
                 loop
                 onError={() => setMediaError(true)}
@@ -366,12 +372,13 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
               />
             ) : (
               <Img
-                src={staticFile(`images/${gambar}`)}
+                src={resolveMediaPath(gambar!)}
                 onError={() => setMediaError(true)}
                 style={{
                   width: '100%',
                   height: '100%',
-                  objectFit: 'cover',
+                  objectFit: 'contain',
+                  backgroundColor: '#F8F8F6',
                   transform: `scale(${imageZoom})`,
                 }}
               />

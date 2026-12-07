@@ -1,114 +1,551 @@
 {
   "./public/audio/cover.mp3": {
-    "hash": "fea4cd56cc72f5d26ced0fa126383074",
+    "hash": "7356d523ef02a29eaf75350918a9929f",
     "timings": [
       {
-        "teks": "Pernahkah kamu mendengar istilah pengadaan barang dan jasa pemerintah, tapi belum tahu pasti bagaimana cara kerjanya?",
+        "teks": "Halo Sobat Pengadaan!",
         "mulai": 0,
-        "selesai": 6.34
+        "selesai": 2.28
       },
       {
-        "teks": "Mari kita ikuti kisahnya dari awal.",
-        "mulai": 6.34,
-        "selesai": 9.19
+        "teks": "Sering bingung harus mengirim dokumen penawaran atau sanggahan ke mana?",
+        "mulai": 2.28,
+        "selesai": 6.31
+      },
+      {
+        "teks": "Mari kita bedah tuntas perbedaan peran PPK, Pokja Pemilihan, dan Pejabat Pengadaan agar komunikasi dan proses pengadaan Anda tidak salah alamat!",
+        "mulai": 6.31,
+        "selesai": 15.96
       }
     ]
   },
   "./public/audio/scene-1.mp3": {
-    "hash": "f9232529a80403f66aa9e9f9368922ca",
+    "hash": "b851bdcd5ce315df76519c1539b24c93",
     "timings": [
       {
-        "teks": "Bayangkan seseorang yang melihat pembangunan jalan, pengadaan komputer kantor, hingga layanan publik di sekitarnya.",
+        "teks": "Sobat Pengadaan, bayangkan Anda sudah menyiapkan dokumen penawaran dengan rapi, tapi bingung harus diserahkan ke siapa.",
         "mulai": 0,
-        "selesai": 6.84
+        "selesai": 7.2
       },
       {
-        "teks": "Ia mulai bertanya-tanya, bagaimana pemerintah membelanjakan anggaran tersebut secara sah dan tertib?",
-        "mulai": 6.84,
-        "selesai": 12.77
+        "teks": "Apakah PPK, Pokja, atau Pejabat Pengadaan?",
+        "mulai": 7.2,
+        "selesai": 12.53
       },
       {
-        "teks": "Dari rasa penasaran inilah ia mulai mempelajari Pengadaan Barang dan Jasa Pemerintah.",
-        "mulai": 12.77,
-        "selesai": 18
+        "teks": "Banyak penyedia salah alamat, seperti mengirim sanggah ke PPK padahal seharusnya ke Pokja.",
+        "mulai": 12.53,
+        "selesai": 19.39
+      },
+      {
+        "teks": "Padahal, ketiganya memiliki tugas, kewenangan, dan batas nilai yang berbeda!",
+        "mulai": 19.39,
+        "selesai": 25.39
       }
     ]
   },
   "./public/audio/scene-2.mp3": {
-    "hash": "c092148fc1ba65d68b30790e8574e8cb",
+    "hash": "9fa97ea7dcd7d79afcae470a349efb11",
     "timings": [
       {
-        "teks": "Mengapa kita perlu memahami pengadaan barang dan jasa pemerintah?",
+        "teks": "Perbedaan tugas dan kewenangan ini dilandasi oleh regulasi yang jelas, mulai dari Perpres Nomor 16 Tahun 2018 hingga perubahan terbarunya yaitu Perpres Nomor 46 Tahun 2025.",
         "mulai": 0,
-        "selesai": 4.06
+        "selesai": 10.9
       },
       {
-        "teks": "Bagi aparatur negara, pemahaman ini menjaga penggunaan anggaran tetap akuntabel.",
-        "mulai": 4.06,
-        "selesai": 9.48
-      },
-      {
-        "teks": "Bagi pelaku usaha dan UMKM, ini adalah pintu masuk peluang pasar resmi.",
-        "mulai": 9.48,
-        "selesai": 14.66
-      },
-      {
-        "teks": "Sementara bagi masyarakat, ini membantu mengawal kualitas layanan publik.",
-        "mulai": 14.66,
-        "selesai": 19.61
+        "teks": "Perlu dicatat, fungsi PPHP kini sudah ditiadakan dan melekat pada PPK, serta ada kenaikan batas nilai konstruksi menjadi 400 juta rupiah.",
+        "mulai": 10.9,
+        "selesai": 20.54
       }
     ]
   },
   "./public/audio/scene-3.mp3": {
-    "hash": "96adb9a6dd3d40f44ec69ae5de68d68a",
+    "hash": "c91cbc786f41b9f54eac431742cdbcdb",
     "timings": [
       {
-        "teks": "Jika kita memahami aturannya, manfaatnya sangat nyata: proses belanja negara berjalan transparan, pelaku usaha bisa bersaing sehat, dan pelaksana terlindungi dari kesalahan administrasi.",
+        "teks": "PPK diibaratkan sebagai manajer proyek.",
         "mulai": 0,
-        "selesai": 10.78
+        "selesai": 4.06
       },
       {
-        "teks": "Sebaliknya, jika tidak paham, pelaku usaha mudah gugur saat evaluasi, sementara pelaksana berisiko mengalami gagal bayar, temuan audit, hingga sanksi hukum.",
-        "mulai": 10.78,
-        "selesai": 21.31
+        "teks": "Mereka diberi kewenangan oleh PA atau KPA untuk mengambil keputusan yang mengakibatkan pengeluaran anggaran.",
+        "mulai": 4.06,
+        "selesai": 10.03
+      },
+      {
+        "teks": "Tugas PPK sangat vital mulai dari menyusun perencanaan, menetapkan HPS, mengendalikan kontrak, hingga memeriksa hasil pekerjaan dan menandatangani BAST.",
+        "mulai": 10.03,
+        "selesai": 24.7
       }
     ]
   },
   "./public/audio/scene-4.mp3": {
-    "hash": "6f1afe07ef4166f9cf31fbd47701c82d",
+    "hash": "19f4b50b78f956e0456f5086a992030c",
     "timings": [
       {
-        "teks": "Secara umum mengacu pada peraturan pengadaan pemerintah, Pengadaan Barang dan Jasa Pemerintah adalah kegiatan pengadaan oleh Kementerian, Lembaga, atau Perangkat Daerah yang dibiayai APBN maupun APBD.",
+        "teks": "Berikutnya adalah Pokja Pemilihan, sebuah tim yang ditetapkan oleh Kepala UKPBJ untuk melaksanakan pemilihan penyedia seperti tender atau seleksi.",
         "mulai": 0,
-        "selesai": 11.57
+        "selesai": 8.47
       },
       {
-        "teks": "Prosesnya dimulai sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan, meliputi barang, konstruksi, jasa konsultansi, dan jasa lainnya, baik lewat swakelola maupun penyedia.",
-        "mulai": 11.57,
-        "selesai": 23.76
+        "teks": "Bagaikan panitia lomba, Pokja mengevaluasi penawaran secara independen, menetapkan pemenang, menjawab sangahan, serta menangani mini kompetisi di atas 200 juta rupiah.",
+        "mulai": 8.47,
+        "selesai": 19.58
       }
     ]
   },
-  "./public/audio/scene-5.mp3": "0cd54d04730029c6881a06ba01475f04",
-  "./public/audio/scene-6.mp3": "5622232ad61d15e945e97a6288fe0e44",
-  "./public/audio/scene-7.mp3": "c5cec9a0854ee00c0ab8ae00843b5c48",
-  "./public/audio/scene-8.mp3": "891d336e5c92cb42e72a9f9449b7415d",
-  "./public/audio/scene-9.mp3": "d01fb26f2f622409e5e6f16515059450",
-  "./public/audio/scene-10.mp3": "f24436157567b50e5dd822ea05b7d963",
-  "./public/audio/scene-11.mp3": "66d6dd9fccdf45bf2dadbbc567e1bb09",
-  "./public/audio/scene-12.mp3": "e54c2a60a8672dee23ac4ac4fb7b33d4",
-  "./public/audio/outro.mp3": {
-    "hash": "a226a305e37bc9ded3d9145e1919f025",
+  "./public/audio/scene-5.mp3": {
+    "hash": "16ca05f2eb333a5089384ac5f0e99cb1",
     "timings": [
       {
-        "teks": "Kini gambaran besar pengadaan barang dan jasa pemerintah sudah semakin jelas.",
+        "teks": "Pejabat Pengadaan bertindak sebagai petugas belanja yang khusus menangani pengadaan bernilai kecil hingga menengah melalui metode yang sederhana.",
         "mulai": 0,
-        "selesai": 4.58
+        "selesai": 7.58
       },
       {
-        "teks": "Mari terus belajar bersama Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan.",
-        "mulai": 4.58,
+        "teks": "Berdasarkan Perpres Nomor 46 Tahun 2025, batas pengadaan langsung untuk pekerjaan konstruksi kini naik menjadi 400 juta rupiah, sementara barang atau jasa lainnya tetap di angka 200 juta rupiah.",
+        "mulai": 7.58,
+        "selesai": 19.7
+      }
+    ]
+  },
+  "./public/audio/scene-6.mp3": {
+    "hash": "6ca3b82eea099da422781a5f7053fa99",
+    "timings": [
+      {
+        "teks": "Lalu, kapan harus ke siapa?",
+        "mulai": 0,
+        "selesai": 3
+      },
+      {
+        "teks": "Jika Anda ingin ikut tender atau menyanggah hasilnya, tuju Pokja Pemilihan.",
+        "mulai": 3,
+        "selesai": 8.3
+      },
+      {
+        "teks": "Untuk pengadaan langsung konstruksi hingga 400 juta rupiah, tuju Pejabat Pengadaan.",
+        "mulai": 8.3,
+        "selesai": 14.04
+      },
+      {
+        "teks": "Sedangkan untuk urusan kontrak, pelaksanaan, hingga penandatanganan BAST, pihak yang berwenang penuh adalah PPK.",
+        "mulai": 14.04,
+        "selesai": 23.04
+      }
+    ]
+  },
+  "./public/audio/scene-7.mp3": {
+    "hash": "33cff917168e446dd6ecb2c46e38e57a",
+    "timings": [
+      {
+        "teks": "Sebagai kesimpulan, ingat kembali pembagian peran ini: PPK adalah pengendali kontrak dan penandatangan BAST, Pokja Pemilihan menangani tender dan sanggah, serta Pejabat Pengadaan fokus pada pengadaan langsung.",
+        "mulai": 0,
+        "selesai": 16.51
+      },
+      {
+        "teks": "Pahami aturannya agar komunikasi Anda tidak salah alamat dan proses pengadaan berjalan lancar!",
+        "mulai": 16.51,
+        "selesai": 21.96
+      }
+    ]
+  },
+  "./public/audio/scene-8.mp3": {
+    "hash": "4bbcd8255b74373fd24d4b4375cad080",
+    "timings": [
+      {
+        "teks": "Aspek 1 — Definisi.",
+        "mulai": 0,
+        "selesai": 2.98
+      },
+      {
+        "teks": "PPK: Pejabat yang diberi kewenangan oleh PA/KPA untuk mengambil keputusan yang mengakibatkan pengeluaran anggaran.",
+        "mulai": 2.98,
+        "selesai": 11.42
+      },
+      {
+        "teks": "Pokja Pemilihan: Tim yang ditetapkan Kepala UKPBJ untuk melaksanakan pemilihan penyedia.",
+        "mulai": 11.42,
+        "selesai": 16.94
+      },
+      {
+        "teks": "Pejabat Pengadaan: Pejabat yang bertugas melaksanakan Pengadaan Langsung, Penunjukan Langsung, dan/atau E-Purchasing.",
+        "mulai": 16.94,
+        "selesai": 24.36
+      },
+      {
+        "teks": "Aspek 2 — Ditetapkan Oleh.",
+        "mulai": 24.36,
+        "selesai": 27.53
+      }
+    ]
+  },
+  "./public/audio/scene-9.mp3": {
+    "hash": "eb5caa6867bcaaea654e188ff32f3e26",
+    "timings": [
+      {
+        "teks": "Pokja Pemilihan: Kepala UKPBJ.",
+        "mulai": 0,
+        "selesai": 2.98
+      },
+      {
+        "teks": "Pejabat Pengadaan: PA/KPA.",
+        "mulai": 2.98,
+        "selesai": 7.1
+      },
+      {
+        "teks": "Aspek 3 — Metode yang Ditangani.",
+        "mulai": 7.1,
+        "selesai": 10.54
+      },
+      {
+        "teks": "PPK: E-Purchasing > Rp200 juta; mengendalikan seluruh kontrak.",
+        "mulai": 10.54,
+        "selesai": 15.84
+      },
+      {
+        "teks": "Pokja Pemilihan: Tender, Seleksi, Penunjukan Langsung, Mini Kompetisi > Rp200 juta (E-Purchasing), Negosiasi > Rp200 juta (E-Purchasing).",
+        "mulai": 15.84,
+        "selesai": 27.38
+      }
+    ]
+  },
+  "./public/audio/scene-10.mp3": {
+    "hash": "2b7397881b6687922ad90052b080e499",
+    "timings": [
+      {
+        "teks": "Situasi 1 — Anda penyedia, ingin ikut Tender.",
+        "mulai": 0,
+        "selesai": 4.49
+      },
+      {
+        "teks": "Pihak yang dituju: Pokja Pemilihan.",
+        "mulai": 4.49,
+        "selesai": 7.66
+      },
+      {
+        "teks": "Alasan: Pokja yang mengevaluasi penawaran dan menetapkan pemenang tender.",
+        "mulai": 7.66,
+        "selesai": 12.46
+      },
+      {
+        "teks": "Situasi 2 — Anda penyedia, ingin ikut Pengadaan Langsung Barang/Jasa Lainnya ≤ Rp200 juta.",
+        "mulai": 12.46,
+        "selesai": 19.39
+      },
+      {
+        "teks": "Pihak yang dituju: Pejabat Pengadaan.",
+        "mulai": 19.39,
+        "selesai": 22.34
+      }
+    ]
+  },
+  "./public/audio/scene-11.mp3": {
+    "hash": "8f3ee4467862909fcf5fce1643470241",
+    "timings": [
+      {
+        "teks": "Skenario 1: Pengadaan 100 Unit Komputer di Dinas Pendidikan.",
+        "mulai": 0,
+        "selesai": 4.42
+      },
+      {
+        "teks": "Nilai pagu: Rp1,5 miliar (> Rp200 juta).",
+        "mulai": 4.42,
+        "selesai": 9.31
+      },
+      {
+        "teks": "Tersedia di e-Katalog: Ya, 4 penyedia dengan produk sejenis.",
+        "mulai": 9.31,
+        "selesai": 13.75
+      },
+      {
+        "teks": "Alur:.",
+        "mulai": 13.75,
+        "selesai": 15.62
+      },
+      {
+        "teks": "Perencanaan (PPK).",
+        "mulai": 15.62,
+        "selesai": 19.37
+      }
+    ]
+  },
+  "./public/audio/scene-12.mp3": {
+    "hash": "bcd4fc5b059bb2cbfc48c70abe87ad8b",
+    "timings": [
+      {
+        "teks": "\"PPK dan Pejabat Pengadaan itu sama\".",
+        "mulai": 0,
+        "selesai": 3.84
+      },
+      {
+        "teks": "Fakta: Beda.",
+        "mulai": 3.84,
+        "selesai": 5.81
+      },
+      {
+        "teks": "PPK mengendalikan kontrak; Pejabat Pengadaan menangani pengadaan langsung.",
+        "mulai": 5.81,
+        "selesai": 11.21
+      },
+      {
+        "teks": "\"Pokja hanya menangani tender\".",
+        "mulai": 11.21,
+        "selesai": 14.06
+      },
+      {
+        "teks": "Fakta: Sejak Perlem LKPP 2/2026, Pokja juga dapat melaksanakan Mini Kompetisi dan Negosiasi Harga > Rp200 juta.",
+        "mulai": 14.06,
+        "selesai": 23.23
+      },
+      {
+        "teks": "\"Pejabat Pengadaan bisa menangani tender\".",
+        "mulai": 23.23,
+        "selesai": 26.33
+      }
+    ]
+  },
+  "./public/audio/outro.mp3": {
+    "hash": "bcbc89bc357c5e150ef73c3422dd989a",
+    "timings": [
+      {
+        "teks": "Terima kasih telah menyimak video dari kanal Sobat Pengadaan.",
+        "mulai": 0,
+        "selesai": 3.91
+      },
+      {
+        "teks": "Jangan lupa like, subscribe, dan bagikan video ini ke rekan-rekan Anda.",
+        "mulai": 3.91,
+        "selesai": 9.24
+      },
+      {
+        "teks": "Sampai jumpa di pembahasan regulasi pengadaan menarik lainnya.",
+        "mulai": 9.24,
+        "selesai": 13.37
+      },
+      {
+        "teks": "Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan!",
+        "mulai": 13.37,
+        "selesai": 17.52
+      }
+    ]
+  },
+  "./public/audio/scene-13.mp3": {
+    "hash": "da131463a5c5e3a16130bec579f1282b",
+    "timings": [
+      {
+        "teks": "Jika Anda Penyedia/PJ:.",
+        "mulai": 0,
+        "selesai": 2.83
+      },
+      {
+        "teks": "Kenali jenis pengadaan: Tender → Pokja; Pengadaan Langsung Barang/Jasa Lainnya ≤ Rp200 juta → Pejabat Pengadaan; Pengadaan Langsung Pekerjaan Konstruksi ≤ Rp400 juta → Pejabat Pengadaan; E-Purchasing ≤ Rp200 juta → Pejabat Pengadaan; E-Purchasing > Rp200 juta → PPK atau Pokja.",
+        "mulai": 2.83,
+        "selesai": 28.63
+      },
+      {
+        "teks": "Sanggah: selalu ke Pokja untuk Tender, ke PPK untuk kontrak.",
+        "mulai": 28.63,
+        "selesai": 33.96
+      },
+      {
+        "teks": "Serah terima: berurusan dengan PPK.",
+        "mulai": 33.96,
+        "selesai": 37.56
+      },
+      {
+        "teks": "Baca dokumen pemilihan: akan tertera siapa pelaksananya.",
+        "mulai": 37.56,
+        "selesai": 41.42
+      }
+    ]
+  },
+  "./public/audio/scene-14.mp3": {
+    "hash": "c27aca84624a0d8eace671f032597375",
+    "timings": [
+      {
+        "teks": "[ ] Saya tahu siapa PPK di instansi saya.",
+        "mulai": 0,
+        "selesai": 4.06
+      },
+      {
+        "teks": "[ ] Saya tahu siapa Pejabat Pengadaan di instansi saya.",
+        "mulai": 4.06,
+        "selesai": 7.85
+      },
+      {
+        "teks": "[ ] Saya tahu siapa Pokja Pemilihan di UKPBJ saya.",
+        "mulai": 7.85,
+        "selesai": 11.74
+      },
+      {
+        "teks": "[ ] Saya paham batas nilai Pejabat Pengadaan (barang/jasa lainnya ≤ Rp200 juta).",
+        "mulai": 11.74,
+        "selesai": 17.86
+      },
+      {
+        "teks": "[ ] Saya paham batas nilai Pejabat Pengadaan (pekerjaan konstruksi ≤ Rp400 juta).",
+        "mulai": 17.86,
+        "selesai": 24.07
+      }
+    ]
+  },
+  "./public/audio/scene-15.mp3": {
+    "hash": "9c67ad888f42474137dc0be22c7af98b",
+    "timings": [
+      {
+        "teks": "Tender (> Rp200 juta):.",
+        "mulai": 0,
+        "selesai": 3.5
+      },
+      {
+        "teks": "Pelaksana: Pokja Pemilihan.",
+        "mulai": 3.5,
+        "selesai": 6.36
+      },
+      {
+        "teks": "Kontrak: PPK.",
+        "mulai": 6.36,
+        "selesai": 9.05
+      },
+      {
+        "teks": "Serah Terima: PPK.",
+        "mulai": 9.05,
+        "selesai": 12.02
+      },
+      {
+        "teks": "Seleksi Jasa Konsultansi:.",
+        "mulai": 12.02,
+        "selesai": 14.74
+      }
+    ]
+  },
+  "./public/audio/scene-16.mp3": {
+    "hash": "97525b45524fa698a5887bd9b669443f",
+    "timings": [
+      {
+        "teks": "Barang/Jasa Lainnya: ≤ Rp200 juta — Tidak berubah.",
+        "mulai": 0,
+        "selesai": 4.61
+      },
+      {
+        "teks": "Pekerjaan Konstruksi: ≤ Rp400 juta — Naik dari Rp200 juta.",
+        "mulai": 4.61,
         "selesai": 10.01
+      },
+      {
+        "teks": "Jasa Konsultansi: ≤ Rp100 juta — Tidak berubah.",
+        "mulai": 10.01,
+        "selesai": 14.4
+      }
+    ]
+  },
+  "./public/audio/scene-17.mp3": {
+    "hash": "2e105db8fa3c9b98d2371d837c20eb60",
+    "timings": [
+      {
+        "teks": "Tiga peran utama dalam PBJ:.",
+        "mulai": 0,
+        "selesai": 3.43
+      },
+      {
+        "teks": "PPK — Pengendali kontrak, dari perencanaan sampai serah terima.",
+        "mulai": 3.43,
+        "selesai": 9.02
+      },
+      {
+        "teks": "Menandatangani Surat/Bukti Pesanan dan BAST.",
+        "mulai": 9.02,
+        "selesai": 13.3
+      },
+      {
+        "teks": "Pokja Pemilihan — Evaluator penawaran untuk Tender, Seleksi, dan Mini Kompetisi > Rp200 juta.",
+        "mulai": 13.3,
+        "selesai": 21.05
+      },
+      {
+        "teks": "Menetapkan pemenang.",
+        "mulai": 21.05,
+        "selesai": 23.23
+      },
+      {
+        "teks": "Menangani sanggah.",
+        "mulai": 23.23,
+        "selesai": 25.34
+      },
+      {
+        "teks": "Pejabat Pengadaan — Pelaksana Pengadaan Langsung dan E-Purchasing ≤ Rp200 juta.",
+        "mulai": 25.34,
+        "selesai": 31.06
+      },
+      {
+        "teks": "Menetapkan pemenang pengadaan langsung.",
+        "mulai": 31.06,
+        "selesai": 34.06
+      },
+      {
+        "teks": "Batas nilai terbaru (Perpres 46/2025):.",
+        "mulai": 34.06,
+        "selesai": 39.48
+      }
+    ]
+  },
+  "./public/audio/scene-18.mp3": {
+    "hash": "07788613f5b7c3c7e0411a1fabfde7a0",
+    "timings": [
+      {
+        "teks": "Perpres No. 16 Tahun 2018 tentang Pengadaan Barang/Jasa Pemerintah.",
+        "mulai": 0,
+        "selesai": 5.5
+      },
+      {
+        "teks": "Perpres No. 12 Tahun 2021 tentang Perubahan atas Perpres 16/2018.",
+        "mulai": 5.5,
+        "selesai": 12.05
+      },
+      {
+        "teks": "Perpres No. 46 Tahun 2025 tentang Perubahan Kedua atas Perpres 16/2018.",
+        "mulai": 12.05,
+        "selesai": 19.13
+      },
+      {
+        "teks": "Peraturan LKPP No. 12 Tahun 2021 tentang Pedoman Pelaksanaan PBJ Melalui Penyedia.",
+        "mulai": 19.13,
+        "selesai": 26.38
+      },
+      {
+        "teks": "Peraturan LKPP No. 2 Tahun 2026 tentang Katalog Elektronik dalam PBJ.",
+        "mulai": 26.38,
+        "selesai": 32.76
+      }
+    ]
+  },
+  "./public/audio/scene-19.mp3": {
+    "hash": "07788613f5b7c3c7e0411a1fabfde7a0",
+    "timings": [
+      {
+        "teks": "Perpres No. 16 Tahun 2018 tentang Pengadaan Barang/Jasa Pemerintah.",
+        "mulai": 0,
+        "selesai": 5.5
+      },
+      {
+        "teks": "Perpres No. 12 Tahun 2021 tentang Perubahan atas Perpres 16/2018.",
+        "mulai": 5.5,
+        "selesai": 12.05
+      },
+      {
+        "teks": "Perpres No. 46 Tahun 2025 tentang Perubahan Kedua atas Perpres 16/2018.",
+        "mulai": 12.05,
+        "selesai": 19.13
+      },
+      {
+        "teks": "Peraturan LKPP No. 12 Tahun 2021 tentang Pedoman Pelaksanaan PBJ Melalui Penyedia.",
+        "mulai": 19.13,
+        "selesai": 26.38
+      },
+      {
+        "teks": "Peraturan LKPP No. 2 Tahun 2026 tentang Katalog Elektronik dalam PBJ.",
+        "mulai": 26.38,
+        "selesai": 32.76
       }
     ]
   }

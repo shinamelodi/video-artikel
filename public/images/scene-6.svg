@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <style>
+      .bg { fill: #F8F8F6; }
+      .navy { fill: #1B2A4A; }
+      .teal { fill: #3D8B8B; }
+      .gold { fill: #C9A961; }
+      .teal-light { fill: #E8F1F1; }
+      .gold-light { fill: #F9F4E8; }
+      .navy-light { fill: #DCE3EC; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" class="bg"/>
+
+  <!-- Decorative Background Grid & Shapes -->
+  <g opacity="0.3">
+    <line x1="100" y1="360" x2="1180" y2="360" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="8 8"/>
+    <circle cx="200" cy="150" r="40" class="navy-light"/>
+    <circle cx="1080" cy="580" r="60" class="teal-light"/>
+    <rect x="1120" y="100" width="80" height="80" rx="16" class="gold-light"/>
+    <rect x="80" y="520" width="60" height="60" rx="12" class="navy-light"/>
+  </g>
+
+  <!-- Central Hub / Starting Point (Document / Policy) -->
+  <g transform="translate(140, 260)">
+    <!-- Base shadow/card -->
+    <rect x="0" y="0" width="160" height="200" rx="16" class="navy-light" transform="translate(10, 10)" opacity="0.5"/>
+    <rect x="0" y="0" width="160" height="200" rx="16" class="bg" stroke="#1B2A4A" stroke-width="4"/>
+    
+    <!-- Document details -->
+    <rect x="25" y="30" width="110" height="14" rx="4" class="navy"/>
+    <rect x="25" y="65" width="80" height="10" rx="3" class="teal"/>
+    <rect x="25" y="85" width="110" height="8" rx="3" class="navy-light"/>
+    <rect x="25" y="103" width="95" height="8" rx="3" class="navy-light"/>
+    
+    <!-- Gold Seal / Badge -->
+    <circle cx="80" cy="145" r="18" class="gold"/>
+    <circle cx="80" cy="145" r="10" class="bg"/>
+  </g>
+
+  <!-- Connecting Roadmap Paths (Diverging from Hub to 3 Officials) -->
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <!-- Path to Top Official (PPK) -->
+    <path d="M 300 330 C 450 330, 500 160, 680 160" class="navy"/>
+    <path d="M 620 160 L 680 160 L 650 135" stroke="#1B2A4A" stroke-linejoin="round"/>
+
+    <!-- Path to Middle Official (Pokja) -->
+    <path d="M 300 360 C 500 360, 500 360, 680 360" class="teal"/>
+    <path d="M 620 335 L 680 360 L 620 385" stroke="#3D8B8B" stroke-linejoin="round"/>
+
+    <!-- Path to Bottom Official (Pejabat Pengadaan) -->
+    <path d="M 300 390 C 450 390, 500 560, 680 560" class="gold"/>
+    <path d="M 620 535 L 680 560 L 620 585" stroke="#C9A961" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Milestone Nodes on Paths -->
+  <g class="bg" stroke-width="4">
+    <circle cx="490" cy="255" r="14" stroke="#1B2A4A"/>
+    <circle cx="490" cy="360" r="14" stroke="#3D8B8B"/>
+    <circle cx="490" cy="465" r="14" stroke="#C9A961"/>
+  </g>
+
+  <!-- OFFICIAL 1: PPK (Top - Strategic Decision Maker / Briefcase & Building Icon) -->
+  <g transform="translate(700, 80)">
+    <rect x="0" y="0" width="460" height="160" rx="20" class="bg" stroke="#1B2A4A" stroke-width="4"/>
+    
+    <!-- Icon Container -->
+    <rect x="25" y="25" width="110" height="110" rx="16" class="navy-light"/>
+    <!-- Building / Authority Icon -->
+    <rect x="55" y="65" width="50" height="50" class="navy"/>
+    <polygon points="50,65 80,40 110,65" class="gold"/>
+    <rect x="70" y="85" width="20" height="30" class="bg"/>
+
+    <!-- Abstract Graphic Representation of Official Role -->
+    <rect x="160" y="45" width="180" height="16" rx="4" class="navy"/>
+    <rect x="160" y="75" width="220" height="10" rx="3" class="teal"/>
+    <rect x="160" y="95" width="140" height="10" rx="3" class="navy-light"/>
+    
+    <!-- Status Indicator Pill -->
+    <rect x="380" y="30" width="50" height="24" rx="12" class="gold-light"/>
+    <circle cx="405" cy="42" r="6" class="gold"/>
+  </g>
+
+  <!-- OFFICIAL 2: POKJA (Middle - Collaborative Working Group / Multi-User & Table Icon) -->
+  <g transform="translate(700, 280)">
+    <rect x="0" y="0" width="460" height="160" rx="20" class="bg" stroke="#3D8B8B" stroke-width="4"/>
+    
+    <!-- Icon Container -->
+    <rect x="25" y="25" width="110" height="110" rx="16" class="teal-light"/>
+    <!-- Group / Team Icon -->
+    <circle cx="65" cy="65" r="14" class="teal"/>
+    <path d="M 45 100 C 45 85, 85 85, 85 100" class="teal" stroke-linecap="round" stroke-width="4" fill="none"/>
+    <circle cx="95" cy="70" r="10" class="navy"/>
+    <path d="M 80 100 C 80 90, 110 90, 110 100" class="navy" stroke-linecap="round" stroke-width="3" fill="none"/>
+
+    <!-- Abstract Graphic Representation of Official Role -->
+    <rect x="160" y="45" width="200" height="16" rx="4" class="teal"/>
+    <rect x="160" y="75" width="190" height="10" rx="3" class="navy"/>
+    <rect x="160" y="95" width="120" height="10" rx="3" class="navy-light"/>
+    
+    <!-- Status Indicator Pill -->
+    <rect x="380" y="30" width="50" height="24" rx="12" class="teal-light"/>
+    <circle cx="405" cy="42" r="6" class="teal"/>
+  </g>
+
+  <!-- OFFICIAL 3: PEJABAT PENGADAAN (Bottom - Execution & Verification / Gavel & Check Icon) -->
+  <g transform="translate(700, 480)">
+    <rect x="0" y="0" width="460" height="160" rx="20" class="bg" stroke="#C9A961" stroke-width="4"/>
+    
+    <!-- Icon Container -->
+    <rect x="25" y="25" width="110" height="110" rx="16" class="gold-light"/>
+    <!-- Execution / Checkmark / Hammer Icon -->
+    <circle cx="80" cy="80" r="30" class="gold"/>
+    <polyline points="65,80 75,90 95,65" fill="none" stroke="#1B2A4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Abstract Graphic Representation of Official Role -->
+    <rect x="160" y="45" width="220" height="16" rx="4" class="gold"/>
+    <rect x="160" y="75" width="170" height="10" rx="3" class="navy"/>
+    <rect x="160" y="95" width="200" height="10" rx="3" class="navy-light"/>
+    
+    <!-- Status Indicator Pill -->
+    <rect x="380" y="30" width="50" height="24" rx="12" class="gold-light"/>
+    <circle cx="405" cy="42" r="6" class="gold"/>
+  </g>
+
+</svg>

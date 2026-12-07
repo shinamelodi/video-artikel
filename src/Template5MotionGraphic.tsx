@@ -96,6 +96,11 @@ const isVideoFile = (filename?: string): boolean => {
   return lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov');
 };
 
+const resolveMediaPath = (filename: string): string => {
+  const clean = filename.replace(/^\/+/, '');
+  return staticFile(clean.startsWith('images/') ? clean : `images/${clean}`);
+};
+
 const SubtitleMotion: React.FC<{ narasi?: string; timings?: SubtitleTiming[] }> = ({
   narasi,
   timings,
@@ -463,7 +468,7 @@ export const MotionCover: React.FC<{
         <>
           {isVideoFile(gambarCover) ? (
             <Html5Video
-              src={staticFile(`images/${gambarCover}`)}
+              src={resolveMediaPath(gambarCover!)}
               muted
               loop
               onError={() => setMediaError(true)}
@@ -477,7 +482,7 @@ export const MotionCover: React.FC<{
             />
           ) : (
             <Img
-              src={staticFile(`images/${gambarCover}`)}
+              src={resolveMediaPath(gambarCover!)}
               onError={() => setMediaError(true)}
               style={{
                 position: 'absolute',
@@ -818,7 +823,7 @@ export const MotionScene: React.FC<MotionSceneProps> = ({
             height: isVertical ? '430px' : '560px',
             borderRadius: '26px',
             overflow: 'hidden',
-            backgroundColor: showMedia ? palet.bgGelap : '#FFFFFF',
+            backgroundColor: showMedia ? palet.bgTerang : '#FFFFFF',
             border: `3px solid ${palet.border}`,
             boxShadow: '0 16px 36px rgba(27, 42, 74, 0.1)',
             position: 'relative',
@@ -831,7 +836,7 @@ export const MotionScene: React.FC<MotionSceneProps> = ({
           {showMedia ? (
             isVideoFile(gambar) ? (
               <Html5Video
-                src={staticFile(`images/${gambar}`)}
+                src={resolveMediaPath(gambar!)}
                 muted
                 loop
                 onError={() => setMediaError(true)}
@@ -839,12 +844,13 @@ export const MotionScene: React.FC<MotionSceneProps> = ({
               />
             ) : (
               <Img
-                src={staticFile(`images/${gambar}`)}
+                src={resolveMediaPath(gambar!)}
                 onError={() => setMediaError(true)}
                 style={{
                   width: '100%',
                   height: '100%',
-                  objectFit: 'cover',
+                  objectFit: 'contain',
+                  backgroundColor: palet.bgTerang,
                   transform: `scale(${imageZoom})`,
                 }}
               />
