@@ -256,7 +256,6 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
   const titleY = spring({ frame, fps, from: -16, to: 0, config: { damping: 12 } });
   const progressWidth = interpolate(frame, [0, durationInFrames], [0, 100], { extrapolateRight: 'clamp' });
 
-  const imageZoom = interpolate(frame, [0, durationInFrames], [1, 1.09], { extrapolateRight: 'clamp' });
   const cardScale = spring({ frame, fps, from: 0.94, to: 1, config: { damping: 14 } });
 
   const showMedia = Boolean(gambar) && !mediaError;
@@ -379,7 +378,6 @@ export const VisualScene: React.FC<VisualSceneProps> = ({
                   height: '100%',
                   objectFit: 'contain',
                   backgroundColor: '#F8F8F6',
-                  transform: `scale(${imageZoom})`,
                 }}
               />
             )

@@ -3,7 +3,6 @@ import path from 'node:path';
 
 const kandidatSumber = [
   path.resolve('../video-manim/output/klip_hybrid'),
-  'D:/New folder/video-manim/output/klip_hybrid',
   path.join(process.env.USERPROFILE || '', 'Desktop/video-manim/output/klip_hybrid'),
 ];
 

@@ -3,7 +3,7 @@
 Sistem produksi video edukasi otomatis berbasis Remotion untuk kanal **"Sobat Pengadaan"** (*"Memahami Aturan, Memudahkan Pengadaan"*) maupun materi edukasi umum/anak (`tampilkanLogo: false`). Seluruh video diproduksi dengan **narasi suara bersih tanpa musik latar belakang**.
 
 ## 1. Spesifikasi Lingkungan & Desain
-- **Folder Proyek:** `C:\Users\BP2JK JABAR\Desktop\video-artikel`
+- **Folder Proyek:** `D:\Apk\video-artikel` (folder relatif ke `../video-manim` untuk aset hybrid)
 - **Framework & Paket:** Remotion 4 (React/TypeScript), `msedge-tts` (TTS Bahasa Indonesia gratis), `music-metadata` & `ffprobe` (pengukuran durasi & sinkronisasi segmen kalimat otomatis).
 - **Aset Visual & Audio:**
   - `public/logo.png`: Logo resmi Sobat Pengadaan (aktif saat `tampilkanLogo: true`).
@@ -17,7 +17,8 @@ Sistem produksi video edukasi otomatis berbasis Remotion untuk kanal **"Sobat Pe
 2. **`buat-kerangka.mjs`**: Mengonversi file `.docx` atau `naskah.txt` menjadi kerangka `src/artikel.json`, memilih ikon vektor (`pilihIkonOtomatis`) serta tata letak (`alur`, `jembatan`, `siklus`, `peta_konsep`, `checklist`, `baris`) secara otomatis.
 3. **`buat-suara.mjs`**: Membaca `src/artikel.json`, menormalkan pelafalan istilah PBJ/regulasi, menghasilkan audio narasi via Edge-TTS (`id-ID-ArdiNeural` / `id-ID-GadisNeural`) tanpa musik latar, mengukur durasi total dan `timings` per kalimat, lalu menyinkronkan `durasiDetik`, `timings`, dan `elemen[].detik` di `src/artikel.json`.
 4. **`sync-hybrid.mjs`**: Menyalin klip video `.mp4` dari folder `video-manim/output/klip_hybrid` ke `public/images/`.
-5. **`produksi.mjs`**: Memvalidasi ketersediaan aset visual di `public/images/`, menjalankan `buat-suara.mjs`, lalu merender video **Landscape (1920×1080)** dan **Vertikal (1080×1920)** ke folder `out/`.
+5. **`buat-aset.mjs`**: Generator aset visual multi-mode untuk `public/images/` (`--mode prompt` untuk NotebookLM/Gemini/Canva, `--mode svg` untuk aset vektor SVG lokal offline, `--mode gemini` via `GEMINI_API_KEY`, serta `--link` / `--unlink` ke `src/artikel.json`).
+6. **`produksi.mjs`**: Memvalidasi ketersediaan aset visual di `public/images/`, menjalankan `buat-suara.mjs`, lalu merender video **Landscape (1920×1080)** dan **Vertikal (1080×1920)** ke folder `out/`.
 6. **Enam Template Modular (masing-masing 16:9 Landscape & 9:16 Vertikal, total 12 komposisi):**
    - `src/Template1Infografis.tsx` (`T1-Infografis-*`): Kartu infografis bersih dengan tema adaptif.
    - `src/Template2Whiteboard.tsx` (`T2-Whiteboard-*`): Gaya papan tulis dengan garis stabilo & tanda centang.
@@ -32,8 +33,11 @@ Sistem produksi video edukasi otomatis berbasis Remotion untuk kanal **"Sobat Pe
 ## 3. SOP Produksi Sehari-hari
 1. Siapkan artikel `.docx` atau `naskah.txt`, lalu susun kerangka:
    `npm run kerangka`
-2. (Opsional) Salin klip Manim jika memakai `T3-Visual`:
-   `npm run sync-hybrid`
+2. (Opsional) Siapkan aset visual untuk `T3-Visual` / `T5-MotionGraphic` / `T6-Storytelling`:
+   - Salin klip Manim: `npm run sync-hybrid`
+   - Buat prompt NotebookLM/Gemini (`ASET-PROMPTS.md`): `npm run aset -- --mode prompt`
+   - Buat aset vektor lokal SVG offline: `npm run aset -- --mode svg --link`
+   - Generate gambar via Gemini Imagen (`GEMINI_API_KEY`): `npm run aset -- --mode gemini --link`
 3. Generate narasi suara & sinkronisasi timing:
    `npm run suara`
 4. Pratinjau di Remotion Studio (`http://localhost:3000`):

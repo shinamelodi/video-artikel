@@ -27,8 +27,7 @@
         "mulai": 6.31,
         "selesai": 15.96
       }
-    ],
-    "gambar": "images/cover.svg"
+    ]
   },
   "scenes": [
     {
@@ -83,9 +82,7 @@
           "mulai": 19.39,
           "selesai": 25.39
         }
-      ],
-      "kutipan": "Salah alamat dalam pengadaan bisa berakibat fatal pada dokumen dan proses Anda.",
-      "gambar": "images/scene-1.svg"
+      ]
     },
     {
       "id": "scene-2",
@@ -226,9 +223,7 @@
           "mulai": 8.47,
           "selesai": 19.58
         }
-      ],
-      "kutipan": "Pokja Pemilihan bekerja secara independen bagaikan panitia lomba yang menilai peserta secara adil.",
-      "gambar": "images/scene-4.svg"
+      ]
     },
     {
       "id": "scene-5",
@@ -328,33 +323,13 @@
           "mulai": 14.04,
           "selesai": 23.04
         }
-      ],
-      "kutipan": "Pastikan tujuan Anda tepat agar proses pengadaan berjalan mulus tanpa hambatan.",
-      "gambar": "images/scene-6.svg"
+      ]
     },
     {
-      "id": "scene-7",
-      "judul": "KESIMPULAN & CATATAN PENTING",
-      "tataLetak": "baris",
-      "tipeCerita": "kesimpulan",
-      "promptIlustrasi": "Successful conclusion of a business meeting with handshakes, digital summary screen in the background, professional atmosphere.",
-      "elemen": [
-        {
-          "ikon": "perisai_aturan",
-          "label": "PAHAMI ATURAN",
-          "detik": 0.1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "PROSES LANCAR",
-          "detik": 11.9
-        },
-        {
-          "ikon": "orang_diskusi",
-          "label": "BEBAS SALAH ALAMAT",
-          "detik": 5.6
-        }
-      ],
+      "id": "scene-4",
+      "tipeCerita": "definisi",
+      "judul": "APA ITU PBJ PEMERINTAH SECARA UMUM?",
+      "kutipan": "Pengadaan mencakup seluruh siklus sejak identifikasi kebutuhan hingga serah terima hasil pekerjaan.",
       "poin": [
         "PPK mengendalikan kontrak dari perencanaan hingga penandatanganan BAST.",
         "Pokja Pemilihan mengevaluasi tender dan menangani sanggahan secara independen.",
@@ -374,9 +349,7 @@
           "mulai": 16.51,
           "selesai": 21.96
         }
-      ],
-      "kutipan": "Memahami aturan dan peran masing-masing pejabat adalah kunci kesuksesan pengadaan.",
-      "gambar": "images/scene-7.svg"
+      ]
     }
   ],
   "outro": {
