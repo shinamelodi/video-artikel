@@ -1,128 +1,232 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
-  <defs>
-    <style>
-      .bg { fill: #F8F8F6; }
-      .navy { fill: #1B2A4A; }
-      .teal { fill: #3D8B8B; }
-      .gold { fill: #C9A961; }
-      .teal-light { fill: #E8F1F1; }
-      .gold-light { fill: #F9F4E8; }
-      .navy-light { fill: #DCE3EC; }
-    </style>
-  </defs>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
   <!-- Background -->
-  <rect width="1280" height="720" class="bg"/>
+  <rect width="1280" height="720" fill="#F8F8F6"/>
 
-  <!-- Decorative Background Grid & Shapes -->
-  <g opacity="0.3">
-    <line x1="100" y1="360" x2="1180" y2="360" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="8 8"/>
-    <circle cx="200" cy="150" r="40" class="navy-light"/>
-    <circle cx="1080" cy="580" r="60" class="teal-light"/>
-    <rect x="1120" y="100" width="80" height="80" rx="16" class="gold-light"/>
-    <rect x="80" y="520" width="60" height="60" rx="12" class="navy-light"/>
+  <!-- Background Decorative Geometric Elements (Public Policy / Modern Tech Vibe) -->
+  <g fill="none" stroke="#3D8B8B" stroke-width="2" opacity="0.2">
+    <circle cx="200" cy="180" r="120" />
+    <circle cx="200" cy="180" r="160" />
+    <path d="M980 100 L1180 300 L980 500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#1B2A4A" opacity="0.05">
+    <polygon points="1050,80 1150,140 1100,240 1000,180" />
+    <rect x="120" y="520" width="100" height="100" rx="20" transform="rotate(45 170 570)" />
   </g>
 
-  <!-- Central Hub / Starting Point (Document / Policy) -->
-  <g transform="translate(140, 260)">
-    <!-- Base shadow/card -->
-    <rect x="0" y="0" width="160" height="200" rx="16" class="navy-light" transform="translate(10, 10)" opacity="0.5"/>
-    <rect x="0" y="0" width="160" height="200" rx="16" class="bg" stroke="#1B2A4A" stroke-width="4"/>
+  <!-- Central Concept: Modern Digital Tablet -->
+  <g transform="translate(240, 70)">
+    <!-- Tablet Outer Shadow/Base -->
+    <rect x="30" y="20" width="740" height="490" rx="36" fill="#1B2A4A" opacity="0.15"/>
     
-    <!-- Document details -->
-    <rect x="25" y="30" width="110" height="14" rx="4" class="navy"/>
-    <rect x="25" y="65" width="80" height="10" rx="3" class="teal"/>
-    <rect x="25" y="85" width="110" height="8" rx="3" class="navy-light"/>
-    <rect x="25" y="103" width="95" height="8" rx="3" class="navy-light"/>
+    <!-- Tablet Body -->
+    <rect x="20" y="10" width="740" height="490" rx="32" fill="#1B2A4A"/>
     
-    <!-- Gold Seal / Badge -->
-    <circle cx="80" cy="145" r="18" class="gold"/>
-    <circle cx="80" cy="145" r="10" class="bg"/>
+    <!-- Tablet Screen Bezel -->
+    <rect x="32" y="22" width="716" height="466" rx="24" fill="#F8F8F6"/>
+
+    <!-- E-Catalogue Interface Content -->
+    <g clip-path="url(#screen-clip)">
+      <clipPath id="screen-clip">
+        <rect x="32" y="22" width="716" height="466" rx="24"/>
+      </clipPath>
+
+      <!-- Top Navigation Bar -->
+      <rect x="32" y="22" width="716" height="64" fill="#FFFFFF"/>
+      <line x1="32" y1="86" x2="748" y2="86" stroke="#F8F8F6" stroke-width="2"/>
+      
+      <!-- Nav Icons / Branding placeholders -->
+      <circle cx="72" cy="54" r="16" fill="#3D8B8B" opacity="0.2"/>
+      <circle cx="72" cy="54" r="8" fill="#3D8B8B"/>
+      
+      <!-- Nav Search Bar Mockup -->
+      <rect x="110" y="42" width="360" height="24" rx="12" fill="#F8F8F6"/>
+      <circle cx="126" cy="54" r="6" fill="#1B2A4A" opacity="0.4"/>
+      <line x1="138" y1="54" x2="180" y2="54" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+
+      <!-- Nav Action Buttons -->
+      <rect x="636" y="42" width="40" height="24" rx="6" fill="#1B2A4A" opacity="0.1"/>
+      <rect x="684" y="42" width="40" height="24" rx="6" fill="#C9A961" opacity="0.3"/>
+
+      <!-- Sidebar / Category Filter -->
+      <rect x="52" y="106" width="160" height="362" fill="#FFFFFF" rx="8"/>
+      <g transform="translate(68, 122)">
+        <rect x="0" y="0" width="100" height="12" rx="6" fill="#1B2A4A" opacity="0.8"/>
+        
+        <rect x="0" y="32" width="128" height="24" rx="6" fill="#3D8B8B" opacity="0.15"/>
+        <circle cx="12" cy="44" r="4" fill="#3D8B8B"/>
+        <rect x="24" y="40" width="70" height="8" rx="4" fill="#3D8B8B"/>
+
+        <circle cx="12" cy="80" r="4" fill="#1B2A4A" opacity="0.3"/>
+        <rect x="24" y="76" width="85" height="8" rx="4" fill="#1B2A4A" opacity="0.3"/>
+
+        <circle cx="12" cy="116" r="4" fill="#1B2A4A" opacity="0.3"/>
+        <rect x="24" y="112" width="60" height="8" rx="4" fill="#1B2A4A" opacity="0.3"/>
+
+        <circle cx="12" cy="152" r="4" fill="#1B2A4A" opacity="0.3"/>
+        <rect x="24" y="148" width="95" height="8" rx="4" fill="#1B2A4A" opacity="0.3"/>
+
+        <circle cx="12" cy="188" r="4" fill="#1B2A4A" opacity="0.3"/>
+        <rect x="24" y="184" width="75" height="8" rx="4" fill="#1B2A4A" opacity="0.3"/>
+
+        <!-- Gold Accent Badge in Sidebar -->
+        <rect x="0" y="280" width="128" height="40" rx="8" fill="#C9A961" opacity="0.2"/>
+        <circle cx="20" cy="300" r="8" fill="#C9A961"/>
+        <rect x="36" y="296" width="60" height="8" rx="4" fill="#1B2A4A" opacity="0.8"/>
+      </g>
+
+      <!-- Main Product Grid Area -->
+      <!-- Product Card 1 -->
+      <g transform="translate(232, 106)">
+        <rect x="0" y="0" width="156" height="170" rx="12" fill="#FFFFFF"/>
+        <rect x="12" y="12" width="132" height="96" rx="8" fill="#1B2A4A" opacity="0.05"/>
+        <!-- Product Icon: Infrastructure / Building -->
+        <g transform="translate(56, 32)">
+          <rect x="12" y="16" width="20" height="40" fill="#3D8B8B"/>
+          <polygon points="22,0 4,16 40,16" fill="#1B2A4A"/>
+          <rect x="18" y="24" width="8" height="12" fill="#FFFFFF" opacity="0.8"/>
+          <rect x="4" y="58" width="36" height="6" rx="3" fill="#C9A961"/>
+        </g>
+        <rect x="16" y="120" width="100" height="10" rx="5" fill="#1B2A4A" opacity="0.8"/>
+        <rect x="16" y="138" width="60" height="8" rx="4" fill="#3D8B8B" opacity="0.8"/>
+        <circle cx="132" cy="142" r="10" fill="#C9A961" opacity="0.3"/>
+      </g>
+
+      <!-- Product Card 2 (Featured / Highlighted) -->
+      <g transform="translate(404, 106)">
+        <rect x="0" y="0" width="156" height="170" rx="12" fill="#FFFFFF" stroke="#C9A961" stroke-width="2"/>
+        <rect x="12" y="12" width="132" height="96" rx="8" fill="#3D8B8B" opacity="0.1"/>
+        <!-- Product Icon: Digital Tech / Analytics -->
+        <g transform="translate(52, 32)">
+          <rect x="0" y="12" width="52" height="36" rx="4" fill="#1B2A4A"/>
+          <rect x="4" y="16" width="44" height="24" rx="2" fill="#FFFFFF"/>
+          <polyline points="10,32 20,22 30,28 42,18" fill="none" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="18" r="3" fill="#C9A961"/>
+          <rect x="20" y="52" width="12" height="6" fill="#3D8B8B"/>
+          <rect x="10" y="58" width="32" height="4" rx="2" fill="#1B2A4A"/>
+        </g>
+        <rect x="16" y="120" width="110" height="10" rx="5" fill="#1B2A4A" opacity="0.8"/>
+        <rect x="16" y="138" width="70" height="8" rx="4" fill="#3D8B8B" opacity="0.8"/>
+        <circle cx="132" cy="142" r="10" fill="#C9A961"/>
+      </g>
+
+      <!-- Product Card 3 -->
+      <g transform="translate(576, 106)">
+        <rect x="0" y="0" width="156" height="170" rx="12" fill="#FFFFFF"/>
+        <rect x="12" y="12" width="132" height="96" rx="8" fill="#1B2A4A" opacity="0.05"/>
+        <!-- Product Icon: Medical/Secure Box -->
+        <g transform="translate(56, 32)">
+          <rect x="8" y="16" width="36" height="32" rx="4" fill="#3D8B8B"/>
+          <path d="M16 16 L16 12 C16 8 20 6 26 6 C32 6 36 8 36 12 L36 16" fill="none" stroke="#1B2A4A" stroke-width="3"/>
+          <rect x="20" y="26" width="12" height="12" rx="2" fill="#FFFFFF" opacity="0.8"/>
+          <line x1="26" y1="28" x2="26" y2="36" stroke="#C9A961" stroke-width="2"/>
+          <line x1="22" y1="32" x2="30" y2="32" stroke="#C9A961" stroke-width="2"/>
+        </g>
+        <rect x="16" y="120" width="90" height="10" rx="5" fill="#1B2A4A" opacity="0.8"/>
+        <rect x="16" y="138" width="50" height="8" rx="4" fill="#3D8B8B" opacity="0.8"/>
+        <circle cx="132" cy="142" r="10" fill="#C9A961" opacity="0.3"/>
+      </g>
+
+      <!-- Product Card 4 -->
+      <g transform="translate(232, 292)">
+        <rect x="0" y="0" width="156" height="170" rx="12" fill="#FFFFFF"/>
+        <rect x="12" y="12" width="132" height="96" rx="8" fill="#1B2A4A" opacity="0.05"/>
+        <!-- Product Icon: Education / Books -->
+        <g transform="translate(56, 32)">
+          <path d="M6 24 L26 14 L46 24 L26 34 Z" fill="#1B2A4A"/>
+          <path d="M10 28 L10 42 C10 46 26 50 26 50 C26 50 42 46 42 42 L42 28" fill="none" stroke="#3D8B8B" stroke-width="3"/>
+          <path d="M40 22 L46 25 L46 38" fill="none" stroke="#C9A961" stroke-width="2"/>
+        </g>
+        <rect x="16" y="120" width="105" height="10" rx="5" fill="#1B2A4A" opacity="0.8"/>
+        <rect x="16" y="138" width="65" height="8" rx="4" fill="#3D8B8B" opacity="0.8"/>
+        <circle cx="132" cy="142" r="10" fill="#C9A961" opacity="0.3"/>
+      </g>
+
+      <!-- Product Card 5 -->
+      <g transform="translate(404, 292)">
+        <rect x="0" y="0" width="156" height="170" rx="12" fill="#FFFFFF"/>
+        <rect x="12" y="12" width="132" height="96" rx="8" fill="#1B2A4A" opacity="0.05"/>
+        <!-- Product Icon: Transport / Logistics -->
+        <g transform="translate(52, 34)">
+          <rect x="4" y="16" width="32" height="20" rx="2" fill="#3D8B8B"/>
+          <polygon points="36,24 48,24 52,32 52,36 36,36" fill="#1B2A4A"/>
+          <circle cx="14" cy="40" r="6" fill="#1B2A4A"/>
+          <circle cx="14" cy="40" r="2" fill="#C9A961"/>
+          <circle cx="42" cy="40" r="6" fill="#1B2A4A"/>
+          <circle cx="42" cy="40" r="2" fill="#C9A961"/>
+          <rect x="38" y="18" width="8" height="6" fill="#FFFFFF" opacity="0.8"/>
+        </g>
+        <rect x="16" y="120" width="95" height="10" rx="5" fill="#1B2A4A" opacity="0.8"/>
+        <rect x="16" y="138" width="55" height="8" rx="4" fill="#3D8B8B" opacity="0.8"/>
+        <circle cx="132" cy="142" r="10" fill="#C9A961" opacity="0.3"/>
+      </g>
+
+      <!-- Product Card 6 -->
+      <g transform="translate(576, 292)">
+        <rect x="0" y="0" width="156" height="170" rx="12" fill="#FFFFFF"/>
+        <rect x="12" y="12" width="132" height="96" rx="8" fill="#1B2A4A" opacity="0.05"/>
+        <!-- Product Icon: Clean Energy / Leaf Globe -->
+        <g transform="translate(56, 32)">
+          <circle cx="26" cy="26" r="20" fill="none" stroke="#3D8B8B" stroke-width="3"/>
+          <path d="M16 26 C22 20 30 20 36 26 C30 32 22 32 16 26 Z" fill="#C9A961"/>
+          <path d="M26 10 C26 16 26 36 26 42" stroke="#1B2A4A" stroke-width="2"/>
+        </g>
+        <rect x="16" y="120" width="115" height="10" rx="5" fill="#1B2A4A" opacity="0.8"/>
+        <rect x="16" y="138" width="80" height="8" rx="4" fill="#3D8B8B" opacity="0.8"/>
+        <circle cx="132" cy="142" r="10" fill="#C9A961" opacity="0.3"/>
+      </g>
+
+    </g>
+
+    <!-- Tablet Camera Notch / Home Indicator Accent -->
+    <circle cx="380" cy="16" r="3" fill="#C9A961" opacity="0.8"/>
+    <rect x="340" y="492" width="100" height="4" rx="2" fill="#C9A961" opacity="0.6"/>
   </g>
 
-  <!-- Connecting Roadmap Paths (Diverging from Hub to 3 Officials) -->
-  <g fill="none" stroke-width="6" stroke-linecap="round">
-    <!-- Path to Top Official (PPK) -->
-    <path d="M 300 330 C 450 330, 500 160, 680 160" class="navy"/>
-    <path d="M 620 160 L 680 160 L 650 135" stroke="#1B2A4A" stroke-linejoin="round"/>
-
-    <!-- Path to Middle Official (Pokja) -->
-    <path d="M 300 360 C 500 360, 500 360, 680 360" class="teal"/>
-    <path d="M 620 335 L 680 360 L 620 385" stroke="#3D8B8B" stroke-linejoin="round"/>
-
-    <!-- Path to Bottom Official (Pejabat Pengadaan) -->
-    <path d="M 300 390 C 450 390, 500 560, 680 560" class="gold"/>
-    <path d="M 620 535 L 680 560 L 620 585" stroke="#C9A961" stroke-linejoin="round"/>
+  <!-- Floating Professional / Analytic Elements (Left side context) -->
+  <g transform="translate(80, 220)">
+    <!-- Data Analytics Card -->
+    <rect x="0" y="0" width="130" height="150" rx="16" fill="#1B2A4A" opacity="0.9"/>
+    <rect x="0" y="0" width="130" height="150" rx="16" fill="none" stroke="#3D8B8B" stroke-width="2"/>
+    <circle cx="65" cy="50" r="28" fill="#3D8B8B" opacity="0.3"/>
+    <!-- Checkmark Icon -->
+    <polyline points="52,50 62,60 80,40" fill="none" stroke="#C9A961" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Metric Lines -->
+    <rect x="25" y="96" width="80" height="8" rx="4" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="35" y="114" width="60" height="6" rx="3" fill="#3D8B8B"/>
+    <circle cx="20" cy="20" r="6" fill="#C9A961"/>
   </g>
 
-  <!-- Milestone Nodes on Paths -->
-  <g class="bg" stroke-width="4">
-    <circle cx="490" cy="255" r="14" stroke="#1B2A4A"/>
-    <circle cx="490" cy="360" r="14" stroke="#3D8B8B"/>
-    <circle cx="490" cy="465" r="14" stroke="#C9A961"/>
+  <!-- Floating Security / Shield Element (Right side context) -->
+  <g transform="translate(1070, 360)">
+    <!-- Security Verification Badge -->
+    <rect x="0" y="0" width="140" height="130" rx="16" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2"/>
+    <path d="M70 20 L105 32 C105 60 85 85 70 95 C55 85 35 60 35 32 Z" fill="#3D8B8B"/>
+    <path d="M70 26 L98 36 C98 58 82 78 70 87 C58 78 42 58 42 36 Z" fill="#1B2A4A"/>
+    <!-- Gold Keyhole / Star inside shield -->
+    <circle cx="70" cy="50" r="6" fill="#C9A961"/>
+    <rect x="67" y="54" width="6" height="14" rx="3" fill="#C9A961"/>
+    <!-- Accent Dots -->
+    <circle cx="120" cy="20" r="4" fill="#C9A961"/>
   </g>
 
-  <!-- OFFICIAL 1: PPK (Top - Strategic Decision Maker / Briefcase & Building Icon) -->
-  <g transform="translate(700, 80)">
-    <rect x="0" y="0" width="460" height="160" rx="20" class="bg" stroke="#1B2A4A" stroke-width="4"/>
-    
-    <!-- Icon Container -->
-    <rect x="25" y="25" width="110" height="110" rx="16" class="navy-light"/>
-    <!-- Building / Authority Icon -->
-    <rect x="55" y="65" width="50" height="50" class="navy"/>
-    <polygon points="50,65 80,40 110,65" class="gold"/>
-    <rect x="70" y="85" width="20" height="30" class="bg"/>
-
-    <!-- Abstract Graphic Representation of Official Role -->
-    <rect x="160" y="45" width="180" height="16" rx="4" class="navy"/>
-    <rect x="160" y="75" width="220" height="10" rx="3" class="teal"/>
-    <rect x="160" y="95" width="140" height="10" rx="3" class="navy-light"/>
-    
-    <!-- Status Indicator Pill -->
-    <rect x="380" y="30" width="50" height="24" rx="12" class="gold-light"/>
-    <circle cx="405" cy="42" r="6" class="gold"/>
+  <!-- Floating Graph / Procurement Flow Elements -->
+  <g transform="translate(1030, 160)">
+    <rect x="0" y="0" width="180" height="100" rx="12" fill="#1B2A4A"/>
+    <rect x="0" y="0" width="180" height="100" rx="12" fill="none" stroke="#C9A961" stroke-width="1.5" opacity="0.6"/>
+    <!-- Mini Bar Chart -->
+    <rect x="25" y="50" width="16" height="30" rx="3" fill="#3D8B8B"/>
+    <rect x="53" y="35" width="16" height="45" rx="3" fill="#3D8B8B"/>
+    <rect x="81" y="20" width="16" height="60" rx="3" fill="#C9A961"/>
+    <rect x="109" y="40" width="16" height="40" rx="3" fill="#3D8B8B"/>
+    <rect x="137" y="28" width="16" height="52" rx="3" fill="#C9A961"/>
+    <!-- Trend Line overlay -->
+    <polyline points="33,45 61,30 89,15 117,35 145,22" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
-  <!-- OFFICIAL 2: POKJA (Middle - Collaborative Working Group / Multi-User & Table Icon) -->
-  <g transform="translate(700, 280)">
-    <rect x="0" y="0" width="460" height="160" rx="20" class="bg" stroke="#3D8B8B" stroke-width="4"/>
-    
-    <!-- Icon Container -->
-    <rect x="25" y="25" width="110" height="110" rx="16" class="teal-light"/>
-    <!-- Group / Team Icon -->
-    <circle cx="65" cy="65" r="14" class="teal"/>
-    <path d="M 45 100 C 45 85, 85 85, 85 100" class="teal" stroke-linecap="round" stroke-width="4" fill="none"/>
-    <circle cx="95" cy="70" r="10" class="navy"/>
-    <path d="M 80 100 C 80 90, 110 90, 110 100" class="navy" stroke-linecap="round" stroke-width="3" fill="none"/>
-
-    <!-- Abstract Graphic Representation of Official Role -->
-    <rect x="160" y="45" width="200" height="16" rx="4" class="teal"/>
-    <rect x="160" y="75" width="190" height="10" rx="3" class="navy"/>
-    <rect x="160" y="95" width="120" height="10" rx="3" class="navy-light"/>
-    
-    <!-- Status Indicator Pill -->
-    <rect x="380" y="30" width="50" height="24" rx="12" class="teal-light"/>
-    <circle cx="405" cy="42" r="6" class="teal"/>
-  </g>
-
-  <!-- OFFICIAL 3: PEJABAT PENGADAAN (Bottom - Execution & Verification / Gavel & Check Icon) -->
-  <g transform="translate(700, 480)">
-    <rect x="0" y="0" width="460" height="160" rx="20" class="bg" stroke="#C9A961" stroke-width="4"/>
-    
-    <!-- Icon Container -->
-    <rect x="25" y="25" width="110" height="110" rx="16" class="gold-light"/>
-    <!-- Execution / Checkmark / Hammer Icon -->
-    <circle cx="80" cy="80" r="30" class="gold"/>
-    <polyline points="65,80 75,90 95,65" fill="none" stroke="#1B2A4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Abstract Graphic Representation of Official Role -->
-    <rect x="160" y="45" width="220" height="16" rx="4" class="gold"/>
-    <rect x="160" y="75" width="170" height="10" rx="3" class="navy"/>
-    <rect x="160" y="95" width="200" height="10" rx="3" class="navy-light"/>
-    
-    <!-- Status Indicator Pill -->
-    <rect x="380" y="30" width="50" height="24" rx="12" class="gold-light"/>
-    <circle cx="405" cy="42" r="6" class="gold"/>
-  </g>
-
+  <!-- Geometric Accent Flourishes -->
+  <circle cx="60" cy="640" r="24" fill="#C9A961" opacity="0.2"/>
+  <circle cx="1240" cy="80" r="16" fill="#3D8B8B" opacity="0.3"/>
+  <rect x="1160" y="620" width="40" height="40" rx="8" fill="#1B2A4A" opacity="0.1" transform="rotate(15 1180 640)"/>
+  
+  <line x1="80" y1="680" x2="1200" y2="680" stroke="#1B2A4A" stroke-width="1" opacity="0.1"/>
 </svg>

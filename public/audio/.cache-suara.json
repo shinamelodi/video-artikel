@@ -1,6 +1,6 @@
 {
   "./public/audio/cover.mp3": {
-    "hash": "7356d523ef02a29eaf75350918a9929f",
+    "hash": "6379348da6f573c0b3baf5b79b4ba8da",
     "timings": [
       {
         "teks": "Halo Sobat Pengadaan!",
@@ -8,144 +8,144 @@
         "selesai": 2.28
       },
       {
-        "teks": "Sering bingung harus mengirim dokumen penawaran atau sanggahan ke mana?",
+        "teks": "Sering bingung membedakan antara Pelaku Usaha, Penyedia, dan Pelaku Pengadaan?",
         "mulai": 2.28,
-        "selesai": 6.31
+        "selesai": 7.78
       },
       {
-        "teks": "Mari kita bedah tuntas perbedaan peran PPK, Pokja Pemilihan, dan Pejabat Pengadaan agar komunikasi dan proses pengadaan Anda tidak salah alamat!",
-        "mulai": 6.31,
-        "selesai": 15.96
+        "teks": "Mari kita bedah tuntas aturannya agar tidak salah langkah!",
+        "mulai": 7.78,
+        "selesai": 11.35
       }
     ]
   },
   "./public/audio/scene-1.mp3": {
-    "hash": "b851bdcd5ce315df76519c1539b24c93",
+    "hash": "328f93ee28d57041025456120cc5ab9c",
     "timings": [
       {
-        "teks": "Sobat Pengadaan, bayangkan Anda sudah menyiapkan dokumen penawaran dengan rapi, tapi bingung harus diserahkan ke siapa.",
+        "teks": "Sobat Pengadaan, bayangkan Anda pemilik UMKM atau ASN baru yang bingung dengan istilah di LPSE.",
         "mulai": 0,
-        "selesai": 7.2
+        "selesai": 6.72
       },
       {
-        "teks": "Apakah PPK, Pokja, atau Pejabat Pengadaan?",
-        "mulai": 7.2,
-        "selesai": 12.53
+        "teks": "Banyak yang mengira Penyedia dan Pelaku Pengadaan itu sama.",
+        "mulai": 6.72,
+        "selesai": 10.46
       },
       {
-        "teks": "Banyak penyedia salah alamat, seperti mengirim sanggah ke PPK padahal seharusnya ke Pokja.",
-        "mulai": 12.53,
-        "selesai": 19.39
-      },
-      {
-        "teks": "Padahal, ketiganya memiliki tugas, kewenangan, dan batas nilai yang berbeda!",
-        "mulai": 19.39,
-        "selesai": 25.39
+        "teks": "Padahal, keduanya punya definisi dan peran yang sangat berbeda dalam PBJ.",
+        "mulai": 10.46,
+        "selesai": 16.3
       }
     ]
   },
   "./public/audio/scene-2.mp3": {
-    "hash": "9fa97ea7dcd7d79afcae470a349efb11",
+    "hash": "1eca2452814201eb8ad667591e9ca111",
     "timings": [
       {
-        "teks": "Perbedaan tugas dan kewenangan ini dilandasi oleh regulasi yang jelas, mulai dari Perpres Nomor 16 Tahun 2018 hingga perubahan terbarunya yaitu Perpres Nomor 46 Tahun 2025.",
+        "teks": "Landasan hukumnya jelas tertera dalam Perpres Nomor 16 Tahun 2018 beserta perubahannya, termasuk Perpres 46 Tahun 2025.",
         "mulai": 0,
-        "selesai": 10.9
+        "selesai": 8.74
       },
       {
-        "teks": "Perlu dicatat, fungsi PPHP kini sudah ditiadakan dan melekat pada PPK, serta ada kenaikan batas nilai konstruksi menjadi 400 juta rupiah.",
-        "mulai": 10.9,
-        "selesai": 20.54
+        "teks": "Perlu dicatat, Penyedia adalah salah satu dari delapan Pelaku Pengadaan!",
+        "mulai": 8.74,
+        "selesai": 13.44
       }
     ]
   },
   "./public/audio/scene-3.mp3": {
-    "hash": "c91cbc786f41b9f54eac431742cdbcdb",
+    "hash": "244f96668874583f0b511c21d8a4645f",
     "timings": [
       {
-        "teks": "PPK diibaratkan sebagai manajer proyek.",
+        "teks": "Apa itu Penyedia?",
         "mulai": 0,
-        "selesai": 4.06
+        "selesai": 2.09
       },
       {
-        "teks": "Mereka diberi kewenangan oleh PA atau KPA untuk mengambil keputusan yang mengakibatkan pengeluaran anggaran.",
-        "mulai": 4.06,
-        "selesai": 10.03
+        "teks": "Berdasarkan regulasi, Penyedia adalah Pelaku Usaha yang menyediakan barang atau jasa berdasarkan kontrak.",
+        "mulai": 2.09,
+        "selesai": 8.57
       },
       {
-        "teks": "Tugas PPK sangat vital mulai dari menyusun perencanaan, menetapkan HPS, mengendalikan kontrak, hingga memeriksa hasil pekerjaan dan menandatangani BAST.",
-        "mulai": 10.03,
-        "selesai": 24.7
+        "teks": "Analoginya seperti pedagang pasar yang sudah meneken kontrak kerja sama dengan pembeli.",
+        "mulai": 8.57,
+        "selesai": 13.56
       }
     ]
   },
   "./public/audio/scene-4.mp3": {
-    "hash": "19f4b50b78f956e0456f5086a992030c",
+    "hash": "cc0a759476c287369de1cf11eebae27e",
     "timings": [
       {
-        "teks": "Berikutnya adalah Pokja Pemilihan, sebuah tim yang ditetapkan oleh Kepala UKPBJ untuk melaksanakan pemilihan penyedia seperti tender atau seleksi.",
+        "teks": "Pelaku Pengadaan mencakup delapan pihak.",
         "mulai": 0,
-        "selesai": 8.47
+        "selesai": 3.1
       },
       {
-        "teks": "Bagaikan panitia lomba, Pokja mengevaluasi penawaran secara independen, menetapkan pemenang, menjawab sangahan, serta menangani mini kompetisi di atas 200 juta rupiah.",
-        "mulai": 8.47,
-        "selesai": 19.58
+        "teks": "Tujuh pihak dari internal pemerintah seperti PA, KPA, PPK, hingga Pokja, dan satu pihak eksternal yaitu Penyedia.",
+        "mulai": 3.1,
+        "selesai": 12.43
+      },
+      {
+        "teks": "Semua punya peran krusial layaknya kru dalam pembuatan film.",
+        "mulai": 12.43,
+        "selesai": 16.37
       }
     ]
   },
   "./public/audio/scene-5.mp3": {
-    "hash": "16ca05f2eb333a5089384ac5f0e99cb1",
+    "hash": "20bcae7df9a9ef0cfd8a68b0dc2c5ea4",
     "timings": [
       {
-        "teks": "Pejabat Pengadaan bertindak sebagai petugas belanja yang khusus menangani pengadaan bernilai kecil hingga menengah melalui metode yang sederhana.",
+        "teks": "Mari bedah perbedaannya lewat hierarki.",
         "mulai": 0,
-        "selesai": 7.58
+        "selesai": 3.12
       },
       {
-        "teks": "Berdasarkan Perpres Nomor 46 Tahun 2025, batas pengadaan langsung untuk pekerjaan konstruksi kini naik menjadi 400 juta rupiah, sementara barang atau jasa lainnya tetap di angka 200 juta rupiah.",
-        "mulai": 7.58,
-        "selesai": 19.7
+        "teks": "Semua pedagang adalah Pelaku Usaha.",
+        "mulai": 3.12,
+        "selesai": 6.05
+      },
+      {
+        "teks": "Yang menang kontrak jadi Penyedia.",
+        "mulai": 6.05,
+        "selesai": 8.78
+      },
+      {
+        "teks": "Dan Penyedia ini melebur menjadi bagian dari ekosistem Pelaku Pengadaan bersama pemerintah.",
+        "mulai": 8.78,
+        "selesai": 14.26
       }
     ]
   },
   "./public/audio/scene-6.mp3": {
-    "hash": "6ca3b82eea099da422781a5f7053fa99",
+    "hash": "89475036c94ec1bca87d423d4378d419",
     "timings": [
       {
-        "teks": "Lalu, kapan harus ke siapa?",
+        "teks": "Perlem LKPP Nomor 2 Tahun 2026 mengenalkan istilah Penyedia Katalog.",
         "mulai": 0,
-        "selesai": 3
+        "selesai": 5.21
       },
       {
-        "teks": "Jika Anda ingin ikut tender atau menyanggah hasilnya, tuju Pokja Pemilihan.",
-        "mulai": 3,
-        "selesai": 8.3
-      },
-      {
-        "teks": "Untuk pengadaan langsung konstruksi hingga 400 juta rupiah, tuju Pejabat Pengadaan.",
-        "mulai": 8.3,
-        "selesai": 14.04
-      },
-      {
-        "teks": "Sedangkan untuk urusan kontrak, pelaksanaan, hingga penandatanganan BAST, pihak yang berwenang penuh adalah PPK.",
-        "mulai": 14.04,
-        "selesai": 23.04
+        "teks": "Mereka adalah Pelaku Usaha yang menayangkan produk di Katalog Elektronik dan baru bertransformasi menjadi Penyedia saat ada pesanan e-purchasing.",
+        "mulai": 5.21,
+        "selesai": 12.89
       }
     ]
   },
   "./public/audio/scene-7.mp3": {
-    "hash": "33cff917168e446dd6ecb2c46e38e57a",
+    "hash": "07b3b64ac0eb397c953b7bf483f6ac75",
     "timings": [
       {
-        "teks": "Sebagai kesimpulan, ingat kembali pembagian peran ini: PPK adalah pengendali kontrak dan penandatangan BAST, Pokja Pemilihan menangani tender dan sanggah, serta Pejabat Pengadaan fokus pada pengadaan langsung.",
+        "teks": "Kesimpulannya, perlakukan Penyedia sebagai mitra strategis, bukan lawan.",
         "mulai": 0,
-        "selesai": 16.51
+        "selesai": 5.42
       },
       {
-        "teks": "Pahami aturannya agar komunikasi Anda tidak salah alamat dan proses pengadaan berjalan lancar!",
-        "mulai": 16.51,
-        "selesai": 21.96
+        "teks": "Dengan memahami posisi Pelaku Usaha, Penyedia, dan Pelaku Pengadaan, proses PBJ akan berjalan lancar, transparan, dan akuntabel.",
+        "mulai": 5.42,
+        "selesai": 15.79
       }
     ]
   },
@@ -305,27 +305,22 @@
     ]
   },
   "./public/audio/outro.mp3": {
-    "hash": "bcbc89bc357c5e150ef73c3422dd989a",
+    "hash": "991415f0d2ae81bbb821530e0258c0e1",
     "timings": [
       {
-        "teks": "Terima kasih telah menyimak video dari kanal Sobat Pengadaan.",
+        "teks": "Terima kasih telah menyimak Sobat Pengadaan!",
         "mulai": 0,
-        "selesai": 3.91
+        "selesai": 3.02
       },
       {
-        "teks": "Jangan lupa like, subscribe, dan bagikan video ini ke rekan-rekan Anda.",
-        "mulai": 3.91,
-        "selesai": 9.24
+        "teks": "Sampai jumpa di video edukasi berikutnya.",
+        "mulai": 3.02,
+        "selesai": 6.22
       },
       {
-        "teks": "Sampai jumpa di pembahasan regulasi pengadaan menarik lainnya.",
-        "mulai": 9.24,
-        "selesai": 13.37
-      },
-      {
-        "teks": "Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan!",
-        "mulai": 13.37,
-        "selesai": 17.52
+        "teks": "Tetap semangat memahami aturan dan memudahkan pengadaan!",
+        "mulai": 6.22,
+        "selesai": 9.94
       }
     ]
   },

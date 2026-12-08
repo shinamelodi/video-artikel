@@ -1,176 +1,222 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
+  <!-- Definitions for shadows and clipping -->
   <defs>
-    <!-- Cinematic Lighting / Shadows -->
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1B2A4A" flood-opacity="0.15"/>
+    <!-- Soft shadow for layers -->
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1B2A4A" flood-opacity="0.08"/>
     </filter>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#C9A961" flood-opacity="0.3"/>
-    </filter>
+    
+    <!-- Cinematic lighting overlay gradient -->
+    <linearGradient id="cinematic-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C9A961" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#3D8B8B" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#1B2A4A" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Workspace ambient glow -->
+    <radialGradient id="screen-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3D8B8B" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#3D8B8B" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <!-- Background -->
   <rect width="1280" height="720" fill="#F8F8F6"/>
 
-  <!-- CINEMATIC LIGHTING (Large diagonal ambient light beam) -->
-  <polygon points="400,0 1280,0 1280,720 700,720" fill="#FFFFFF" opacity="0.6"/>
-  <polygon points="200,0 1000,0 1280,720 0,720" fill="#3D8B8B" opacity="0.03"/>
-
-  <!-- OFFICE BACKGROUND (Minimalist Architectural Elements) -->
-  <g fill="none" stroke="#1B2A4A" stroke-width="2" opacity="0.15">
-    <!-- Large Window Frame -->
-    <rect x="850" y="80" width="350" height="500" stroke-width="4"/>
-    <line x1="1025" y1="80" x2="1025" y2="580" stroke-width="2"/>
-    <line x1="850" y1="330" x2="1200" y2="330" stroke-width="2"/>
-    
-    <!-- Architectural Lines / Wall Paneling -->
-    <line x1="50" y1="600" x2="1230" y2="600" stroke-width="4"/>
-    <line x1="50" y1="150" x2="400" y2="150" stroke-width="2"/>
-    <line x1="50" y1="200" x2="250" y2="200" stroke-width="1"/>
+  <!-- Geometric Background Architectural Elements (Muted) -->
+  <g opacity="0.4">
+    <path d="M 0,0 L 400,0 L 250,720 L 0,720 Z" fill="#EFEFEA"/>
+    <rect x="950" y="80" width="220" height="540" rx="8" fill="#EFEFEA"/>
+    <!-- Window/Panel lines -->
+    <line x1="990" y1="80" x2="990" y2="620" stroke="#DCDCD6" stroke-width="2"/>
+    <line x1="1030" y1="80" x2="1030" y2="620" stroke="#DCDCD6" stroke-width="2"/>
+    <line x1="1070" y1="80" x2="1070" y2="620" stroke="#DCDCD6" stroke-width="2"/>
+    <line x1="1110" y1="80" x2="1110" y2="620" stroke="#DCDCD6" stroke-width="2"/>
   </g>
 
-  <!-- Abstract Cityscape Outside Window -->
+  <!-- Cozy Workspace Environment -->
+  <!-- Bookshelf / Wall accents on the right -->
   <g fill="#3D8B8B" opacity="0.2">
-    <rect x="880" y="250" width="60" height="330"/>
-    <rect x="955" y="180" width="80" height="400"/>
-    <rect x="1055" y="220" width="110" height="360"/>
+    <rect x="1000" y="150" width="160" height="12" rx="4"/>
+    <rect x="1020" y="280" width="120" height="12" rx="4"/>
   </g>
 
-  <!-- FLOOR SHADOW -->
-  <ellipse cx="500" cy="620" rx="220" ry="25" fill="#1B2A4A" opacity="0.1"/>
+  <!-- Pendant Lamp (Cinematic Top Light) -->
+  <path d="M 580,0 L 700,0 L 670,120 L 610,120 Z" fill="#1B2A4A" opacity="0.8"/>
+  <ellipse cx="640" cy="120" rx="35" ry="10" fill="#C9A961"/>
+  <!-- Light Cone -->
+  <polygon points="640,130 300,720 980,720" fill="#C9A961" opacity="0.06"/>
 
-  <!-- DIRECTIONAL ROAD SIGNS (The Three Paths) -->
-  <g id="signposts" filter="url(#shadow)">
-    <!-- Main Pole -->
-    <rect x="750" y="160" width="16" height="460" fill="#1B2A4A" rx="4"/>
-    <rect x="754" y="160" width="4" height="460" fill="#3D8B8B"/>
-
-    <!-- Sign 1: Left / Teal -->
-    <g transform="translate(520, 220)">
-      <polygon points="20,0 210,0 230,25 210,50 20,50 0,25" fill="#3D8B8B"/>
-      <polygon points="20,8 195,8 205,25 195,42 20,42 10,25" fill="#F8F8F6" opacity="0.1"/>
-      <!-- Abstract Policy Flow Icon on Sign -->
-      <circle cx="45" cy="25" r="8" fill="#F8F8F6"/>
-      <rect x="65" y="22" width="120" height="6" fill="#F8F8F6" rx="3"/>
-      <rect x="65" y="32" width="80" height="4" fill="#F8F8F6" rx="2" opacity="0.7"/>
-    </g>
-
-    <!-- Sign 2: Center-Right / Gold (Pointing Up/Forward) -->
-    <g transform="translate(776, 120)">
-      <polygon points="0,25 20,0 230,0 250,25 230,50 20,50" fill="#C9A961" filter="url(#glow)"/>
-      <polygon points="10,25 25,8 215,8 225,25 215,42 25,42" fill="#1B2A4A" opacity="0.1"/>
-      <!-- Abstract Policy Flow Icon on Sign -->
-      <circle cx="215" cy="25" r="8" fill="#1B2A4A"/>
-      <rect x="50" y="22" width="130" height="6" fill="#1B2A4A" rx="3"/>
-      <rect x="50" y="32" width="90" height="4" fill="#1B2A4A" rx="2" opacity="0.7"/>
-    </g>
-
-    <!-- Sign 3: Lower Right / Navy -->
-    <g transform="translate(776, 260)">
-      <polygon points="0,25 20,0 190,0 210,25 190,50 20,50" fill="#1B2A4A"/>
-      <!-- Abstract Policy Flow Icon on Sign -->
-      <circle cx="35" cy="25" r="8" fill="#C9A961"/>
-      <rect x="55" y="22" width="110" height="6" fill="#C9A961" rx="3"/>
-    </g>
-
-    <!-- Small Connector Brackets -->
-    <rect x="746" y="225" width="22" height="12" fill="#C9A961" rx="2"/>
-    <rect x="746" y="135" width="22" height="12" fill="#1B2A4A" rx="2"/>
-    <rect x="746" y="275" width="22" height="12" fill="#3D8B8B" rx="2"/>
+  <!-- Main Desk -->
+  <g filter="url(#soft-shadow)">
+    <!-- Desk Surface -->
+    <path d="M 120,520 L 1160,520 L 1200,660 L 80,660 Z" fill="#1B2A4A"/>
+    <!-- Desk Edge Highlight -->
+    <path d="M 100,530 L 1180,530" stroke="#C9A961" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    <!-- Desk Legs -->
+    <rect x="180" y="660" width="40" height="60" fill="#3D8B8B" opacity="0.8"/>
+    <rect x="1060" y="660" width="40" height="60" fill="#3D8B8B" opacity="0.8"/>
   </g>
 
-  <!-- CONFUSED BUSINESS PERSON -->
-  <g id="person" filter="url(#shadow)">
-    
-    <!-- Body / Suit (Deep Navy) -->
-    <!-- Torso -->
-    <path d="M 410,380 C 410,350 440,330 470,330 L 530,330 C 560,330 590,350 590,380 L 610,600 L 390,600 Z" fill="#1B2A4A"/>
-    
-    <!-- Lapels / Shirt (Off-White & Gold Accent) -->
-    <polygon points="500,330 470,480 500,480" fill="#F8F8F6"/>
-    <polygon points="500,330 530,480 500,480" fill="#F8F8F6"/>
-    <!-- Tie / Policy detail -->
-    <polygon points="495,360 505,360 508,460 500,480 492,460" fill="#C9A961"/>
+  <!-- Workspace Desk Accessories -->
+  <!-- Plant in minimalist pot -->
+  <g transform="translate(180, 420)">
+    <path d="M 15,100 L 35,100 L 40,60 L 10,60 Z" fill="#3D8B8B"/>
+    <ellipse cx="25" cy="60" rx="15" ry="5" fill="#1B2A4A"/>
+    <!-- Leaves -->
+    <path d="M 25,60 Q 10,20 0,30 Q 10,50 25,60 Z" fill="#3D8B8B"/>
+    <path d="M 25,60 Q 40,10 60,20 Q 45,45 25,60 Z" fill="#1B2A4A"/>
+    <path d="M 25,60 Q 25,5 35,0 Q 35,30 25,60 Z" fill="#C9A961" opacity="0.8"/>
+  </g>
 
-    <!-- Shoulders / Arms -->
-    <!-- Left Arm (Bent, holding documents up) -->
-    <path d="M 415,350 C 390,370 370,410 395,460 L 430,460 C 435,430 445,400 460,380 Z" fill="#1B2A4A"/>
-    <!-- Right Arm (Slightly lowered, perplexed pose) -->
-    <path d="M 585,350 C 610,380 615,420 600,470 L 570,450 C 580,420 575,390 560,370 Z" fill="#1B2A4A"/>
+  <!-- Coffee Mug -->
+  <g transform="translate(980, 470)">
+    <rect x="0" y="0" width="36" height="45" rx="4" fill="#F8F8F6"/>
+    <path d="M 36,10 C 45,10 45,30 36,35" stroke="#F8F8F6" stroke-width="4" fill="none"/>
+    <ellipse cx="18" cy="0" rx="18" ry="6" fill="#3D8B8B"/>
+  </g>
+
+  <!-- Laptop (Centerpiece) -->
+  <g transform="translate(480, 360)">
+    <!-- Screen Glow Base -->
+    <circle cx="160" cy="80" r="150" fill="url(#screen-glow)"/>
+    
+    <!-- Laptop Base / Keyboard Deck -->
+    <path d="M -40,180 L 360,180 L 320,230 L 0,230 Z" fill="#3D8B8B"/>
+    <!-- Trackpad -->
+    <rect x="130" y="195" width="60" height="20" rx="4" fill="#1B2A4A" opacity="0.4"/>
+
+    <!-- Laptop Screen Frame -->
+    <rect x="20" y="-40" width="280" height="200" rx="12" fill="#1B2A4A" filter="url(#soft-shadow)"/>
+    <rect x="30" y="-30" width="260" height="180" rx="4" fill="#F8F8F6"/>
+
+    <!-- UI on Screen: Government Procurement Documents & Charts -->
+    <!-- Document Header Bar -->
+    <rect x="45" y="-15" width="230" height="20" rx="4" fill="#3D8B8B" opacity="0.2"/>
+    <circle cx="55" cy="-5" r="4" fill="#3D8B8B"/>
+    <circle cx="68" cy="-5" r="4" fill="#C9A961"/>
+
+    <!-- Abstract Document Lines (No text, pure geometry representing complex regulations) -->
+    <rect x="45" y="15" width="130" height="8" rx="2" fill="#1B2A4A"/>
+    <rect x="45" y="30" width="90" height="6" rx="2" fill="#3D8B8B"/>
+    
+    <rect x="45" y="48" width="230" height="45" rx="4" fill="#EFEFEA"/>
+    <!-- Chart inside document -->
+    <polyline points="60,80 80,65 100,75 130,55 160,70 190,60" fill="none" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="130" cy="55" r="4" fill="#C9A961"/>
+
+    <!-- Complexity Indicators / Flowchart nodes -->
+    <rect x="45" y="105" width="60" height="35" rx="4" fill="#1B2A4A" opacity="0.1"/>
+    <circle cx="75" cy="117" r="6" fill="#C9A961"/>
+    
+    <rect x="115" y="105" width="60" height="35" rx="4" fill="#1B2A4A" opacity="0.1"/>
+    <circle cx="145" cy="117" r="6" fill="#3D8B8B"/>
+
+    <rect x="185" y="105" width="90" height="35" rx="4" fill="#1B2A4A" opacity="0.8"/>
+    <!-- Warning/Complex Icon on Screen -->
+    <polygon points="230,112 245,133 215,133" fill="#C9A961"/>
+    <rect x="228" y="120" width="4" height="6" rx="2" fill="#1B2A4A"/>
+    <circle cx="230" cy="129" r="2" fill="#1B2A4A"/>
+  </g>
+
+  <!-- Physical Procurement Documents Scattered on Desk -->
+  <g filter="url(#soft-shadow)">
+    <!-- Document 1 (Rotated left) -->
+    <g transform="translate(280, 480) rotate(-12)">
+      <rect x="0" y="0" width="130" height="160" rx="4" fill="#F8F8F6"/>
+      <rect x="15" y="20" width="60" height="8" rx="2" fill="#1B2A4A"/>
+      <rect x="15" y="38" width="100" height="4" rx="2" fill="#3D8B8B" opacity="0.6"/>
+      <rect x="15" y="50" width="80" height="4" rx="2" fill="#3D8B8B" opacity="0.6"/>
+      <rect x="15" y="62" width="90" height="4" rx="2" fill="#3D8B8B" opacity="0.6"/>
+      <!-- Gold Seal / Stamp representing official procurement agreement -->
+      <circle cx="90" cy="120" r="18" fill="#C9A961"/>
+      <circle cx="90" cy="120" r="12" fill="#1B2A4A" opacity="0.2"/>
+    </g>
+
+    <!-- Document 2 (Overlapping, straight) -->
+    <g transform="translate(360, 450) rotate(5)">
+      <rect x="0" y="0" width="140" height="180" rx="4" fill="#FFFFFF"/>
+      <rect x="20" y="25" width="70" height="10" rx="2" fill="#3D8B8B"/>
+      <!-- Table grid lines -->
+      <rect x="20" y="50" width="100" height="80" rx="2" fill="#F8F8F6" stroke="#1B2A4A" stroke-width="1" opacity="0.2"/>
+      <line x1="20" y1="70" x2="120" y2="70" stroke="#1B2A4A" stroke-width="1" opacity="0.2"/>
+      <line x1="20" y1="90" x2="120" y2="90" stroke="#1B2A4A" stroke-width="1" opacity="0.2"/>
+      <line x1="70" y1="50" x2="70" y2="130" stroke="#1B2A4A" stroke-width="1" opacity="0.2"/>
+      <!-- Accent Checkmark/Cross -->
+      <circle cx="95" cy="155" r="12" fill="#C9A961" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- The Confused Business Owner (Left-Center) -->
+  <g transform="translate(240, 240)">
+    <!-- Body / Torso -->
+    <path d="M 60,180 C 60,140 100,120 140,120 C 180,120 220,140 220,180 L 240,300 L 40,300 Z" fill="#1B2A4A" filter="url(#soft-shadow)"/>
+    <!-- Collar / Shirt Detail -->
+    <polygon points="120,120 140,160 160,120" fill="#F8F8F6"/>
+    <polygon points="130,135 140,170 150,135" fill="#C9A961"/>
 
     <!-- Neck -->
-    <rect x="485" y="300" width="30" height="40" fill="#3D8B8B" opacity="0.3"/>
-    <rect x="490" y="300" width="20" height="40" fill="#1B2A4A" opacity="0.1"/>
+    <rect x="125" y="90" width="30" height="40" fill="#E8C5A0"/>
 
-    <!-- Head (Modern Minimalist Flat Profile/Front Angle) -->
-    <circle cx="500" cy="250" r="45" fill="#1B2A4A"/>
-    <!-- Hair / Styling -->
-    <path d="M 455,250 C 455,220 475,200 505,200 C 535,200 545,220 545,250 C 545,260 545,260 545,260 L 455,260 Z" fill="#3D8B8B"/>
-
-    <!-- Confused Facial Expression Elements (Minimalist Geometric) -->
-    <!-- Eyebrows (Tilted in confusion) -->
-    <line x1="475" y1="235" x2="495" y2="242" stroke="#F8F8F6" stroke-width="3" stroke-linecap="round"/>
-    <line x1="505" y1="242" x2="525" y2="235" stroke="#F8F8F6" stroke-width="3" stroke-linecap="round"/>
-    <!-- Eyes -->
-    <circle cx="485" cy="252" r="3" fill="#F8F8F6"/>
-    <circle cx="515" cy="252" r="3" fill="#F8F8F6"/>
-    <!-- Mouth (Small thoughtful line) -->
-    <path d="M 495,272 Q 500,268 505,272" fill="none" stroke="#F8F8F6" stroke-width="2.5" stroke-linecap="round"/>
-
-    <!-- DOCUMENTS / CONTRACTS (Held in hands) -->
-    <g transform="translate(340, 430) rotate(-15)">
-      <!-- Main Document Paper -->
-      <rect x="0" y="0" width="120" height="150" fill="#F8F8F6" rx="4" filter="url(#shadow)"/>
-      <rect x="0" y="0" width="120" height="150" fill="none" stroke="#1B2A4A" stroke-width="2" rx="4"/>
+    <!-- Head (Thoughtful / Confused Angle) -->
+    <g transform="translate(140, 90)">
+      <!-- Face Base -->
+      <ellipse cx="0" cy="0" rx="45" ry="52" fill="#E8C5A0"/>
       
-      <!-- Document Header / Gold Seal -->
-      <circle cx="95" cy="30" r="12" fill="#C9A961"/>
-      <rect x="20" y="20" width="55" height="8" fill="#1B2A4A" rx="2"/>
-      <rect x="20" y="35" width="40" height="6" fill="#3D8B8B" rx="2"/>
+      <!-- Modern Minimalist Hair (Navy) -->
+      <path d="M -45,-10 C -45,-45 0,-60 45,-30 C 45,-10 40,10 40,10 C 40,10 30,-20 0,-35 C -30,-20 -40,-10 -45,-10 Z" fill="#1B2A4A"/>
+      
+      <!-- Confused Eyebrows (Asymmetrical / Tilted) -->
+      <line x1="-20" y1="-8" x2="-5" y2="-12" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+      <line x1="5" y1="-12" x2="22" y2="-6" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
 
-      <!-- Abstract Text / Chart Lines -->
-      <line x1="20" y1="65" x2="100" y2="65" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
-      <line x1="20" y1="85" x2="90" y2="85" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
-      <line x1="20" y1="105" x2="100" y2="105" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
-      <line x1="20" y1="125" x2="70" y2="125" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round"/>
+      <!-- Eyes (Looking closely at screen) -->
+      <circle cx="-12" cy="-2" r="3" fill="#1B2A4A"/>
+      <circle cx="15" cy="0" r="3" fill="#1B2A4A"/>
 
-      <!-- Secondary Stacked Document (Offset) -->
-      <g transform="translate(15, -15)">
-        <rect x="0" y="0" width="110" height="140" fill="#E8E8E4" rx="4"/>
-        <rect x="0" y="0" width="110" height="140" fill="none" stroke="#1B2A4A" stroke-width="2" rx="4"/>
-        <line x1="20" y1="30" x2="80" y2="30" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round"/>
-        <line x1="20" y1="55" x2="90" y2="55" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
-        <line x1="20" y1="75" x2="80" y2="75" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+      <!-- Glasses (Professional Frame) -->
+      <rect x="-22" y="-12" width="20" height="16" rx="3" fill="none" stroke="#C9A961" stroke-width="3"/>
+      <rect x="5" y="-10" width="20" height="16" rx="3" fill="none" stroke="#C9A961" stroke-width="3"/>
+      <line x1="-2" y1="-5" x2="5" y2="-5" stroke="#C9A961" stroke-width="3"/>
+
+      <!-- Nose -->
+      <path d="M 0,-2 C 4,5 0,12 -2,12" fill="none" stroke="#D4A373" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Confused/Pensive Mouth (Slightly asymmetrical frown/line) -->
+      <path d="M -10,25 Q 2,22 12,27" fill="none" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Hand on Chin (Gesture of Confusion/Puzzlement) -->
+      <g transform="translate(-5, 30)">
+        <!-- Arm / Sleeve -->
+        <path d="M -40,90 L -15,50 L 10,60 L -15,100 Z" fill="#1B2A4A"/>
+        <!-- Hand / Fingers touching chin -->
+        <circle cx="2" cy="15" r="14" fill="#E8C5A0"/>
+        <!-- Fingers detail -->
+        <line x1="-5" y1="5" x2="5" y2="15" stroke="#D4A373" stroke-width="2"/>
+        <line x1="2" y1="2" x2="10" y2="12" stroke="#D4A373" stroke-width="2"/>
       </g>
     </g>
   </g>
 
-  <!-- FOREGROUND / DESK ACCENTS (Professional Context) -->
-  <g id="desk-elements">
-    <!-- Modern Minimalist Plant Pot (Teal & Gold) on the left -->
-    <path d="M 120,580 L 160,580 L 175,660 L 105,660 Z" fill="#3D8B8B"/>
-    <ellipse cx="140" cy="580" rx="20" ry="6" fill="#1B2A4A"/>
-    <!-- Abstract Plant Leaves -->
-    <path d="M 140,574 Q 130,500 100,470" fill="none" stroke="#1B2A4A" stroke-width="6" stroke-linecap="round"/>
-    <path d="M 140,574 Q 150,480 180,450" fill="none" stroke="#1B2A4A" stroke-width="6" stroke-linecap="round"/>
-    <path d="M 140,574 Q 140,460 140,430" fill="none" stroke="#C9A961" stroke-width="8" stroke-linecap="round"/>
-
-    <!-- Small Gold Geometric Paperweight on imaginary desk -->
-    <polygon points="650,600 680,570 710,600 680,630" fill="#C9A961" filter="url(#shadow)"/>
+  <!-- Conceptual Floating Elements: Scales & Question/Complexity Symbols (Abstract & Minimalist) -->
+  <g transform="translate(820, 180)" filter="url(#soft-shadow)">
+    <!-- Abstract Legal Scale / Timbangan Hukum (Clean Vector) -->
+    <!-- Stand -->
+    <rect x="55" y="0" width="10" height="150" rx="3" fill="#3D8B8B"/>
+    <ellipse cx="60" cy="150" rx="35" ry="10" fill="#3D8B8B"/>
+    <!-- Beam -->
+    <rect x="10" y="30" width="100" height="6" rx="3" fill="#C9A961"/>
+    <circle cx="60" cy="33" r="8" fill="#1B2A4A"/>
+    <!-- Left Pan -->
+    <line x1="10" y1="36" x2="10" y2="90" stroke="#C9A961" stroke-width="2"/>
+    <line x1="10" y1="36" x2="35" y2="90" stroke="#C9A961" stroke-width="2"/>
+    <path d="M -5,90 C -5,105 25,105 25,90 Z" fill="#3D8B8B"/>
+    <!-- Right Pan -->
+    <line x1="110" y1="36" x2="85" y2="90" stroke="#C9A961" stroke-width="2"/>
+    <line x1="110" y1="36" x2="110" y2="90" stroke="#C9A961" stroke-width="2"/>
+    <path d="M 75,90 C 75,105 105,105 105,90 Z" fill="#3D8B8B"/>
   </g>
 
-  <!-- AMBIENT FLOATING POLICY / STRATEGY NODES (Geometric accents) -->
-  <g opacity="0.7">
-    <!-- Node 1 -->
-    <circle cx="680" cy="420" r="6" fill="#3D8B8B"/>
-    <line x1="680" y1="420" x2="730" y2="380" stroke="#3D8B8B" stroke-width="2" stroke-dasharray="4 4"/>
-    
-    <!-- Node 2 -->
-    <circle cx="480" cy="150" r="5" fill="#C9A961" filter="url(#glow)"/>
-    <circle cx="480" cy="150" r="12" fill="none" stroke="#C9A961" stroke-width="1.5"/>
-
-    <!-- Node 3 -->
-    <rect x="280" y="280" width="16" height="16" fill="none" stroke="#1B2A4A" stroke-width="2" transform="rotate(45 288 288)"/>
-  </g>
-
+  <!-- Cinematic Lighting Overlay Gradient for Depth -->
+  <rect width="1280" height="720" fill="url(#cinematic-light)" pointer-events="none"/>
 </svg>

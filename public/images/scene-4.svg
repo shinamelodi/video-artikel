@@ -1,146 +1,124 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
-  <defs>
-    <style>
-      .bg { fill: #F8F8F6; }
-      .navy { fill: #1B2A4A; }
-      .teal { fill: #3D8B8B; }
-      .gold { fill: #C9A961; }
-      .teal-light { fill: #E5F0F0; }
-      .navy-light { fill: #D0D7E2; }
-      .gold-light { fill: #F4EEDC; }
-      .white { fill: #FFFFFF; }
-    </style>
-  </defs>
-
   <!-- Background -->
-  <rect width="1280" height="720" class="bg" />
+  <rect width="1280" height="720" fill="#F8F8F6"/>
 
-  <!-- Background Architectural Elements / Meeting Room -->
-  <!-- Window frames / geometric background lines -->
-  <rect x="140" y="80" width="1000" height="420" rx="8" fill="none" stroke="#D0D7E2" stroke-width="2" />
-  <line x1="473" y1="80" x2="473" y2="500" stroke="#D0D7E2" stroke-width="2" />
-  <line x1="806" y1="80" x2="806" y2="500" stroke="#D0D7E2" stroke-width="2" />
-  <line x1="140" y1="290" x2="1140" y2="290" stroke="#D0D7E2" stroke-width="2" />
+  <!-- Background Geometric Elements (Modern minimalist public policy vibe) -->
+  <path d="M0 0H1280V120H0V0Z" fill="#1B2A4A" opacity="0.03"/>
+  <circle cx="1150" cy="180" r="120" fill="#3D8B8B" opacity="0.06"/>
+  <rect x="100" y="550" width="1080" height="4" fill="#C9A961" opacity="0.4"/>
 
-  <!-- Abstract city silhouette outside window (minimalist geometric) -->
-  <polygon points="180,500 180,380 220,350 260,380 260,500" fill="#E5F0F0" />
-  <polygon points="280,500 280,320 340,280 400,320 400,500" fill="#E5F0F0" />
-  <polygon points="860,500 860,340 920,300 980,340 980,500" fill="#E5F0F0" />
-  <polygon points="1000,500 1000,360 1050,330 1100,360 1100,500" fill="#E5F0F0" />
+  <!-- Architectural Window / Institutional Backdrop -->
+  <g fill="none" stroke="#1B2A4A" stroke-width="2" opacity="0.15">
+    <line x1="200" y1="120" x2="200" y2="400"/>
+    <line x1="350" y1="120" x2="350" y2="400"/>
+    <line x1="930" y1="120" x2="930" y2="400"/>
+    <line x1="1080" y1="120" x2="1080" y2="400"/>
+    <line x1="200" y1="200" x2="350" y2="200"/>
+    <line x1="930" y1="200" x2="1080" y2="200"/>
+  </g>
 
-  <!-- Floor -->
-  <rect x="0" y="520" width="1280" height="200" class="navy-light" />
-  <line x1="0" y1="520" x2="1280" y2="520" stroke="#C9A961" stroke-width="4" />
-
-  <!-- Conference Table (Perspective) -->
-  <polygon points="240,560 1040,560 1160,660 120,660" class="navy" />
-  <polygon points="260,575 1020,575 1130,645 150,645" fill="#24375D" />
+  <!-- Large Collaboration Table -->
+  <!-- Table Base / Legs -->
+  <path d="M340 520L380 400H420L370 520H340Z" fill="#1B2A4A" opacity="0.8"/>
+  <path d="M940 520L900 400H860L910 520H940Z" fill="#1B2A4A" opacity="0.8"/>
+  <rect x="300" y="520" width="680" height="24" rx="4" fill="#1B2A4A"/>
   
-  <!-- Table centerpiece: Documents, folders, scales of justice minimalist motif -->
-  <!-- Large central folder / document stack -->
-  <rect x="560" y="585" width="160" height="40" rx="4" class="white" />
-  <rect x="580" y="575" width="120" height="20" rx="3" class="gold-light" />
-  <rect x="540" y="595" width="160" height="40" rx="4" class="teal-light" />
-  <rect x="600" y="605" width="80" height="6" rx="2" class="teal" />
-  <rect x="600" y="617" width="50" height="6" rx="2" class="gold" />
+  <!-- Table Top (Perspective Ellipse/Polygon) -->
+  <path d="M180 390H1100L1020 480H260L180 390Z" fill="#3D8B8B"/>
+  <path d="M200 400H1080L1008 470H272L200 400Z" fill="#3D8B8B" opacity="0.8"/>
 
-  <!-- Secondary documents / Tablet -->
-  <rect x="420" y="590" width="90" height="50" rx="4" class="white" transform="rotate(-5 420 590)" />
-  <line x1="435" y1="605" x2="485" y2="605" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" transform="rotate(-5 420 590)" />
-  <line x1="435" y1="620" x2="470" y2="620" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round" transform="rotate(-5 420 590)" />
+  <!-- Blueprints & Documents on Table -->
+  <!-- Blueprint 1 -->
+  <polygon points="450,420 590,410 610,450 470,460" fill="#1B2A4A"/>
+  <path d="M470 430H570M475 440H550M480 450H520" stroke="#F8F8F6" stroke-width="2" opacity="0.7"/>
+  
+  <!-- Blueprint 2 (Gold Accent) -->
+  <polygon points="680,450 830,430 845,465 695,485" fill="#C9A961"/>
+  <path d="M700 445L810 435M710 455L790 445" stroke="#1B2A4A" stroke-width="2" opacity="0.6"/>
 
-  <rect x="780" y="585" width="100" height="60" rx="6" class="white" transform="rotate(8 780 585)" />
-  <circle cx="830" cy="615" r="15" fill="none" stroke="#C9A961" stroke-width="4" transform="rotate(8 780 585)" />
+  <!-- Architectural Model / Geometric shapes on table -->
+  <rect x="610" y="415" width="45" height="35" fill="#F8F8F6" opacity="0.9"/>
+  <polygon points="632,395 610,415 655,415" fill="#1B2A4A"/>
+  <rect x="665" y="425" width="25" height="25" fill="#1B2A4A" opacity="0.8"/>
 
-  <!-- Golden Evaluation Stamp / Gavel motif -->
-  <rect x="690" y="570" width="30" height="15" rx="3" class="gold" />
-  <rect x="700" y="555" width="10" height="20" class="navy" />
-
-  <!-- Evaluator 1 (Left - Examining closely) -->
-  <!-- Body/Torso -->
-  <path d="M210,540 L290,540 L310,680 L190,680 Z" class="teal" />
-  <!-- Shoulders / Suit -->
-  <path d="M190,540 C190,510 230,490 250,490 C270,490 310,510 310,540 Z" class="navy" />
-  <!-- Neck & Head -->
-  <rect x="235" y="450" width="30" height="50" fill="#E8D3C3" />
-  <circle cx="250" cy="425" r="35" fill="#E8D3C3" />
-  <!-- Hair (Modern professional style) -->
-  <path d="M215,420 C215,395 240,385 265,395 C285,405 285,430 285,430 L230,430 Z" class="navy" />
-  <!-- Glasses -->
-  <rect x="235" y="415" width="15" height="10" rx="2" fill="none" stroke="#1B2A4A" stroke-width="2" />
-  <rect x="255" y="415" width="15" height="10" rx="2" fill="none" stroke="#1B2A4A" stroke-width="2" />
-  <line x1="250" y1="420" x2="255" y2="420" stroke="#1B2A4A" stroke-width="2" />
-  <!-- Arms reaching forward -->
-  <path d="M210,530 L260,550 L320,600" fill="none" stroke="#3D8B8B" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="320" cy="600" r="10" fill="#E8D3C3" />
-
-  <!-- Evaluator 2 (Center-Left - Pointing/Discussing) -->
-  <!-- Body/Torso -->
-  <path d="M480,520 L560,520 L580,700 L460,700 Z" class="navy" />
-  <!-- Shoulders / Suit -->
-  <path d="M460,520 C460,490 500,470 520,470 C540,470 580,490 580,520 Z" class="teal" />
-  <!-- Neck & Head -->
-  <rect x="505" y="430" width="30" height="50" fill="#D6B8A0" />
-  <circle cx="520" cy="405" r="35" fill="#D6B8A0" />
-  <!-- Hair -->
-  <path d="M490,390 C490,370 520,365 545,380 C555,385 555,410 555,410 L490,410 Z" class="navy" />
-  <!-- Arm pointing -->
-  <path d="M480,510 L540,540 L600,530" fill="none" stroke="#1B2A4A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="600" cy="530" r="9" fill="#D6B8A0" />
-
-  <!-- Evaluator 3 (Center-Right - Taking notes / reviewing) -->
-  <!-- Body/Torso -->
-  <path d="M720,520 L800,520 L820,700 L700,700 Z" class="gold" />
-  <!-- Shoulders / Suit -->
-  <path d="M700,520 C700,490 740,470 760,470 C780,470 820,490 820,520 Z" class="navy" />
-  <!-- Neck & Head -->
-  <rect x="745" y="430" width="30" height="50" fill="#E8D3C3" />
-  <circle cx="760" cy="405" r="35" fill="#E8D3C3" />
-  <!-- Hair -->
-  <path d="M730,380 C750,370 785,380 795,405 C795,405 780,420 750,420 C730,420 730,390 730,380 Z" class="navy" />
-  <!-- Arm holding pen -->
-  <path d="M720,510 L760,560 L790,600" fill="none" stroke="#C9A961" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="790" cy="600" r="9" fill="#E8D3C3" />
-  <line x1="790" y1="600" x2="810" y2="620" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" />
-
-  <!-- Evaluator 4 (Right - Listening/Analyzing thoughtfully) -->
-  <!-- Body/Torso -->
-  <path d="M970,540 L1050,540 L1070,680 L950,680 Z" class="navy" />
-  <!-- Shoulders / Suit -->
-  <path d="M950,540 C950,510 990,490 1010,490 C1030,490 1070,510 1070,540 Z" class="teal" />
-  <!-- Neck & Head -->
-  <rect x="995" y="450" width="30" height="50" fill="#D6B8A0" />
-  <circle cx="1010" cy="425" r="35" fill="#D6B8A0" />
-  <!-- Hair -->
-  <path d="M980,410 C980,385 1010,380 1040,395 C1050,400 1045,430 1045,430 L980,430 Z" class="gold" />
-  <!-- Arm crossed / resting -->
-  <path d="M970,540 L1010,570 L970,610" fill="none" stroke="#3D8B8B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="970" cy="610" r="9" fill="#D6B8A0" />
-
-  <!-- Foreground decorative elements: Procurement compliance / analytics icons floating subtly -->
-  <!-- Checkmark badge graphic (Top Left) -->
-  <g transform="translate(140, 140)">
-    <circle cx="40" cy="40" r="30" class="teal-light" />
-    <circle cx="40" cy="40" r="30" fill="none" stroke="#3D8B8B" stroke-width="3" />
-    <polyline points="28,40 37,48 54,30" fill="none" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- People Around the Table -->
+  
+  <!-- Person 1: Left (Government Official - Navy Suit) -->
+  <g transform="translate(140, 240)">
+    <!-- Body/Torso -->
+    <path d="M40 180C40 150 70 130 100 130C130 130 160 150 160 180V220H40V180Z" fill="#1B2A4A"/>
+    <!-- Shirt / Tie -->
+    <polygon points="90,130 110,130 105,170 95,170" fill="#F8F8F6"/>
+    <polygon points="97,160 103,160 105,190 95,190" fill="#C9A961"/>
+    <!-- Head -->
+    <circle cx="100" cy="95" r="30" fill="#C9A961" opacity="0.3"/>
+    <path d="M70 95C70 75 85 65 100 65C115 65 130 75 130 95C130 110 115 120 100 120C85 120 70 110 70 95Z" fill="#E0C293"/>
+    <!-- Hair -->
+    <path d="M72 85C75 70 88 65 102 65C118 65 128 75 128 90C120 80 110 78 100 78C85 78 75 80 72 85Z" fill="#1B2A4A"/>
+    <!-- Arm gesturing -->
+    <path d="M50 150L80 180H60L35 165Z" fill="#1B2A4A"/>
   </g>
 
-  <!-- Document analytics chart graphic (Top Right) -->
-  <g transform="translate(1060, 130)">
-    <rect x="0" y="0" width="80" height="60" rx="6" class="white" />
-    <rect x="0" y="0" width="80" height="60" rx="6" fill="none" stroke="#C9A961" stroke-width="2" />
-    <rect x="15" y="30" width="10" height="20" class="gold" />
-    <rect x="35" y="20" width="10" height="30" class="teal" />
-    <rect x="55" y="10" width="10" height="40" class="navy" />
+  <!-- Person 2: Left-Center (Business Partner - Teal Accent) -->
+  <g transform="translate(320, 220)">
+    <!-- Body/Torso -->
+    <path d="M40 200C40 170 70 150 100 150C130 150 160 170 160 200V240H40V200Z" fill="#3D8B8B"/>
+    <!-- Inner Collar -->
+    <polygon points="90,150 110,150 105,180 95,180" fill="#F8F8F6"/>
+    <!-- Head -->
+    <circle cx="100" cy="115" r="28" fill="#C9A961" opacity="0.3"/>
+    <path d="M74 115C74 95 86 85 100 85C114 85 126 95 126 115C126 128 114 138 100 138C86 138 74 128 74 115Z" fill="#D4B08C"/>
+    <!-- Hair -->
+    <path d="M75 105C76 90 88 84 102 84C116 84 124 92 125 105C120 98 110 96 100 96C90 96 80 98 75 105Z" fill="#1B2A4A"/>
+    <!-- Arms leaning -->
+    <path d="M140 180L160 210H130L120 190Z" fill="#3D8B8B"/>
   </g>
 
-  <!-- Balance / Scales Icon Floating (Center Top) -->
-  <g transform="translate(620, 70)">
-    <line x1="40" y1="10" x2="40" y2="40" stroke="#C9A961" stroke-width="4" />
-    <line x1="15" y1="20" x2="65" y2="20" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" />
-    <path d="M15,20 L5,40 L25,40 Z" class="gold" />
-    <path d="M65,20 L55,40 L75,40 Z" class="gold" />
-    <circle cx="40" cy="10" r="6" class="gold" />
+  <!-- Person 3: Right-Center (Government Official - Gold/Navy) -->
+  <g transform="translate(780, 220)">
+    <!-- Body/Torso -->
+    <path d="M40 200C40 170 70 150 100 150C130 150 160 170 160 200V240H40V200Z" fill="#1B2A4A"/>
+    <polygon points="90,150 110,150 105,185 95,185" fill="#C9A961"/>
+    <!-- Head -->
+    <circle cx="100" cy="115" r="28" fill="#3D8B8B" opacity="0.2"/>
+    <path d="M74 115C74 95 86 85 100 85C114 85 126 95 126 115C126 128 114 138 100 138C86 138 74 128 74 115Z" fill="#EACBB8"/>
+    <!-- Hair -->
+    <path d="M74 110C78 92 90 85 103 85C116 85 124 95 126 110C120 100 110 98 100 98C88 98 78 100 74 110Z" fill="#3D8B8B"/>
+    <!-- Arm pointing/working -->
+    <path d="M60 170L30 190H50L70 180Z" fill="#1B2A4A"/>
   </g>
+
+  <!-- Person 4: Right (Business Partner - Teal Suit) -->
+  <g transform="translate(960, 240)">
+    <!-- Body/Torso -->
+    <path d="M40 180C40 150 70 130 100 130C130 130 160 150 160 180V220H40V180Z" fill="#3D8B8B"/>
+    <polygon points="90,130 110,130 105,160 95,160" fill="#F8F8F6"/>
+    <!-- Head -->
+    <circle cx="100" cy="95" r="30" fill="#1B2A4A" opacity="0.1"/>
+    <path d="M70 95C70 75 85 65 100 65C115 65 130 75 130 95C130 110 115 120 100 120C85 120 70 110 70 95Z" fill="#C8A279"/>
+    <!-- Hair -->
+    <path d="M72 90C75 75 88 65 102 65C118 65 128 78 128 92C120 82 112 80 100 80C88 80 78 82 72 90Z" fill="#1B2A4A"/>
+    <!-- Arm resting -->
+    <path d="M60 160L30 180H50L70 170Z" fill="#3D8B8B"/>
+  </g>
+
+  <!-- Foreground Elements / Policy Icons floating subtly (Abstract geometric infographics) -->
+  <!-- Data Chart Icon (Minimalist) -->
+  <g transform="translate(1080, 480)" opacity="0.8">
+    <rect x="0" y="0" width="80" height="70" rx="4" fill="#1B2A4A"/>
+    <rect x="15" y="35" width="10" height="20" fill="#C9A961"/>
+    <rect x="35" y="20" width="10" height="35" fill="#3D8B8B"/>
+    <rect x="55" y="10" width="10" height="45" fill="#F8F8F6"/>
+  </g>
+
+  <!-- Legal Stamp / Check Icon (Minimalist) -->
+  <g transform="translate(120, 480)" opacity="0.8">
+    <circle cx="35" cy="35" r="35" fill="#3D8B8B"/>
+    <path d="M20 35L30 45L50 25" stroke="#F8F8F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Additional Modern Geometric Accent Lines -->
+  <line x1="600" y1="80" x2="680" y2="80" stroke="#C9A961" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="640" cy="50" r="8" fill="#3D8B8B"/>
 
 </svg>

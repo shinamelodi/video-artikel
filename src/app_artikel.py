@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from pathlib import Path
 import streamlit as st
 from PIL import Image
@@ -259,6 +260,89 @@ def konversi_teks_ke_kerangka(
 # ==========================================
 # KONVERTER & PERANGKUM OTOMATIS GEMINI AI
 # ==========================================
+GEMINI_MODEL_FALLBACKS = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+]
+
+
+def _apakah_error_sementara(pesan: str) -> bool:
+    p = pesan.upper()
+    return any(
+        kata in p
+        for kata in (
+            "503",
+            "UNAVAILABLE",
+            "HIGH DEMAND",
+            "OVERLOADED",
+            "429",
+            "RESOURCE_EXHAUSTED",
+            "RATE LIMIT",
+            "500",
+            "INTERNAL",
+            "DEADLINE_EXCEEDED",
+            "TIMEOUT",
+            "TEMPORARILY",
+        )
+    )
+
+
+def _apakah_error_model_tidak_tersedia(pesan: str) -> bool:
+    p = pesan.upper()
+    return any(kata in p for kata in ("404", "NOT_FOUND", "IS NOT FOUND", "NOT SUPPORTED"))
+
+
+def _apakah_error_autentikasi(pesan: str) -> bool:
+    p = pesan.upper()
+    return any(kata in p for kata in ("API_KEY_INVALID", "INVALID API KEY", "401", "403", "PERMISSION_DENIED"))
+
+
+def panggil_gemini_dengan_fallback(
+    client,
+    contents,
+    config,
+    daftar_model: list[str] | None = None,
+    maks_percobaan_per_model: int = 2,
+    jeda_awal: float = 1.5,
+):
+    """Memanggil Gemini API dengan auto-retry (backoff) dan fallback ke model cadangan."""
+    kandidat = daftar_model or GEMINI_MODEL_FALLBACKS
+    error_terakhir: Exception | None = None
+
+    for model_id in kandidat:
+        for percobaan in range(1, maks_percobaan_per_model + 1):
+            try:
+                return client.models.generate_content(
+                    model=model_id,
+                    contents=contents,
+                    config=config,
+                )
+            except Exception as err:
+                error_terakhir = err
+                pesan = str(err)
+
+                if _apakah_error_autentikasi(pesan):
+                    raise
+
+                if _apakah_error_model_tidak_tersedia(pesan):
+                    break
+
+                if _apakah_error_sementara(pesan):
+                    if percobaan < maks_percobaan_per_model:
+                        time.sleep(jeda_awal * (2 ** (percobaan - 1)))
+                        continue
+                    break
+
+                # Error lain yang bukan transient/not-found tetap coba fallback model berikutnya
+                break
+
+    raise RuntimeError(
+        f"Semua model cadangan Gemini ({', '.join(kandidat)}) gagal merespons. Error terakhir: {error_terakhir}"
+    )
+
+
 def rangkum_dengan_gemini(
     api_key: str,
     teks_mentah: str,
@@ -322,8 +406,8 @@ KELUARKAN HANYA JSON MURNI DENGAN STRUKTUR PERSIS SEPERTI INI:
 }}
 """
 
-    respons = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+    respons = panggil_gemini_dengan_fallback(
+        client=client,
         contents=[prompt_sistem, f"NASKAH ARTIKEL SUMBER:\n\n{teks_mentah[:45000]}"],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -459,8 +543,8 @@ ATURAN DESAIN WAJIB:
 5. Keluarkan HANYA kode XML <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">...</svg> murni tanpa tanda ```xml atau penjelasan apa pun.
 """
 
-    respons_svg = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+    respons_svg = panggil_gemini_dengan_fallback(
+        client=client,
         contents=prompt_svg,
         config=types.GenerateContentConfig(temperature=0.3),
     )
@@ -475,7 +559,7 @@ ATURAN DESAIN WAJIB:
 
     svg_bersih = match_svg.group(1)
     if 'xmlns=' not in svg_bersih:
-        svg_bersih = svg_bersih.replace("<svg", '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"', 1)
+        svg_bersih = svg_bersih.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
 
     with open(path_svg, "w", encoding="utf-8") as f:
         f.write(svg_bersih)
