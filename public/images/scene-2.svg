@@ -1,116 +1,124 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <style>
+      .bg { fill: #F8F8F6; }
+      .navy { fill: #1B2A4A; }
+      .teal { fill: #3D8B8B; }
+      .gold { fill: #C9A961; }
+      .light-navy { fill: #24355D; }
+      .pale-teal { fill: #E8F1F1; }
+      .soft-gold { fill: #DFCA95; }
+    </style>
+  </defs>
+
   <!-- Background -->
-  <rect width="1280" height="720" fill="#F8F8F6"/>
-  
-  <!-- Geometric background accents (modern minimal abstract shapes) -->
-  <g opacity="0.4">
-    <circle cx="640" cy="360" r="320" fill="none" stroke="#3D8B8B" stroke-width="2" stroke-dasharray="8 8"/>
-    <circle cx="640" cy="360" r="260" fill="none" stroke="#1B2A4A" stroke-width="1.5" opacity="0.2"/>
-    <polygon points="640,120 900,570 380,570" fill="none" stroke="#C9A961" stroke-width="2" opacity="0.3"/>
+  <rect width="1280" height="720" class="bg" />
+
+  <!-- Abstract Background Geometric Accents -->
+  <circle cx="640" cy="380" r="280" class="pale-teal" opacity="0.5" />
+  <rect x="240" y="140" width="800" height="480" rx="16" fill="none" stroke="#E1E4E8" stroke-width="2" stroke-dasharray="12 12" />
+
+  <!-- Base Shadow / Platform -->
+  <ellipse cx="640" cy="580" rx="320" ry="24" class="navy" opacity="0.1" />
+
+  <!-- Document Stack (Back to Front) -->
+  <!-- Document 4 (Bottom) -->
+  <g transform="translate(0, 30)">
+    <rect x="420" y="440" width="440" height="60" rx="6" class="navy" opacity="0.15" />
+    <rect x="400" y="420" width="480" height="60" rx="6" class="navy" />
+    <rect x="430" y="440" width="160" height="10" rx="3" class="teal" />
+    <rect x="610" y="440" width="60" height="10" rx="3" class="gold" />
+    <circle cx="830" cy="450" r="10" class="gold" />
   </g>
 
-  <!-- Surface / Table -->
-  <rect x="240" y="550" width="800" height="12" fill="#1B2A4A"/>
-  <rect x="280" y="562" width="720" height="8" fill="#3D8B8B" opacity="0.5"/>
-
-  <!-- Stack of Official Regulation Books -->
-  <g id="book-stack">
-    <!-- Book 1 (Bottom, largest, Navy) -->
-    <g transform="translate(360, 470)">
-      <polygon points="0,50 560,50 560,75 0,75" fill="#0f192e"/>
-      <polygon points="560,50 600,35 600,60 560,75" fill="#142138"/>
-      <polygon points="0,25 560,25 600,35 40,35" fill="#1B2A4A"/>
-      <!-- Gold foil accent line -->
-      <polygon points="45,30 555,30 595,40 85,40" fill="#C9A961" opacity="0.8"/>
-    </g>
-
-    <!-- Book 2 (Teal) -->
-    <g transform="translate(390, 405)">
-      <polygon points="0,50 500,50 500,72 0,72" fill="#2d6b6b"/>
-      <polygon points="500,50 540,35 540,57 500,72" fill="#347b7b"/>
-      <polygon points="0,25 500,25 540,35 40,35" fill="#3D8B8B"/>
-      <!-- Gold ribbon / bookmark -->
-      <polygon points="120,25 150,25 150,85 120,85" fill="#C9A961"/>
-    </g>
-
-    <!-- Book 3 (Navy) -->
-    <g transform="translate(420, 345)">
-      <polygon points="0,45 440,45 440,65 0,65" fill="#142138"/>
-      <polygon points="440,45 480,30 480,50 440,65" fill="#1B2A4A"/>
-      <polygon points="0,22 440,22 480,30 40,30" fill="#1B2A4A"/>
-      <line x1="60" y1="26" x2="200" y2="26" stroke="#C9A961" stroke-width="4"/>
-    </g>
-
-    <!-- Book 4 (Top, Teal, thick) -->
-    <g transform="translate(450, 280)">
-      <polygon points="0,50 380,50 380,70 0,70" fill="#347b7b"/>
-      <polygon points="380,50 420,35 420,55 380,70" fill="#3D8B8B"/>
-      <polygon points="0,20 380,20 420,35 40,35" fill="#3D8B8B"/>
-      <!-- Gold emblem placeholder on cover -->
-      <circle cx="210" cy="45" r="15" fill="#C9A961"/>
-      <circle cx="210" cy="45" r="10" fill="#3D8B8B"/>
-    </g>
+  <!-- Document 3 -->
+  <g transform="translate(0, 15)">
+    <rect x="410" y="375" width="460" height="60" rx="6" class="navy" opacity="0.15" />
+    <rect x="390" y="355" width="500" height="60" rx="6" class="light-navy" />
+    <rect x="420" y="375" width="200" height="10" rx="3" class="bg" opacity="0.3" />
+    <rect x="640" y="375" width="80" height="10" rx="3" class="gold" />
+    <circle cx="820" cy="385" r="10" class="teal" />
   </g>
 
-  <!-- Golden Scale Symbol on Top -->
-  <g id="golden-scale" transform="translate(640, 160)">
-    <!-- Base / Stand -->
-    <rect x="-40" y="100" width="80" height="12" fill="#C9A961" rx="4"/>
-    <rect x="-8" y="20" width="16" height="85" fill="#C9A961"/>
-    <circle cx="0" cy="20" r="12" fill="#C9A961"/>
-    
-    <!-- Central Pivot Top -->
-    <path d="M -12 15 C -12 5, 12 5, 12 15 Z" fill="#C9A961"/>
-
-    <!-- Beam -->
-    <path d="M -110 30 L 110 30 L 110 38 L -110 38 Z" fill="#C9A961"/>
-    <circle cx="-110" cy="34" r="6" fill="#1B2A4A"/>
-    <circle cx="110" cy="34" r="6" fill="#1B2A4A"/>
-
-    <!-- Left Chains & Pan -->
-    <line x1="-105" y1="34" x2="-140" y2="90" stroke="#C9A961" stroke-width="3"/>
-    <line x1="-105" y1="34" x2="-80" y2="90" stroke="#C9A961" stroke-width="3"/>
-    <path d="M -160 90 Q -110 120 -60 90 Z" fill="#C9A961"/>
-
-    <!-- Right Chains & Pan -->
-    <line x1="105" y1="34" x2="80" y2="90" stroke="#C9A961" stroke-width="3"/>
-    <line x1="105" y1="34" x2="140" y2="90" stroke="#C9A961" stroke-width="3"/>
-    <path d="M 60 90 Q 110 120 160 90 Z" fill="#C9A961"/>
+  <!-- Document 2 -->
+  <g transform="translate(0, 0)">
+    <rect x="400" y="310" width="480" height="60" rx="6" class="navy" opacity="0.15" />
+    <rect x="380" y="290" width="520" height="60" rx="6" class="navy" />
+    <rect x="420" y="310" width="240" height="10" rx="3" class="gold" />
+    <rect x="680" y="310" width="60" height="10" rx="3" class="teal" opacity="0.6" />
+    <path d="M830 310 L840 325 L820 325 Z" class="gold" />
   </g>
 
-  <!-- Professional Legal Setting Elements (Background Silhouettes / Abstract UI) -->
-  <g id="bg-elements" opacity="0.6">
-    <!-- Abstract architectural lines representing formal office / government hall -->
-    <line x1="120" y1="600" x2="1160" y2="600" stroke="#1B2A4A" stroke-width="2" opacity="0.2"/>
-    
-    <!-- Floating Minimalist Policy Document Icons / Badges -->
-    <g transform="translate(180, 220)">
-      <rect x="0" y="0" width="90" height="110" fill="#1B2A4A" rx="4"/>
-      <rect x="15" y="20" width="60" height="8" fill="#F8F8F6" rx="2"/>
-      <rect x="15" y="40" width="45" height="8" fill="#F8F8F6" rx="2"/>
-      <rect x="15" y="60" width="55" height="8" fill="#F8F8F6" rx="2"/>
-      <circle cx="70" cy="85" r="8" fill="#C9A961"/>
-    </g>
+  <!-- Document 1 (Top of stack) -->
+  <g transform="translate(0, -15)">
+    <rect x="390" y="245" width="500" height="60" rx="6" class="navy" opacity="0.15" />
+    <rect x="370" y="225" width="540" height="60" rx="6" class="teal" />
+    <rect x="410" y="245" width="180" height="10" rx="3" class="bg" opacity="0.9" />
+    <rect x="610" y="245" width="100" height="10" rx="3" class="gold" />
+    <!-- Wax seal accent -->
+    <circle cx="830" cy="255" r="14" class="gold" />
+    <circle cx="830" cy="255" r="8" class="navy" />
+  </g>
 
-    <g transform="translate(1010, 260)">
-      <rect x="0" y="0" width="90" height="110" fill="#3D8B8B" rx="4"/>
-      <rect x="15" y="20" width="60" height="8" fill="#F8F8F6" rx="2"/>
-      <rect x="15" y="40" width="40" height="8" fill="#F8F8F6" rx="2"/>
-      <rect x="15" y="60" width="50" height="8" fill="#F8F8F6" rx="2"/>
-      <circle cx="70" cy="85" r="8" fill="#C9A961"/>
-    </g>
+  <!-- Scale of Justice (Minimalist Vector Symbol on Top) -->
+  <g transform="translate(640, 110)">
+    <!-- Base Platform -->
+    <rect x="-70" y="85" width="140" height="16" rx="4" class="gold" />
+    <rect x="-40" y="73" width="80" height="14" rx="2" class="navy" />
 
-    <!-- Checkmark Badge (Policy compliance) -->
-    <g transform="translate(1030, 420)">
-      <circle cx="35" cy="35" r="35" fill="#1B2A4A"/>
-      <polyline points="20,35 32,48 52,22" fill="none" stroke="#C9A961" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <!-- Central Pillar -->
+    <rect x="-8" y="-25" width="16" height="100" rx="3" class="navy" />
+    <circle cx="0" cy="-25" r="16" class="gold" />
+    <circle cx="0" cy="-25" r="8" class="navy" />
 
-    <!-- Gavel / Legal Hammer abstract representation -->
-    <g transform="translate(180, 420)">
-      <rect x="0" y="30" width="80" height="30" fill="#3D8B8B" rx="4"/>
-      <rect x="25" y="0" width="30" height="90" fill="#1B2A4A" rx="6"/>
-      <circle cx="40" cy="15" r="6" fill="#C9A961"/>
-    </g>
+    <!-- Top Beam Assembly -->
+    <path d="M -130 -45 L 130 -45 L 120 -60 L -120 -60 Z" class="navy" />
+    <rect x="-140" y="-63" width="280" height="8" rx="3" class="gold" />
+
+    <!-- Left Arm & Pan -->
+    <path d="M -120 -55 L -120 15" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" />
+    <path d="M -120 15 L -150 45 L -90 45 Z" class="navy" />
+    <ellipse cx="-120" cy="45" rx="40" ry="10" class="gold" />
+    <!-- Hanging lines -->
+    <line x1="-120" y1="-55" x2="-145" y2="45" stroke="#1B2A4A" stroke-width="2" />
+    <line x1="-120" y1="-55" x2="-95" y2="45" stroke="#1B2A4A" stroke-width="2" />
+
+    <!-- Right Arm & Pan -->
+    <path d="M 120 -55 L 120 15" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" />
+    <path d="M 120 15 L 90 45 L 150 45 Z" class="navy" />
+    <ellipse cx="120" cy="45" rx="40" ry="10" class="gold" />
+    <!-- Hanging lines -->
+    <line x1="120" y1="-55" x2="95" y2="45" stroke="#1B2A4A" stroke-width="2" />
+    <line x1="120" y1="-55" x2="145" y2="45" stroke="#1B2A4A" stroke-width="2" />
+  </g>
+
+  <!-- Decorative Accents / Floating Elements -->
+  <!-- Left Side Elements -->
+  <g transform="translate(180, 280)">
+    <circle cx="0" cy="0" r="40" class="pale-teal" />
+    <rect x="-20" y="-6" width="40" height="12" rx="4" class="teal" />
+    <rect x="-12" y="-20" width="24" height="40" rx="4" class="teal" />
+  </g>
+  <rect x="220" y="440" width="100" height="12" rx="6" class="gold" opacity="0.6" />
+  <rect x="250" y="464" width="70" height="8" rx="4" class="navy" opacity="0.2" />
+
+  <!-- Right Side Elements -->
+  <g transform="translate(1100, 320)">
+    <polygon points="0,-40 35,20 -35,20" class="teal" />
+    <circle cx="0" cy="35" r="10" class="gold" />
+  </g>
+  <circle cx="1020" cy="180" r="24" class="soft-gold" opacity="0.5" />
+  <rect x="960" y="480" width="120" height="12" rx="6" class="navy" opacity="0.2" />
+  <rect x="990" y="504" width="90" height="8" rx="4" class="teal" opacity="0.6" />
+
+  <!-- Abstract Policy Flow Dots/Nodes at Bottom -->
+  <g transform="translate(440, 630)">
+    <circle cx="0" cy="0" r="8" class="teal" />
+    <line x1="8" y1="0" x2="112" y2="0" stroke="#3D8B8B" stroke-width="4" stroke-dasharray="6 6" />
+    <circle cx="120" cy="0" r="12" class="gold" />
+    <line x1="128" y1="0" x2="232" y2="0" stroke="#C9A961" stroke-width="4" />
+    <circle cx="240" cy="0" r="12" class="navy" />
+    <line x1="248" y1="0" x2="352" y2="0" stroke="#1B2A4A" stroke-width="4" stroke-dasharray="6 6" />
+    <circle cx="360" cy="0" r="8" class="teal" />
   </g>
 </svg>

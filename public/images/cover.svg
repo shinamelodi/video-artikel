@@ -1,95 +1,181 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #F8F8F6; }
+      .navy { fill: #1B2A4A; }
+      .teal { fill: #3D8B8B; }
+      .gold { fill: #C9A961; }
+      .light-teal { fill: #E8F1F1; }
+      .light-gold { fill: #F7F3E8; }
+      .white { fill: #FFFFFF; }
+      .shadow { fill: #1B2A4A; opacity: 0.08; }
+    </style>
+  </defs>
+
   <!-- Background -->
-  <rect width="1280" height="720" fill="#F8F8F6"/>
-  
-  <!-- Geometric background accents -->
-  <path d="M0 0h1280v720H0z" fill="none"/>
-  <circle cx="1100" cy="150" r="220" fill="#3D8B8B" opacity="0.05"/>
-  <rect x="950" y="450" width="280" height="200" rx="4" fill="#1B2A4A" opacity="0.03"/>
-  <polygon points="150,100 250,50 350,150" fill="#C9A961" opacity="0.08"/>
+  <rect width="1280" height="720" class="bg"/>
 
-  <!-- Modern Office Environment Elements -->
-  <!-- Large Window / Architecture -->
-  <rect x="850" y="80" width="350" height="420" fill="#1B2A4A" opacity="0.07"/>
-  <line x1="1025" y1="80" x2="1025" y2="500" stroke="#F8F8F6" stroke-width="4"/>
-  <line x1="850" y1="290" x2="1200" y2="290" stroke="#F8F8F6" stroke-width="4"/>
+  <!-- Background Geometric Office Architecture & Elements -->
+  <g id="architecture">
+    <!-- Large Window Frame (Cinematic Light Source) -->
+    <rect x="850" y="80" width="320" height="560" rx="4" class="light-teal" />
+    <rect x="870" y="100" width="130" height="520" class="white" />
+    <rect x="1020" y="100" width="130" height="520" class="white" />
+    
+    <!-- Abstract City Skyline through window -->
+    <rect x="890" y="300" width="30" height="320" class="teal" opacity="0.3"/>
+    <rect x="930" y="240" width="45" height="380" class="teal" opacity="0.4"/>
+    <rect x="990" y="350" width="35" height="270" class="teal" opacity="0.2"/>
+    <rect x="1050" y="280" width="50" height="340" class="teal" opacity="0.35"/>
+    <rect x="1110" y="320" width="25" height="300" class="teal" opacity="0.25"/>
 
-  <!-- Presentation Screen / Infographic Board -->
-  <rect x="420" y="120" width="380" height="260" rx="8" fill="#1B2A4A"/>
-  <rect x="440" y="140" width="340" height="200" rx="4" fill="#F8F8F6"/>
-  <!-- Infographic elements inside screen (abstract shapes, no text) -->
-  <circle cx="490" cy="190" r="25" fill="#3D8B8B"/>
-  <path d="M530 180h70M530 200h40" stroke="#1B2A4A" stroke-width="6" stroke-linecap="round"/>
-  
-  <!-- Flowchart nodes on screen -->
-  <rect x="460" y="240" width="60" height="40" rx="4" fill="#C9A961"/>
-  <path d="M520 260h40" stroke="#1B2A4A" stroke-width="4"/>
-  <rect x="560" y="240" width="60" height="40" rx="4" fill="#3D8B8B"/>
-  <path d="M620 260h40" stroke="#1B2A4A" stroke-width="4"/>
-  <rect x="660" y="240" width="60" height="40" rx="4" fill="#1B2A4A"/>
-  
-  <!-- Stand for Screen -->
-  <rect x="590" y="380" width="20" height="120" fill="#1B2A4A"/>
-  <polygon points="560,500 640,500 620,480 580,480" fill="#3D8B8B"/>
+    <!-- Sunlight Beams (Cinematic Lighting Effect) -->
+    <polygon points="850,80 1200,80 750,640 550,640" fill="#C9A961" opacity="0.06"/>
+    <polygon points="850,200 1280,350 1280,500 450,640" fill="#C9A961" opacity="0.04"/>
 
-  <!-- Professional Educator (Vector Flat Style) -->
-  <!-- Body/Suit -->
-  <path d="M260 480c0-60 40-100 90-100h40c50 0 90 40 90 100v120H260V480z" fill="#1B2A4A"/>
-  <!-- Shirt collar -->
-  <polygon points="305,380 345,430 385,380" fill="#F8F8F6"/>
-  <!-- Tie -->
-  <polygon points="335,410 355,410 365,480 345,510 325,480" fill="#C9A961"/>
-  <!-- Head -->
-  <circle cx="345" cy="315" r="45" fill="#C9A961" opacity="0.3"/>
-  <path d="M315 320c0-25 15-45 40-45s40 20 40 45v15H315v-15z" fill="#1B2A4A"/>
-  
-  <!-- Presenter Arm pointing -->
-  <path d="M430 420l70-30 10 20-60 30z" fill="#1B2A4A"/>
+    <!-- Wall Panels / Interior Lines -->
+    <line x1="120" y1="80" x2="120" y2="640" stroke="#3D8B8B" stroke-width="2" opacity="0.2" />
+    <rect x="160" y="140" width="180" height="120" rx="4" class="light-gold" />
+    <circle cx="250" cy="200" r="30" class="gold" opacity="0.3" />
+    
+    <!-- Plant Silhouette -->
+    <path d="M 780,640 L 800,480 L 820,640 Z" class="navy" opacity="0.8"/>
+    <path d="M 800,520 Q 750,480 730,440 Q 780,480 800,520 Z" class="teal"/>
+    <path d="M 800,480 Q 860,450 890,420 Q 840,460 800,480 Z" class="teal"/>
+    <path d="M 800,450 Q 760,380 740,330 Q 780,400 800,450 Z" class="teal"/>
+    <path d="M 800,420 Q 850,370 870,320 Q 830,380 800,420 Z" class="teal"/>
+  </g>
 
-  <!-- Desk / Podium -->
-  <path d="M180 500h320l-40 140H140l40-140z" fill="#3D8B8B"/>
-  <rect x="120" y="480" width="380" height="25" rx="4" fill="#1B2A4A"/>
+  <!-- Floor and Desk Shadow -->
+  <ellipse cx="520" cy="640" rx="450" ry="30" class="shadow"/>
+  <rect x="180" y="580" width="680" height="12" class="gold" opacity="0.4" rx="6"/>
 
-  <!-- Procurement Objects on Desk -->
-  <!-- Contract Document -->
-  <rect x="220" y="450" width="70" height="50" rx="2" fill="#F8F8F6"/>
-  <line x1="230" y1="465" x2="260" y2="465" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
-  <line x1="230" y1="480" x2="280" y2="480" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round"/>
-  <!-- Gold Seal on Document -->
-  <circle cx="265" cy="485" r="8" fill="#C9A961"/>
+  <!-- Professional Procurement Officer (Main Subject) -->
+  <g id="procurement-officer">
+    <!-- Chair Back -->
+    <path d="M 280,280 L 380,280 C 400,280 410,290 410,310 L 410,580 C 410,600 400,610 380,610 L 280,610 C 260,610 250,600 250,580 L 250,310 C 250,290 260,280 280,280 Z" class="navy"/>
+    <rect x="270" y="310" width="120" height="270" rx="8" class="light-teal" opacity="0.2"/>
 
-  <!-- Gavel (Procurement/Auction Symbol) -->
-  <rect x="340" y="470" width="60" height="20" rx="3" fill="#C9A961"/>
-  <rect x="360" y="440" width="20" height="50" fill="#1B2A4A"/>
-  <rect x="320" y="490" width="100" height="12" rx="4" fill="#1B2A4A"/>
+    <!-- Officer Body & Suit (Navy) -->
+    <!-- Torso -->
+    <path d="M 330,420 C 310,420 280,450 260,520 L 250,630 L 470,630 L 440,520 C 420,450 390,420 370,420 Z" class="navy"/>
+    
+    <!-- Crisp White Shirt Collar & Tie -->
+    <polygon points="350,420 310,480 330,490 350,440" class="white"/>
+    <polygon points="350,420 390,480 370,490 350,440" class="white"/>
+    <polygon points="345,460 355,460 360,580 350,610 340,580" class="gold"/> <!-- Gold Tie -->
 
-  <!-- Scale of Justice (Procurement/Policy Symbol) -->
-  <path d="M440 490h40v15h-40z" fill="#1B2A4A"/>
-  <line x1="460" y1="420" x2="460" y2="490" stroke="#1B2A4A" stroke-width="4"/>
-  <path d="M420 430h80l-40-20z" fill="#C9A961"/>
-  <!-- Scale pans -->
-  <path d="M420 430l-15 25h30z" fill="#3D8B8B"/>
-  <path d="M500 430l-15 25h30z" fill="#3D8B8B"/>
+    <!-- Lapels -->
+    <path d="M 350,440 L 310,530 L 330,540 L 350,480 Z" class="navy" filter="brightness(0.9)"/>
+    <path d="M 350,440 L 390,530 L 370,540 L 350,480 Z" class="navy" filter="brightness(0.9)"/>
 
-  <!-- Foreground Floor Line -->
-  <rect x="0" y="620" width="1280" height="100" fill="#1B2A4A"/>
+    <!-- Head and Neck -->
+    <rect x="335" y="370" width="30" height="60" class="teal" opacity="0.8"/> <!-- Neck -->
+    <circle cx="350" cy="330" r="45" class="teal"/> <!-- Head Base -->
+    
+    <!-- Modern Professional Hair Style -->
+    <path d="M 305,320 C 305,290 330,275 365,280 C 395,285 405,310 400,340 C 395,330 380,300 350,300 C 320,300 310,315 305,320 Z" class="navy"/>
 
-  <!-- Secondary Infographic Display (Left side) -->
-  <rect x="80" y="150" width="220" height="300" rx="8" fill="#FFFFFF" stroke="#3D8B8B" stroke-width="2"/>
-  <!-- Chart bars -->
-  <rect x="110" y="320" width="30" height="100" rx="4" fill="#3D8B8B"/>
-  <rect x="155" y="270" width="30" height="150" rx="4" fill="#1B2A4A"/>
-  <rect x="200" y="220" width="30" height="200" rx="4" fill="#C9A961"/>
-  <!-- Pie chart icon element -->
-  <circle cx="165" cy="190" r="25" fill="#1B2A4A"/>
-  <path d="M165 165v25h25a25 25 0 1 1-25-25z" fill="#C9A961"/>
+    <!-- Glasses / Professional Look -->
+    <rect x="325" y="315" width="22" height="14" rx="3" fill="none" stroke="#1B2A4A" stroke-width="3"/>
+    <rect x="353" y="315" width="22" height="14" rx="3" fill="none" stroke="#1B2A4A" stroke-width="3"/>
+    <line x1="347" y1="322" x2="353" y2="322" stroke="#1B2A4A" stroke-width="3"/>
 
-  <!-- Abstract geometric connection lines -->
-  <path d="M300 200h80v150h40" fill="none" stroke="#3D8B8B" stroke-width="3" stroke-dasharray="8 8"/>
-  <path d="M800 250h50" fill="none" stroke="#C9A961" stroke-width="4"/>
+    <!-- Arms & Hands Interacting with Documents -->
+    <!-- Left Arm -->
+    <path d="M 280,480 Q 250,540 300,580 L 330,560 Q 300,530 310,500 Z" class="navy"/>
+    <!-- Left Hand -->
+    <circle cx="315" cy="585" r="12" class="teal"/>
 
-  <!-- Minimalist Plant / Decor -->
-  <rect x="1150" y="400" width="50" height="120" rx="10" fill="#3D8B8B"/>
-  <path d="M1175 400c-30-50-20-100 0-130 20 30 30 80 0 130z" fill="#1B2A4A"/>
-  <path d="M1175 360c-40-20-50-60-40-80 30 10 50 50 40 80z" fill="#C9A961"/>
+    <!-- Right Arm (Writing/Analyzing) -->
+    <path d="M 420,470 Q 480,510 450,570 L 410,550 Q 430,520 400,500 Z" class="navy"/>
+    <!-- Right Hand holding a golden stylus/pen -->
+    <circle cx="455" cy="575" r="11" class="teal"/>
+    <line x1="455" y1="575" x2="490" y2="540" stroke="#C9A961" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Modern Large Office Desk -->
+  <g id="desk">
+    <polygon points="120,530 840,530 920,670 40,670" class="navy"/>
+    <polygon points="130,540 830,540 900,650 60,650" class="light-teal" opacity="0.15"/>
+    <!-- Desk Front Edge Accent -->
+    <polygon points="40,670 920,670 920,685 40,685" class="gold"/>
+    <!-- Desk Legs -->
+    <rect x="120" y="670" width="25" height="50" class="navy"/>
+    <rect x="830" y="670" width="25" height="50" class="navy"/>
+  </g>
+
+  <!-- Procurement Documents, Laptops, & Contract Objects -->
+  <g id="workspace-objects">
+    <!-- Laptop Base -->
+    <polygon points="560,590 780,550 820,620 500,640" class="teal"/>
+    <polygon points="575,600 765,565 795,615 525,625" class="white"/>
+    <!-- Trackpad -->
+    <rect x="650" y="590" width="60" height="20" rx="3" class="teal" opacity="0.3"/>
+
+    <!-- Laptop Screen -->
+    <polygon points="560,590 580,380 780,350 780,550" class="navy"/>
+    <polygon points="575,400 765,375 765,535 575,535" class="white"/>
+    
+    <!-- Dashboard / Charts on Screen (Abstract Vector UI) -->
+    <!-- Bar Chart -->
+    <rect x="595" y="470" width="20" height="50" class="teal" rx="2"/>
+    <rect x="625" y="440" width="20" height="80" class="navy" rx="2"/>
+    <rect x="655" y="410" width="20" height="110" class="gold" rx="2"/>
+    <rect x="685" y="450" width="20" height="70" class="teal" rx="2"/>
+    <!-- Pie/Line Accent -->
+    <path d="M 715,460 Q 730,420 755,440" fill="none" stroke="#C9A961" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="735" cy="480" r="15" fill="none" stroke="#3D8B8B" stroke-width="4"/>
+
+    <!-- Stack of Procurement Contract Files (Foreground Left) -->
+    <!-- File 1 (Bottom) -->
+    <polygon points="340,590 500,560 530,600 370,630" class="white"/>
+    <!-- File 2 (Middle) -->
+    <polygon points="350,575 510,545 540,585 380,615" class="light-gold"/>
+    <!-- File 3 (Top Contract with Gold Seal) -->
+    <polygon points="360,560 520,530 550,570 390,600" class="white"/>
+    <!-- Document Lines -->
+    <line x1="390" y1="570" x2="440" y2="560" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+    <line x1="395" y1="582" x2="470" y2="568" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="400" y1="594" x2="450" y2="584" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Official Gold Wax Seal on Contract -->
+    <circle cx="490" cy="550" r="14" class="gold"/>
+    <circle cx="490" cy="550" r="8" class="navy"/>
+
+    <!-- Blueprint / Tender Specification Roll -->
+    <ellipse cx="540" cy="545" rx="12" ry="8" class="gold"/>
+    <path d="M 540,537 L 620,520 L 620,536 L 540,553 Z" class="white"/>
+    <ellipse cx="620" cy="528" rx="8" ry="12" class="gold"/>
+    <path d="M 540,537 L 620,520 L 620,536 L 540,553 Z" fill="none" stroke="#1B2A4A" stroke-width="1.5"/>
+
+    <!-- Coffee Mug (Modern Office Touch) -->
+    <rect x="270" y="560" width="35" height="45" rx="4" class="teal"/>
+    <path d="M 305,570 C 320,570 320,595 305,595" fill="none" stroke="#3D8B8B" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="287" cy="560" rx="17.5" ry="6" class="white"/>
+  </g>
+
+  <!-- Conceptual Procurement Floating Icons (Vector Minimalist Overlay) -->
+  <g id="floating-concepts">
+    <!-- Verification Checkmark Shield -->
+    <g transform="translate(180, 240)">
+      <polygon points="30,0 60,10 60,40 C 60,60 30,75 30,75 C 30,75 0,60 0,40 L 0,10 Z" class="navy"/>
+      <polygon points="30,8 54,16 54,40 C 54,56 30,68 30,68 C 30,68 6,56 6,40 L 6,16 Z" class="teal"/>
+      <!-- Check mark -->
+      <polyline points="20,38 27,45 42,28" fill="none" stroke="#C9A961" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Tender / Analytics Pie Chart Icon -->
+    <g transform="translate(740, 180)">
+      <circle cx="35" cy="35" r="35" class="light-gold"/>
+      <path d="M 35,35 L 35,5 A 30,30 0 0,1 65,35 Z" class="gold"/>
+      <path d="M 35,35 L 65,35 A 30,30 0 1,1 35,5 Z" class="navy"/>
+    </g>
+
+    <!-- Briefcase / Public Sector Project Icon -->
+    <g transform="translate(790, 420)">
+      <rect x="0" y="15" width="60" height="40" rx="6" class="gold"/>
+      <path d="M 18,15 L 18,10 C 18,6 22,2 26,2 L 34,2 C 38,2 42,6 42,10 L 42,15" fill="none" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+      <rect x="24" y="28" width="12" height="10" rx="2" class="navy"/>
+    </g>
+  </g>
 </svg>

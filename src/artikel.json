@@ -6,392 +6,378 @@
   "tampilkanSubtitle": true,
   "suara": "id-ID-ArdiNeural",
   "cover": {
-    "judul": "PERBEDAAN PENYEDIA DAN PELAKU PENGADAAN",
-    "subjudul": "Sobat Pengadaan: Memahami Aturan, Memudahkan Pengadaan",
-    "promptIlustrasi": "A professional educator presenting procurement concepts in a modern bright office with clear infographic elements, 3D style, corporate look.",
-    "narasi": "Halo Sobat Pengadaan! Sering bingung membedakan antara Pelaku Usaha, Penyedia, dan Pelaku Pengadaan? Mari kita bedah tuntas aturannya agar tidak salah langkah!",
-    "durasiDetik": 11.9,
+    "judul": "PENTINGNYA PERENCANAAN PENGADAAN",
+    "subjudul": "Kunci Sukses Pengadaan Barang Jasa Pemerintah",
+    "promptIlustrasi": "A professional procurement officer working on documents in a modern bright office, cinematic lighting, 8k resolution, flat vector art style.",
+    "narasi": "Halo Sobat Pengadaan! Selamat datang di kanal kami. Memahami aturan kini makin mudah. Mari kita kupas tuntas rahasia perencanaan pengadaan yang sering diabaikan namun sangat menentukan.",
+    "durasiDetik": 12.9,
     "timings": [
       {
         "teks": "Halo Sobat Pengadaan!",
-        "mulai": 0,
-        "selesai": 2.28
+        "mulai": 0.0,
+        "selesai": 2.2
       },
       {
-        "teks": "Sering bingung membedakan antara Pelaku Usaha, Penyedia, dan Pelaku Pengadaan?",
-        "mulai": 2.28,
-        "selesai": 7.78
+        "teks": "Selamat datang di kanal kami.",
+        "mulai": 2.2,
+        "selesai": 4.4
       },
       {
-        "teks": "Mari kita bedah tuntas aturannya agar tidak salah langkah!",
-        "mulai": 7.78,
-        "selesai": 11.35
+        "teks": "Memahami aturan kini makin mudah.",
+        "mulai": 4.4,
+        "selesai": 6.6
+      },
+      {
+        "teks": "Mari kita kupas tuntas rahasia perencanaan pengadaan yang sering diabaikan namun sangat menentukan.",
+        "mulai": 6.6,
+        "selesai": 12.32
       }
-    ],
-    "gambar": "images/cover.svg"
+    ]
   },
   "scenes": [
     {
       "id": "scene-1",
-      "judul": "KENAPA HARUS PAHAM PERBEDAAN INI?",
-      "tataLetak": "jembatan",
+      "judul": "KENAPA PERENCANAAN SERING DIABAIKAN?",
+      "tataLetak": "baris",
       "tipeCerita": "masalah",
-      "promptIlustrasi": "A confused business owner looking at laptop screen with government procurement documents in a cozy workspace, cinematic lighting.",
+      "promptIlustrasi": "Confused project manager looking at messy documents and delayed schedules, corporate illustration style, clean lines.",
       "elemen": [
         {
-          "ikon": "orang_diskusi",
-          "label": "KEBINGUNGAN UMUM",
+          "ikon": "dokumen",
+          "label": "KERTAS KERJA",
           "detik": 0.1
         },
         {
-          "ikon": "dokumen",
-          "label": "DOKUMEN TENDER",
-          "detik": 6.8
+          "ikon": "timbangan",
+          "label": "EVALUASI GAGAL",
+          "detik": 2.8
         },
         {
           "ikon": "kaca_pembesar",
-          "label": "SALAH PAHAM",
-          "detik": 10.6
+          "label": "AKAR MASALAH",
+          "detik": 5.6
         }
       ],
       "poin": [
-        "UMKM sering bingung saat membuka LPSE dan membaca dokumen tender.",
-        "ASN baru sering tertukar antara peran internal dan eksternal.",
-        "Pemahaman yang keliru dapat menghambat koordinasi dan komunikasi."
+        "Spesifikasi teknis sering berubah di tengah proses tender berjalan",
+        "Jadwal pengadaan mundur dan paket tidak kunjung ditayangkan",
+        "Akar masalah berada di hulu yaitu tahap perencanaan pengadaan"
       ],
-      "narasi": "Sobat Pengadaan, bayangkan Anda pemilik UMKM atau ASN baru yang bingung dengan istilah di LPSE. Banyak yang mengira Penyedia dan Pelaku Pengadaan itu sama. Padahal, keduanya punya definisi dan peran yang sangat berbeda dalam PBJ.",
-      "durasiDetik": 16.8,
+      "narasi": "Seringkali masalah pengadaan bukan terjadi saat pemilihan atau kontrak, melainkan di hulu yaitu perencanaan yang dianggap sekadar formalitas pengisian RUP.",
+      "durasiDetik": 9.4,
       "timings": [
         {
-          "teks": "Sobat Pengadaan, bayangkan Anda pemilik UMKM atau ASN baru yang bingung dengan istilah di LPSE.",
-          "mulai": 0,
-          "selesai": 6.72
-        },
-        {
-          "teks": "Banyak yang mengira Penyedia dan Pelaku Pengadaan itu sama.",
-          "mulai": 6.72,
-          "selesai": 10.46
-        },
-        {
-          "teks": "Padahal, keduanya punya definisi dan peran yang sangat berbeda dalam PBJ.",
-          "mulai": 10.46,
-          "selesai": 16.3
+          "teks": "Seringkali masalah pengadaan bukan terjadi saat pemilihan atau kontrak, melainkan di hulu yaitu perencanaan yang dianggap sekadar formalitas pengisian RUP.",
+          "mulai": 0.0,
+          "selesai": 8.8
         }
       ],
-      "kutipan": "Banyak yang mengira Penyedia dan Pelaku Pengadaan itu sama, padahal definisinya berbeda.",
-      "gambar": "images/scene-1.svg"
+      "kutipan": "Perencanaan yang buruk di hulu berakibat fatal di hilir pengadaan."
     },
     {
       "id": "scene-2",
-      "judul": "DASAR HUKUM PENGADAAN",
-      "tataLetak": "peta_konsep",
+      "judul": "LANDASAN HUKUM PERENCANAAN",
+      "tataLetak": "checklist",
       "tipeCerita": "solusi",
-      "promptIlustrasi": "A stack of official government regulation books with a golden scale symbol on top, professional legal setting.",
+      "promptIlustrasi": "Stack of official legal documents with a scale symbol on top, professional vector graphic, solid background.",
       "elemen": [
         {
           "ikon": "perisai_aturan",
-          "label": "PERPRES TERBARU",
+          "label": "DASAR HUKUM",
           "detik": 0.1
         },
         {
           "ikon": "dokumen",
-          "label": "PASAL DELAPAN",
-          "detik": 7.5
+          "label": "PERPRES TERBARU",
+          "detik": 2.2
         },
         {
           "ikon": "timbangan",
-          "label": "LANDASAN HUKUM",
+          "label": "KEPATUHAN ATURAN",
           "detik": 5.6
         }
       ],
       "poin": [
-        "Diatur dalam Perpres No. 16 Tahun 2018 beserta perubahannya.",
-        "Perubahan terbaru melalui Perpres 12/2021 dan Perpres 46/2025.",
-        "Pasal 8 menegaskan Penyedia adalah bagian dari Pelaku Pengadaan."
+        "Perpres Nomor 16 Tahun 2018 beserta perubahannya hingga Perpres Nomor 46 Tahun 2025",
+        "Peraturan LKPP Nomor 11 Tahun 2021 sebagai pedoman utama perencanaan pengadaan",
+        "Ketentuan strategis alokasi 40 persen UMKM dan prioritas produk dalam negeri"
       ],
-      "narasi": "Landasan hukumnya jelas tertera dalam Perpres Nomor 16 Tahun 2018 beserta perubahannya, termasuk Perpres 46 Tahun 2025. Perlu dicatat, Penyedia adalah salah satu dari delapan Pelaku Pengadaan!",
-      "durasiDetik": 13.9,
+      "narasi": "Landasan hukum pengadaan terus disempurnakan. Berdasarkan Perpres terbaru dan Peraturan LKPP, perencanaan kini wajib mengakomodasi porsi UMKM serta produk dalam negeri.",
+      "durasiDetik": 9.8,
       "timings": [
         {
-          "teks": "Landasan hukumnya jelas tertera dalam Perpres Nomor 16 Tahun 2018 beserta perubahannya, termasuk Perpres 46 Tahun 2025.",
-          "mulai": 0,
-          "selesai": 8.74
+          "teks": "Landasan hukum pengadaan terus disempurnakan.",
+          "mulai": 0.0,
+          "selesai": 2.2
         },
         {
-          "teks": "Perlu dicatat, Penyedia adalah salah satu dari delapan Pelaku Pengadaan!",
-          "mulai": 8.74,
-          "selesai": 13.44
+          "teks": "Berdasarkan Perpres terbaru dan Peraturan LKPP, perencanaan kini wajib mengakomodasi porsi UMKM serta produk dalam negeri.",
+          "mulai": 2.2,
+          "selesai": 9.24
         }
       ],
-      "kutipan": "Penyedia adalah salah satu dari delapan Pelaku Pengadaan menurut Peraturan Presiden.",
-      "gambar": "images/scene-2.svg"
+      "kutipan": "Aturan terbaru memperkuat komitmen pada UMKM dan Produk Dalam Negeri."
     },
     {
       "id": "scene-3",
-      "judul": "MENGENAL SOSOK PENYEDIA",
-      "tataLetak": "baris",
-      "tipeCerita": "analogi",
-      "promptIlustrasi": "A handshake between a business person and government official over a signed contract document, bright office background.",
-      "elemen": [
-        {
-          "ikon": "kontrak",
-          "label": "IKATAN KONTRAK",
-          "detik": 0.1
-        },
-        {
-          "ikon": "koin",
-          "label": "PELAKU USAHA",
-          "detik": 2.2
-        },
-        {
-          "ikon": "orang_diskusi",
-          "label": "MITRA SWASTA",
-          "detik": 8.7
-        }
-      ],
-      "poin": [
-        "Merupakan pihak eksternal pemerintah dari sektor swasta atau UMKM.",
-        "Berstatus sebagai Pelaku Usaha perorangan maupun badan usaha.",
-        "Sah disebut Penyedia setelah menandatangani kontrak resmi."
-      ],
-      "narasi": "Apa itu Penyedia? Berdasarkan regulasi, Penyedia adalah Pelaku Usaha yang menyediakan barang atau jasa berdasarkan kontrak. Analoginya seperti pedagang pasar yang sudah meneken kontrak kerja sama dengan pembeli.",
-      "durasiDetik": 14.1,
-      "timings": [
-        {
-          "teks": "Apa itu Penyedia?",
-          "mulai": 0,
-          "selesai": 2.09
-        },
-        {
-          "teks": "Berdasarkan regulasi, Penyedia adalah Pelaku Usaha yang menyediakan barang atau jasa berdasarkan kontrak.",
-          "mulai": 2.09,
-          "selesai": 8.57
-        },
-        {
-          "teks": "Analoginya seperti pedagang pasar yang sudah meneken kontrak kerja sama dengan pembeli.",
-          "mulai": 8.57,
-          "selesai": 13.56
-        }
-      ],
-      "kutipan": "Penyedia adalah Pelaku Usaha yang menyediakan barang dan jasa berdasarkan kontrak.",
-      "gambar": "images/scene-3.svg"
-    },
-    {
-      "id": "scene-4",
-      "judul": "DELAPAN PIHAK PELAKU PENGADAAN",
-      "tataLetak": "siklus",
+      "judul": "6 RUANG LINGKUP PERENCANAAN",
+      "tataLetak": "peta_konsep",
       "tipeCerita": "solusi",
-      "promptIlustrasi": "A diverse team of government officials and business partners collaborating around a large table with blueprints.",
-      "elemen": [
-        {
-          "ikon": "palu_lelang",
-          "label": "PEJABAT PENGADAAN",
-          "detik": 0.1
-        },
-        {
-          "ikon": "dokumen",
-          "label": "TIM INTERNAL",
-          "detik": 3.2
-        },
-        {
-          "ikon": "orang_diskusi",
-          "label": "DELAPAN PIHAK",
-          "detik": 12.5
-        }
-      ],
-      "poin": [
-        "Terdiri dari PA, KPA, PPK, dan Pejabat Pengadaan.",
-        "Dilengkapi Pokja Pemilihan, Agen Pengadaan, dan Penyelenggara Swakelola.",
-        "Serta Penyedia sebagai pihak kedelapan dalam ekosistem."
-      ],
-      "narasi": "Pelaku Pengadaan mencakup delapan pihak. Tujuh pihak dari internal pemerintah seperti PA, KPA, PPK, hingga Pokja, dan satu pihak eksternal yaitu Penyedia. Semua punya peran krusial layaknya kru dalam pembuatan film.",
-      "durasiDetik": 16.9,
-      "timings": [
-        {
-          "teks": "Pelaku Pengadaan mencakup delapan pihak.",
-          "mulai": 0,
-          "selesai": 3.1
-        },
-        {
-          "teks": "Tujuh pihak dari internal pemerintah seperti PA, KPA, PPK, hingga Pokja, dan satu pihak eksternal yaitu Penyedia.",
-          "mulai": 3.1,
-          "selesai": 12.43
-        },
-        {
-          "teks": "Semua punya peran krusial layaknya kru dalam pembuatan film.",
-          "mulai": 12.43,
-          "selesai": 16.37
-        }
-      ],
-      "kutipan": "Pelaku Pengadaan mencakup pihak internal pemerintah hingga penyedia eksternal.",
-      "gambar": "images/scene-4.svg"
-    },
-    {
-      "id": "scene-5",
-      "judul": "PERBEDAAN USAHA, PENYEDIA, & PENGADAAN",
-      "tataLetak": "jembatan",
-      "tipeCerita": "analogi",
-      "promptIlustrasi": "Three overlapping circles showing Venn diagram of business actors, contractors, and procurement participants in 3D pastel style.",
+      "promptIlustrasi": "Mind map flowchart showing six connected business planning steps, minimalist vector art, corporate blue and orange colors.",
       "elemen": [
         {
           "ikon": "jalan_bercabang",
-          "label": "HIERARKI PERAN",
+          "label": "6 RUANG LINGKUP",
           "detik": 0.1
         },
         {
-          "ikon": "koin",
-          "label": "LINGKUP USAHA",
-          "detik": 2.2
+          "ikon": "orang_diskusi",
+          "label": "TIM PERENCANA",
+          "detik": 2.8
         },
         {
-          "ikon": "kontrak",
-          "label": "STATUS KONTRAK",
-          "detik": 4.4
+          "ikon": "koin",
+          "label": "ANGGARAN TEPAT",
+          "detik": 5.6
         }
       ],
       "poin": [
-        "Pelaku Usaha adalah cakupan terluas dari seluruh pelaku ekonomi.",
-        "Penyedia adalah Pelaku Usaha yang sukses meraih kontrak pemerintah.",
-        "Pelaku Pengadaan adalah ekosistem gabungan internal dan penyedia."
+        "Identifikasi kebutuhan dan penetapan jenis barang atau jasa yang tepat",
+        "Penetapan cara pengadaan antara swakelola atau melalui penyedia",
+        "Pemaketan, konsolidasi, waktu pemanfaatan, dan penyusunan anggaran"
       ],
-      "narasi": "Mari bedah perbedaannya lewat hierarki. Semua pedagang adalah Pelaku Usaha. Yang menang kontrak jadi Penyedia. Dan Penyedia ini melebur menjadi bagian dari ekosistem Pelaku Pengadaan bersama pemerintah.",
-      "durasiDetik": 14.8,
+      "narasi": "Berdasarkan Perlem LKPP Nomor 11 Tahun 2021, terdapat enam ruang lingkup utama perencanaan mulai dari identifikasi kebutuhan hingga penyusunan anggaran yang matang.",
+      "durasiDetik": 10.3,
       "timings": [
         {
-          "teks": "Mari bedah perbedaannya lewat hierarki.",
-          "mulai": 0,
-          "selesai": 3.12
-        },
-        {
-          "teks": "Semua pedagang adalah Pelaku Usaha.",
-          "mulai": 3.12,
-          "selesai": 6.05
-        },
-        {
-          "teks": "Yang menang kontrak jadi Penyedia.",
-          "mulai": 6.05,
-          "selesai": 8.78
-        },
-        {
-          "teks": "Dan Penyedia ini melebur menjadi bagian dari ekosistem Pelaku Pengadaan bersama pemerintah.",
-          "mulai": 8.78,
-          "selesai": 14.26
+          "teks": "Berdasarkan Perlem LKPP Nomor 11 Tahun 2021, terdapat enam ruang lingkup utama perencanaan mulai dari identifikasi kebutuhan hingga penyusunan anggaran yang matang.",
+          "mulai": 0.0,
+          "selesai": 9.68
         }
       ],
-      "kutipan": "Pelaku Usaha bisa jadi Penyedia, dan Penyedia adalah bagian dari Pelaku Pengadaan.",
-      "gambar": "images/scene-5.svg"
+      "kutipan": "Enam langkah sistematis merancang pengadaan yang efisien dan efektif."
     },
     {
-      "id": "scene-6",
-      "judul": "INOVASI BARU: PENYEDIA KATALOG",
-      "tataLetak": "checklist",
+      "id": "scene-4",
+      "judul": "PERAN STRATEGIS PA DAN PPK",
+      "tataLetak": "baris",
       "tipeCerita": "solusi",
-      "promptIlustrasi": "A digital tablet showing an e-catalogue interface with various government products, modern tech vector style.",
+      "promptIlustrasi": "Two professionals collaborating and reviewing charts together in an office, modern flat vector illustration.",
+      "elemen": [
+        {
+          "ikon": "orang_diskusi",
+          "label": "PA DAN PPK",
+          "detik": 0.1
+        },
+        {
+          "ikon": "kontrak",
+          "label": "DOKUMEN RKA",
+          "detik": 2.8
+        },
+        {
+          "ikon": "palu_lelang",
+          "label": "PENETAPAN RUP",
+          "detik": 5.6
+        }
+      ],
+      "poin": [
+        "PA menetapkan perencanaan pengadaan, konsolidasi, serta mengumumkan RUP",
+        "PPK menyusun perencanaan teknis sesuai kebutuhan K-L-PD dalam dokumen RKA",
+        "Koordinasi yang kuat mencegah kesalahan fatal di kemudian hari"
+      ],
+      "narasi": "Pelaku utama perencanaan adalah Pengguna Anggaran yang menetapkan RUP dan Pejabat Pembuat Komitmen yang menyusun rincian kebutuhan teknis secara akurat.",
+      "durasiDetik": 9.4,
+      "timings": [
+        {
+          "teks": "Pelaku utama perencanaan adalah Pengguna Anggaran yang menetapkan RUP dan Pejabat Pembuat Komitmen yang menyusun rincian kebutuhan teknis secara akurat.",
+          "mulai": 0.0,
+          "selesai": 8.8
+        }
+      ],
+      "kutipan": "Kolaborasi Pengguna Anggaran dan PPK adalah kunci kelancaran."
+    },
+    {
+      "id": "scene-5",
+      "judul": "TRANSPARANSI MELALUI RUP",
+      "tataLetak": "alur",
+      "tipeCerita": "solusi",
+      "promptIlustrasi": "Digital dashboard screen showing transparency charts and project schedules, vector art style, clean design.",
       "elemen": [
         {
           "ikon": "dokumen",
-          "label": "E-KATALOG BARU",
+          "label": "DOKUMEN RUP",
           "detik": 0.1
         },
         {
           "ikon": "kaca_pembesar",
-          "label": "TAMPIL PRODUK",
-          "detik": 4.4
+          "label": "APLIKASI SIRUP",
+          "detik": 4.8
         },
         {
           "ikon": "koin",
-          "label": "PESANAN DIGITAL",
+          "label": "TRANSPARANSI",
           "detik": 5.6
         }
       ],
       "poin": [
-        "Diatur dalam Perlem LKPP Nomor 2 Tahun 2026.",
-        "Menayangkan produk di e-Katalog tanpa harus langsung punya kontrak fisik.",
-        "Kontrak terbentuk otomatis saat terjadi transaksi e-purchasing."
+        "Memuat nama paket, jenis, metode, jadwal, anggaran, dan lokasi kegiatan",
+        "Disusun oleh PPK bersamaan dengan RKA dan diumumkan melalui aplikasi SIRUP",
+        "Memberikan kepastian informasi bagi penyedia dan pelaku UMKM"
       ],
-      "narasi": "Perlem LKPP Nomor 2 Tahun 2026 mengenalkan istilah Penyedia Katalog. Mereka adalah Pelaku Usaha yang menayangkan produk di Katalog Elektronik dan baru bertransformasi menjadi Penyedia saat ada pesanan e-purchasing.",
-      "durasiDetik": 13.4,
+      "narasi": "Semua rencana pengadaan wajib dituangkan dalam RUP dan diumumkan lewat SIRUP. Ini memastikan transparansi serta memberi kesempatan pelaku usaha memantau paket lebih awal.",
+      "durasiDetik": 10.7,
       "timings": [
         {
-          "teks": "Perlem LKPP Nomor 2 Tahun 2026 mengenalkan istilah Penyedia Katalog.",
-          "mulai": 0,
-          "selesai": 5.21
+          "teks": "Semua rencana pengadaan wajib dituangkan dalam RUP dan diumumkan lewat SIRUP.",
+          "mulai": 0.0,
+          "selesai": 4.84
         },
         {
-          "teks": "Mereka adalah Pelaku Usaha yang menayangkan produk di Katalog Elektronik dan baru bertransformasi menjadi Penyedia saat ada pesanan e-purchasing.",
-          "mulai": 5.21,
-          "selesai": 12.89
+          "teks": "Ini memastikan transparansi serta memberi kesempatan pelaku usaha memantau paket lebih awal.",
+          "mulai": 4.84,
+          "selesai": 10.12
         }
       ],
-      "kutipan": "Penyedia Katalog adalah Pelaku Usaha yang menayangkan produk di Katalog Elektronik.",
-      "gambar": "images/scene-6.svg"
+      "kutipan": "Rencana Umum Pengadaan adalah jendela transparansi bagi publik dan penyedia."
     },
     {
-      "id": "scene-7",
-      "judul": "MITRA BUKAN LAWAN DALAM PENGADAAN",
-      "tataLetak": "baris",
-      "tipeCerita": "kesimpulan",
-      "promptIlustrasi": "Government officials and business owners shaking hands happily in front of a modern government building, sunny day.",
+      "id": "scene-6",
+      "judul": "FOKUS UMKM & PRODUK DALAM NEGERI",
+      "tataLetak": "checklist",
+      "tipeCerita": "kutipan",
+      "promptIlustrasi": "A shopping cart icon filled with local Indonesian products and small business symbols, bright vector graphic.",
       "elemen": [
         {
           "ikon": "perisai_aturan",
-          "label": "MITRA STRATEGIS",
+          "label": "ALOKASI 40% UMKM",
+          "detik": 0.1
+        },
+        {
+          "ikon": "timbangan",
+          "label": "PRIORITAS TKDN",
+          "detik": 2.8
+        },
+        {
+          "ikon": "koin",
+          "label": "PRODUK LOKAL",
+          "detik": 5.6
+        }
+      ],
+      "poin": [
+        "K-L-PD wajib mengalokasikan minimal 40 persen belanja untuk UMKM dan koperasi",
+        "Prioritas belanja diarahkan pada produk dengan nilai TKDN dan BMP yang tinggi",
+        "Menghindari spesifikasi teknis yang mengarah pada produk impor"
+      ],
+      "narasi": "Perpres Nomor 46 Tahun 2025 mewajibkan alokasi 40 persen anggaran untuk UMKM serta mengutamakan produk dalam negeri dengan TKDN minimal 25 persen.",
+      "durasiDetik": 10.3,
+      "timings": [
+        {
+          "teks": "Perpres Nomor 46 Tahun 2025 mewajibkan alokasi 40 persen anggaran untuk UMKM serta mengutamakan produk dalam negeri dengan TKDN minimal 25 persen.",
+          "mulai": 0.0,
+          "selesai": 9.68
+        }
+      ],
+      "kutipan": "Wajib alokasi 40 persen anggaran untuk UMKM dan utamakan produk ber-TKDN."
+    },
+    {
+      "id": "scene-7",
+      "judul": "HINDARI KESALAHAN UMUM",
+      "tataLetak": "baris",
+      "tipeCerita": "masalah",
+      "promptIlustrasi": "Warning sign icon with a checklist and cross marks, modern professional vector style, simple background.",
+      "elemen": [
+        {
+          "ikon": "palu_lelang",
+          "label": "LARANGAN PECAH",
+          "detik": 0.1
+        },
+        {
+          "ikon": "kaca_pembesar",
+          "label": "CEK ANGGARAN",
+          "detik": 2.8
+        },
+        {
+          "ikon": "perisai_aturan",
+          "label": "PATUHI ATURAN",
+          "detik": 5.6
+        }
+      ],
+      "poin": [
+        "Jangan menganggap perencanaan sekadar formalitas pengisian data",
+        "Dilarang memecah paket pengadaan sembarangan untuk menghindari tender",
+        "Pastikan anggaran sudah tersedia sebelum memulai proses pengadaan"
+      ],
+      "narasi": "Jangan ulangi kesalahan umum seperti mengubah spesifikasi mendadak, memecah paket demi menghindari tender, atau mengabaikan ketersediaan anggaran di awal.",
+      "durasiDetik": 9.0,
+      "timings": [
+        {
+          "teks": "Jangan ulangi kesalahan umum seperti mengubah spesifikasi mendadak, memecah paket demi menghindari tender, atau mengabaikan ketersediaan anggaran di awal.",
+          "mulai": 0.0,
+          "selesai": 8.36
+        }
+      ],
+      "kutipan": "Investasikan waktu di hulu agar proses di hilir berjalan mulus."
+    },
+    {
+      "id": "scene-8",
+      "judul": "KESIMPULAN & AKSI NYATA",
+      "tataLetak": "siklus",
+      "tipeCerita": "kesimpulan",
+      "promptIlustrasi": "Successful business team celebrating achievement with upward trending growth charts, vibrant vector art illustration.",
+      "elemen": [
+        {
+          "ikon": "dokumen",
+          "label": "FONDASI KOKOH",
           "detik": 0.1
         },
         {
           "ikon": "orang_diskusi",
-          "label": "KOLABORASI SEHAT",
-          "detik": 3.5
+          "label": "AKSI BERSAMA",
+          "detik": 2.6
         },
         {
-          "ikon": "timbangan",
-          "label": "PENGADAAN BERSIH",
+          "ikon": "perisai_aturan",
+          "label": "SUKSES PENGADAAN",
           "detik": 5.6
         }
       ],
       "poin": [
-        "ASN harus melihat Penyedia sebagai mitra kerja, bukan pihak lawan.",
-        "Pelaku usaha wajib memahami hak dan kewajiban dalam kontrak.",
-        "Kolaborasi yang tepat menciptakan pengadaan yang transparan dan akuntabel."
+        "Lakukan identifikasi kebutuhan tepat waktu berdasarkan Renja instansi",
+        "Manfaatkan SIRUP dan patuhi aturan TKDN serta porsi UMKM",
+        "Sobat Pengadaan siap memahami aturan dan memudahkan pengadaan"
       ],
-      "narasi": "Kesimpulannya, perlakukan Penyedia sebagai mitra strategis, bukan lawan. Dengan memahami posisi Pelaku Usaha, Penyedia, dan Pelaku Pengadaan, proses PBJ akan berjalan lancar, transparan, dan akuntabel.",
-      "durasiDetik": 16.3,
+      "narasi": "Kesimpulannya, perencanaan adalah fondasi utama pengadaan. Mari terapkan enam ruang lingkup dengan benar demi pengadaan yang transparan, akuntabel, dan tepat sasaran.",
+      "durasiDetik": 9.8,
       "timings": [
         {
-          "teks": "Kesimpulannya, perlakukan Penyedia sebagai mitra strategis, bukan lawan.",
-          "mulai": 0,
-          "selesai": 5.42
+          "teks": "Kesimpulannya, perencanaan adalah fondasi utama pengadaan.",
+          "mulai": 0.0,
+          "selesai": 2.64
         },
         {
-          "teks": "Dengan memahami posisi Pelaku Usaha, Penyedia, dan Pelaku Pengadaan, proses PBJ akan berjalan lancar, transparan, dan akuntabel.",
-          "mulai": 5.42,
-          "selesai": 15.79
+          "teks": "Mari terapkan enam ruang lingkup dengan benar demi pengadaan yang transparan, akuntabel, dan tepat sasaran.",
+          "mulai": 2.64,
+          "selesai": 9.24
         }
       ],
-      "kutipan": "Penyedia bukan sekadar rekan bisnis, melainkan mitra strategis pemerintah.",
-      "gambar": "images/scene-7.svg"
+      "kutipan": "Perencanaan yang matang adalah fondasi suksesnya pengadaan pemerintah."
     }
   ],
   "outro": {
-    "judul": "PAHAMI ATURANNYA, MUDAHKAN PENGADAANNYA",
-    "pesan": "Jangan lupa like, bagikan video ini ke rekan ASN dan pelaku usaha, serta subscribe kanal Sobat Pengadaan!",
-    "narasi": "Terima kasih telah menyimak Sobat Pengadaan! Sampai jumpa di video edukasi berikutnya. Tetap semangat memahami aturan dan memudahkan pengadaan!",
-    "durasiDetik": 10.4,
+    "judul": "MARI TERAPKAN PERENCANAAN TERBAIK",
+    "pesan": "Simpan video ini dan bagikan kepada rekan sesama pengelola pengadaan atau pelaku UMKM.",
+    "narasi": "Terima kasih telah menyimak Sobat Pengadaan. Jangan lupa like, bagikan video ini, dan terus ikuti kanal kami agar Anda selalu selangkah lebih maju dalam memahami aturan pengadaan.",
+    "durasiDetik": 12.5,
     "timings": [
       {
-        "teks": "Terima kasih telah menyimak Sobat Pengadaan!",
-        "mulai": 0,
-        "selesai": 3.02
+        "teks": "Terima kasih telah menyimak Sobat Pengadaan.",
+        "mulai": 0.0,
+        "selesai": 2.64
       },
       {
-        "teks": "Sampai jumpa di video edukasi berikutnya.",
-        "mulai": 3.02,
-        "selesai": 6.22
-      },
-      {
-        "teks": "Tetap semangat memahami aturan dan memudahkan pengadaan!",
-        "mulai": 6.22,
-        "selesai": 9.94
+        "teks": "Jangan lupa like, bagikan video ini, dan terus ikuti kanal kami agar Anda selalu selangkah lebih maju dalam memahami aturan pengadaan.",
+        "mulai": 2.64,
+        "selesai": 11.88
       }
     ]
   }
