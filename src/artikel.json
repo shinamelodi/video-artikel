@@ -6,378 +6,467 @@
   "tampilkanSubtitle": true,
   "suara": "id-ID-ArdiNeural",
   "cover": {
-    "judul": "PENTINGNYA PERENCANAAN PENGADAAN",
-    "subjudul": "Kunci Sukses Pengadaan Barang Jasa Pemerintah",
-    "promptIlustrasi": "A professional procurement officer working on documents in a modern bright office, cinematic lighting, 8k resolution, flat vector art style.",
-    "narasi": "Halo Sobat Pengadaan! Selamat datang di kanal kami. Memahami aturan kini makin mudah. Mari kita kupas tuntas rahasia perencanaan pengadaan yang sering diabaikan namun sangat menentukan.",
-    "durasiDetik": 12.9,
+    "judul": "SENI PERENCANAAN PENGADAAN",
+    "subjudul": "Kunci Sukses Pengadaan Barang Jasa Pemerintah Tanpa Drama Penundaan",
+    "promptIlustrasi": "A professional Indonesian procurement officer analyzing blueprints and charts in a modern bright office, cinematic lighting, 8k resolution, photorealistic",
+    "narasi": "Halo Sobat Pengadaan! Pernah nggak sih, paket pengadaan di instansi kamu mendadak tertunda atau spesifikasinya berubah di tengah jalan? Nah, jangan-jangan masalahnya ada di hulu! Hari ini kita bakal kupas tuntas rahasia perencanaan pengadaan yang solid, mulai dari dasar aturan terbaru hingga tips lolos audit. Yuk, tonton sampai habis!",
+    "durasiDetik": 23.1,
     "timings": [
       {
         "teks": "Halo Sobat Pengadaan!",
         "mulai": 0.0,
-        "selesai": 2.2
+        "selesai": 2.0
       },
       {
-        "teks": "Selamat datang di kanal kami.",
-        "mulai": 2.2,
-        "selesai": 4.4
+        "teks": "Pernah nggak sih, paket pengadaan di instansi kamu mendadak tertunda atau spesifikasinya berubah di tengah jalan?",
+        "mulai": 2.0,
+        "selesai": 9.04
       },
       {
-        "teks": "Memahami aturan kini makin mudah.",
-        "mulai": 4.4,
-        "selesai": 6.6
+        "teks": "Nah, jangan-jangan masalahnya ada di hulu!",
+        "mulai": 9.04,
+        "selesai": 11.68
       },
       {
-        "teks": "Mari kita kupas tuntas rahasia perencanaan pengadaan yang sering diabaikan namun sangat menentukan.",
-        "mulai": 6.6,
-        "selesai": 12.32
+        "teks": "Hari ini kita bakal kupas tuntas rahasia perencanaan pengadaan yang solid, mulai dari dasar aturan terbaru hingga tips lolos audit.",
+        "mulai": 11.68,
+        "selesai": 20.48
+      },
+      {
+        "teks": "Yuk, tonton sampai habis!",
+        "mulai": 20.48,
+        "selesai": 22.48
       }
-    ]
+    ],
+    "gambar": "images/cover.svg"
   },
   "scenes": [
     {
       "id": "scene-1",
       "judul": "KENAPA PERENCANAAN SERING DIABAIKAN?",
-      "tataLetak": "baris",
-      "tipeCerita": "masalah",
-      "promptIlustrasi": "Confused project manager looking at messy documents and delayed schedules, corporate illustration style, clean lines.",
+      "tataLetak": "alur",
+      "tipeCerita": "urgensi",
+      "promptIlustrasi": "A stressed office worker looking at a delayed schedule chart on a computer monitor, office interior, soft warm lighting",
       "elemen": [
         {
-          "ikon": "dokumen",
-          "label": "KERTAS KERJA",
+          "ikon": "kaca_pembesar",
+          "label": "IDENTIFIKASI MASALAH",
           "detik": 0.1
         },
         {
-          "ikon": "timbangan",
-          "label": "EVALUASI GAGAL",
-          "detik": 2.8
+          "ikon": "dokumen",
+          "label": "SPESIFIKASI BERUBAH",
+          "detik": 5.7
         },
         {
-          "ikon": "kaca_pembesar",
-          "label": "AKAR MASALAH",
-          "detik": 5.6
+          "ikon": "timbangan",
+          "label": "AUDIT & SANKSI",
+          "detik": 11.4
         }
       ],
       "poin": [
-        "Spesifikasi teknis sering berubah di tengah proses tender berjalan",
-        "Jadwal pengadaan mundur dan paket tidak kunjung ditayangkan",
-        "Akar masalah berada di hulu yaitu tahap perencanaan pengadaan"
+        "Spesifikasi mendadak berubah di tengah proses pengadaan",
+        "Jadwal tender mundur dan paket terpaksa diulang",
+        "Anggaran tidak tersedia atau pemecahan paket tidak sah"
       ],
-      "narasi": "Seringkali masalah pengadaan bukan terjadi saat pemilihan atau kontrak, melainkan di hulu yaitu perencanaan yang dianggap sekadar formalitas pengisian RUP.",
-      "durasiDetik": 9.4,
+      "narasi": "Pernah bingung nggak sih, kenapa banyak paket pengadaan yang macet di tengah jalan? Bayangkan, dokumen sudah siap, tapi spesifikasi teknis terpaksa diubah karena nggak sesuai kebutuhan. Padahal, akar masalahnya bukan di pemilihan atau kontrak, tapi ada di hulu, yaitu perencanaan pengadaan yang dianggap sebelah mata!",
+      "durasiDetik": 20.4,
       "timings": [
         {
-          "teks": "Seringkali masalah pengadaan bukan terjadi saat pemilihan atau kontrak, melainkan di hulu yaitu perencanaan yang dianggap sekadar formalitas pengisian RUP.",
+          "teks": "Pernah bingung nggak sih, kenapa banyak paket pengadaan yang macet di tengah jalan?",
           "mulai": 0.0,
-          "selesai": 8.8
+          "selesai": 5.72
+        },
+        {
+          "teks": "Bayangkan, dokumen sudah siap, tapi spesifikasi teknis terpaksa diubah karena nggak sesuai kebutuhan.",
+          "mulai": 5.72,
+          "selesai": 11.44
+        },
+        {
+          "teks": "Padahal, akar masalahnya bukan di pemilihan atau kontrak, tapi ada di hulu, yaitu perencanaan pengadaan yang dianggap sebelah mata!",
+          "mulai": 11.44,
+          "selesai": 19.8
         }
       ],
-      "kutipan": "Perencanaan yang buruk di hulu berakibat fatal di hilir pengadaan."
+      "kutipan": "Perencanaan yang buruk di hulu berakibat fatal pada kekacauan tender di hilir.",
+      "gambar": "images/scene-1.svg"
     },
     {
       "id": "scene-2",
-      "judul": "LANDASAN HUKUM PERENCANAAN",
-      "tataLetak": "checklist",
-      "tipeCerita": "solusi",
-      "promptIlustrasi": "Stack of official legal documents with a scale symbol on top, professional vector graphic, solid background.",
+      "judul": "LANDASAN HUKUM & ATURAN TERBARU",
+      "tataLetak": "peta_konsep",
+      "tipeCerita": "definisi",
+      "promptIlustrasi": "A stack of official legal documents and Indonesian law books with a gavel on a wooden desk",
       "elemen": [
         {
           "ikon": "perisai_aturan",
-          "label": "DASAR HUKUM",
+          "label": "PERPRES TERBARU",
           "detik": 0.1
         },
         {
           "ikon": "dokumen",
-          "label": "PERPRES TERBARU",
-          "detik": 2.2
-        },
-        {
-          "ikon": "timbangan",
-          "label": "KEPATUHAN ATURAN",
-          "detik": 5.6
-        }
-      ],
-      "poin": [
-        "Perpres Nomor 16 Tahun 2018 beserta perubahannya hingga Perpres Nomor 46 Tahun 2025",
-        "Peraturan LKPP Nomor 11 Tahun 2021 sebagai pedoman utama perencanaan pengadaan",
-        "Ketentuan strategis alokasi 40 persen UMKM dan prioritas produk dalam negeri"
-      ],
-      "narasi": "Landasan hukum pengadaan terus disempurnakan. Berdasarkan Perpres terbaru dan Peraturan LKPP, perencanaan kini wajib mengakomodasi porsi UMKM serta produk dalam negeri.",
-      "durasiDetik": 9.8,
-      "timings": [
-        {
-          "teks": "Landasan hukum pengadaan terus disempurnakan.",
-          "mulai": 0.0,
-          "selesai": 2.2
-        },
-        {
-          "teks": "Berdasarkan Perpres terbaru dan Peraturan LKPP, perencanaan kini wajib mengakomodasi porsi UMKM serta produk dalam negeri.",
-          "mulai": 2.2,
-          "selesai": 9.24
-        }
-      ],
-      "kutipan": "Aturan terbaru memperkuat komitmen pada UMKM dan Produk Dalam Negeri."
-    },
-    {
-      "id": "scene-3",
-      "judul": "6 RUANG LINGKUP PERENCANAAN",
-      "tataLetak": "peta_konsep",
-      "tipeCerita": "solusi",
-      "promptIlustrasi": "Mind map flowchart showing six connected business planning steps, minimalist vector art, corporate blue and orange colors.",
-      "elemen": [
-        {
-          "ikon": "jalan_bercabang",
-          "label": "6 RUANG LINGKUP",
-          "detik": 0.1
-        },
-        {
-          "ikon": "orang_diskusi",
-          "label": "TIM PERENCANA",
-          "detik": 2.8
+          "label": "PERLEM L-K-P-P",
+          "detik": 4.0
         },
         {
           "ikon": "koin",
-          "label": "ANGGARAN TEPAT",
-          "detik": 5.6
+          "label": "REGULASI ANGGARAN",
+          "detik": 15.8
         }
       ],
       "poin": [
-        "Identifikasi kebutuhan dan penetapan jenis barang atau jasa yang tepat",
-        "Penetapan cara pengadaan antara swakelola atau melalui penyedia",
-        "Pemaketan, konsolidasi, waktu pemanfaatan, dan penyusunan anggaran"
+        "Perpres Nomor 16 Tahun 2018 beserta perubahannya di Perpres Nomor 12 Tahun 2021",
+        "Pembaruan strategis melalui Perpres Nomor 46 Tahun 2025",
+        "Pedoman teknis utama diatur dalam Peraturan L-K-P-P Nomor 11 Tahun 2021"
       ],
-      "narasi": "Berdasarkan Perlem LKPP Nomor 11 Tahun 2021, terdapat enam ruang lingkup utama perencanaan mulai dari identifikasi kebutuhan hingga penyusunan anggaran yang matang.",
-      "durasiDetik": 10.3,
+      "narasi": "Tapi tunggu dulu, kita nggak boleh jalan tanpa kompas! Berdasarkan Perpres Nomor 16 Tahun 2018 yang disempurnakan dengan Perpres Nomor 46 Tahun 2025, serta pedoman teknis Perlem L-K-P-P Nomor 11 Tahun 2021, perencanaan kini makin diperketat. Ada aturan wajib soal kuota U-M-K-M dan produk dalam negeri lho!",
+      "durasiDetik": 21.3,
       "timings": [
         {
-          "teks": "Berdasarkan Perlem LKPP Nomor 11 Tahun 2021, terdapat enam ruang lingkup utama perencanaan mulai dari identifikasi kebutuhan hingga penyusunan anggaran yang matang.",
+          "teks": "Tapi tunggu dulu, kita nggak boleh jalan tanpa kompas!",
           "mulai": 0.0,
-          "selesai": 9.68
+          "selesai": 3.96
+        },
+        {
+          "teks": "Berdasarkan Perpres Nomor 16 Tahun 2018 yang disempurnakan dengan Perpres Nomor 46 Tahun 2025, serta pedoman teknis Perlem L-K-P-P Nomor 11 Tahun 2021, perencanaan kini makin diperketat.",
+          "mulai": 3.96,
+          "selesai": 15.84
+        },
+        {
+          "teks": "Ada aturan wajib soal kuota U-M-K-M dan produk dalam negeri lho!",
+          "mulai": 15.84,
+          "selesai": 20.68
         }
       ],
-      "kutipan": "Enam langkah sistematis merancang pengadaan yang efisien dan efektif."
+      "kutipan": "Peraturan Presiden Nomor 46 Tahun 2025 memperketat fokus pada UMKM dan PDN.",
+      "gambar": "images/scene-2.svg"
     },
     {
-      "id": "scene-4",
-      "judul": "PERAN STRATEGIS PA DAN PPK",
-      "tataLetak": "baris",
-      "tipeCerita": "solusi",
-      "promptIlustrasi": "Two professionals collaborating and reviewing charts together in an office, modern flat vector illustration.",
+      "id": "scene-3",
+      "judul": "6 RUANG LINGKUP UTAMA PERENCANAAN",
+      "tataLetak": "alur",
+      "tipeCerita": "alur_pbj",
+      "promptIlustrasi": "A flowchart diagram on a glass board showing six interconnected business steps, modern corporate office background",
       "elemen": [
         {
           "ikon": "orang_diskusi",
-          "label": "PA DAN PPK",
+          "label": "IDENTIFIKASI KEBUTUHAN",
           "detik": 0.1
         },
         {
-          "ikon": "kontrak",
-          "label": "DOKUMEN RKA",
-          "detik": 2.8
+          "ikon": "jalan_bercabang",
+          "label": "CARA PENGADAAN",
+          "detik": 4.4
         },
         {
-          "ikon": "palu_lelang",
-          "label": "PENETAPAN RUP",
-          "detik": 5.6
+          "ikon": "kontrak",
+          "label": "PEMAKETAN & ANGGARAN",
+          "detik": 8.8
         }
       ],
       "poin": [
-        "PA menetapkan perencanaan pengadaan, konsolidasi, serta mengumumkan RUP",
-        "PPK menyusun perencanaan teknis sesuai kebutuhan K-L-PD dalam dokumen RKA",
-        "Koordinasi yang kuat mencegah kesalahan fatal di kemudian hari"
+        "Identifikasi kebutuhan setahun sebelum pengadaan",
+        "Penetapan jenis barang jasa dan cara pengadaan",
+        "Pemaketan, konsolidasi, waktu pemanfaatan, dan anggaran"
       ],
-      "narasi": "Pelaku utama perencanaan adalah Pengguna Anggaran yang menetapkan RUP dan Pejabat Pembuat Komitmen yang menyusun rincian kebutuhan teknis secara akurat.",
-      "durasiDetik": 9.4,
+      "narasi": "Nah, apa aja sih isi ruang lingkup perencanaan pengadaan ini? Berdasarkan aturan, ada enam langkah penting yang harus diselesaikan P-P-K. Mulai dari identifikasi kebutuhan setahun sebelumnya, menentukan jenis dan cara pengadaan, pemaketan, sampai menyusun anggaran yang pas di R-K-A.",
+      "durasiDetik": 17.8,
       "timings": [
         {
-          "teks": "Pelaku utama perencanaan adalah Pengguna Anggaran yang menetapkan RUP dan Pejabat Pembuat Komitmen yang menyusun rincian kebutuhan teknis secara akurat.",
+          "teks": "Nah, apa aja sih isi ruang lingkup perencanaan pengadaan ini?",
           "mulai": 0.0,
+          "selesai": 4.4
+        },
+        {
+          "teks": "Berdasarkan aturan, ada enam langkah penting yang harus diselesaikan P-P-K.",
+          "mulai": 4.4,
           "selesai": 8.8
+        },
+        {
+          "teks": "Mulai dari identifikasi kebutuhan setahun sebelumnya, menentukan jenis dan cara pengadaan, pemaketan, sampai menyusun anggaran yang pas di R-K-A.",
+          "mulai": 8.8,
+          "selesai": 17.16
         }
       ],
-      "kutipan": "Kolaborasi Pengguna Anggaran dan PPK adalah kunci kelancaran."
+      "kutipan": "Enam pilar utama yang wajib dikuasai Pejabat Pembuat Komitmen sejak awal tahun.",
+      "gambar": "images/scene-3.svg"
+    },
+    {
+      "id": "scene-4",
+      "judul": "PERAN VITAL PA DAN PPK",
+      "tataLetak": "baris",
+      "tipeCerita": "perbandingan",
+      "promptIlustrasi": "Two professional colleagues shaking hands across a meeting desk, corporate environment, professional photography",
+      "elemen": [
+        {
+          "ikon": "orang_diskusi",
+          "label": "PERAN P-A",
+          "detik": 0.1
+        },
+        {
+          "ikon": "dokumen",
+          "label": "PERAN P-P-K",
+          "detik": 4.0
+        },
+        {
+          "ikon": "koin",
+          "label": "TANGGUNG JAWAB",
+          "detik": 8.8
+        }
+      ],
+      "poin": [
+        "P-A menetapkan perencanaan, mengesahkan, dan mengumumkan R-U-P",
+        "P-P-K menyusun dokumen perencanaan dan mengusulkan tim teknis",
+        "Kolaborasi erat memastikan anggaran terserap tepat waktu"
+      ],
+      "narasi": "Penting dicatat nih, siapa saja aktor di balik layar? P-A atau Pengguna Anggaran bertugas menetapkan dokumen perencanaan dan mengumumkan R-U-P. Sedangkan P-P-K alias Pejabat Pembuat Komitmen adalah otak di balik penyusunan teknisnya. Kerja sama keduanya adalah penentu suksesnya instansi!",
+      "durasiDetik": 17.8,
+      "timings": [
+        {
+          "teks": "Penting dicatat nih, siapa saja aktor di balik layar?",
+          "mulai": 0.0,
+          "selesai": 3.96
+        },
+        {
+          "teks": "P-A atau Pengguna Anggaran bertugas menetapkan dokumen perencanaan dan mengumumkan R-U-P.",
+          "mulai": 3.96,
+          "selesai": 8.8
+        },
+        {
+          "teks": "Sedangkan P-P-K alias Pejabat Pembuat Komitmen adalah otak di balik penyusunan teknisnya.",
+          "mulai": 8.8,
+          "selesai": 14.08
+        },
+        {
+          "teks": "Kerja sama keduanya adalah penentu suksesnya instansi!",
+          "mulai": 14.08,
+          "selesai": 17.16
+        }
+      ],
+      "kutipan": "Pembagian tugas yang jelas antara Pengguna Anggaran dan Pejabat Pembuat Komitmen.",
+      "gambar": "images/scene-4.svg"
     },
     {
       "id": "scene-5",
-      "judul": "TRANSPARANSI MELALUI RUP",
-      "tataLetak": "alur",
-      "tipeCerita": "solusi",
-      "promptIlustrasi": "Digital dashboard screen showing transparency charts and project schedules, vector art style, clean design.",
+      "judul": "MEMAHAMI R-U-P DAN S-I-R-U-P",
+      "tataLetak": "checklist",
+      "tipeCerita": "definisi",
+      "promptIlustrasi": "A laptop screen displaying a modern government procurement dashboard website, clean desk setup",
       "elemen": [
         {
           "ikon": "dokumen",
-          "label": "DOKUMEN RUP",
+          "label": "DOKUMEN R-U-P",
           "detik": 0.1
         },
         {
           "ikon": "kaca_pembesar",
-          "label": "APLIKASI SIRUP",
-          "detik": 4.8
+          "label": "TRANSPARANSI S-I-R-U-P",
+          "detik": 5.3
         },
         {
-          "ikon": "koin",
-          "label": "TRANSPARANSI",
-          "detik": 5.6
+          "ikon": "orang_diskusi",
+          "label": "AKSES PENYEDIA",
+          "detik": 9.2
         }
       ],
       "poin": [
-        "Memuat nama paket, jenis, metode, jadwal, anggaran, dan lokasi kegiatan",
-        "Disusun oleh PPK bersamaan dengan RKA dan diumumkan melalui aplikasi SIRUP",
-        "Memberikan kepastian informasi bagi penyedia dan pelaku UMKM"
+        "Memuat nama paket, jenis, metode, jadwal, dan anggaran",
+        "Wajib diumumkan melalui aplikasi S-I-R-U-P",
+        "Memberikan kepastian bagi pelaku usaha untuk memantau paket"
       ],
-      "narasi": "Semua rencana pengadaan wajib dituangkan dalam RUP dan diumumkan lewat SIRUP. Ini memastikan transparansi serta memberi kesempatan pelaku usaha memantau paket lebih awal.",
-      "durasiDetik": 10.7,
+      "narasi": "Setelah perencanaan disusun, hasilnya dituangkan ke dalam R-U-P atau Rencana Umum Pengadaan. Dokumen ini wajib diumumkan lewat aplikasi S-I-R-U-P supaya transparan. Jadi, para penyedia barang dan jasa bisa intip jadwal paketnya dari jauh-jauh hari!",
+      "durasiDetik": 15.6,
       "timings": [
         {
-          "teks": "Semua rencana pengadaan wajib dituangkan dalam RUP dan diumumkan lewat SIRUP.",
+          "teks": "Setelah perencanaan disusun, hasilnya dituangkan ke dalam R-U-P atau Rencana Umum Pengadaan.",
           "mulai": 0.0,
-          "selesai": 4.84
+          "selesai": 5.28
         },
         {
-          "teks": "Ini memastikan transparansi serta memberi kesempatan pelaku usaha memantau paket lebih awal.",
-          "mulai": 4.84,
-          "selesai": 10.12
+          "teks": "Dokumen ini wajib diumumkan lewat aplikasi S-I-R-U-P supaya transparan.",
+          "mulai": 5.28,
+          "selesai": 9.24
+        },
+        {
+          "teks": "Jadi, para penyedia barang dan jasa bisa intip jadwal paketnya dari jauh-jauh hari!",
+          "mulai": 9.24,
+          "selesai": 14.96
         }
       ],
-      "kutipan": "Rencana Umum Pengadaan adalah jendela transparansi bagi publik dan penyedia."
+      "kutipan": "Rencana Umum Pengadaan adalah jendela transparansi bagi penyedia dan publik.",
+      "gambar": "images/scene-5.svg"
     },
     {
       "id": "scene-6",
-      "judul": "FOKUS UMKM & PRODUK DALAM NEGERI",
-      "tataLetak": "checklist",
-      "tipeCerita": "kutipan",
-      "promptIlustrasi": "A shopping cart icon filled with local Indonesian products and small business symbols, bright vector graphic.",
+      "judul": "STRATEGI PERPRES 46/2025: U-M-K-M & P-D-N",
+      "tataLetak": "jembatan",
+      "tipeCerita": "pencarian",
+      "promptIlustrasi": "Indonesian local artisan products displayed proudly with a national flag accent, bright natural lighting",
       "elemen": [
         {
-          "ikon": "perisai_aturan",
-          "label": "ALOKASI 40% UMKM",
+          "ikon": "koin",
+          "label": "ALOKASI U-M-K-M",
           "detik": 0.1
         },
         {
-          "ikon": "timbangan",
-          "label": "PRIORITAS TKDN",
-          "detik": 2.8
+          "ikon": "perisai_aturan",
+          "label": "STANDAR T-K-D-N",
+          "detik": 11.4
         },
         {
-          "ikon": "koin",
+          "ikon": "palu_lelang",
           "label": "PRODUK LOKAL",
           "detik": 5.6
         }
       ],
       "poin": [
-        "K-L-PD wajib mengalokasikan minimal 40 persen belanja untuk UMKM dan koperasi",
-        "Prioritas belanja diarahkan pada produk dengan nilai TKDN dan BMP yang tinggi",
-        "Menghindari spesifikasi teknis yang mengarah pada produk impor"
+        "Alokasi minimal 40 persen belanja untuk U-M-K-M dan koperasi",
+        "Prioritas utama untuk produk dengan T-K-D-N minimal 25 persen",
+        "Mencegah spesifikasi teknis yang mengarah ke produk impor"
       ],
-      "narasi": "Perpres Nomor 46 Tahun 2025 mewajibkan alokasi 40 persen anggaran untuk UMKM serta mengutamakan produk dalam negeri dengan TKDN minimal 25 persen.",
-      "durasiDetik": 10.3,
+      "narasi": "Tapi tunggu dulu, ada aturan yang wajib banget kamu perhatikan di Perpres versi enam belas tahun dua ribu delapan belas jo Perpres Nomor 46 Tahun 2025! Instansi wajib mengalokasikan empat puluh persen anggaran untuk U-M-K-M dan koperasi, serta mengutamakan produk dalam negeri dengan T-K-D-N yang tinggi.",
+      "durasiDetik": 20.8,
       "timings": [
         {
-          "teks": "Perpres Nomor 46 Tahun 2025 mewajibkan alokasi 40 persen anggaran untuk UMKM serta mengutamakan produk dalam negeri dengan TKDN minimal 25 persen.",
+          "teks": "Tapi tunggu dulu, ada aturan yang wajib banget kamu perhatikan di Perpres versi enam belas tahun dua ribu delapan belas jo Perpres Nomor 46 Tahun 2025!",
           "mulai": 0.0,
-          "selesai": 9.68
+          "selesai": 11.44
+        },
+        {
+          "teks": "Instansi wajib mengalokasikan empat puluh persen anggaran untuk U-M-K-M dan koperasi, serta mengutamakan produk dalam negeri dengan T-K-D-N yang tinggi.",
+          "mulai": 11.44,
+          "selesai": 20.24
         }
       ],
-      "kutipan": "Wajib alokasi 40 persen anggaran untuk UMKM dan utamakan produk ber-TKDN."
+      "kutipan": "Wajib alokasi 40 persen untuk U-M-K-M dan prioritas tinggi untuk produk dalam negeri.",
+      "gambar": "images/scene-6.svg"
     },
     {
       "id": "scene-7",
-      "judul": "HINDARI KESALAHAN UMUM",
-      "tataLetak": "baris",
-      "tipeCerita": "masalah",
-      "promptIlustrasi": "Warning sign icon with a checklist and cross marks, modern professional vector style, simple background.",
-      "elemen": [
-        {
-          "ikon": "palu_lelang",
-          "label": "LARANGAN PECAH",
-          "detik": 0.1
-        },
-        {
-          "ikon": "kaca_pembesar",
-          "label": "CEK ANGGARAN",
-          "detik": 2.8
-        },
-        {
-          "ikon": "perisai_aturan",
-          "label": "PATUHI ATURAN",
-          "detik": 5.6
-        }
-      ],
-      "poin": [
-        "Jangan menganggap perencanaan sekadar formalitas pengisian data",
-        "Dilarang memecah paket pengadaan sembarangan untuk menghindari tender",
-        "Pastikan anggaran sudah tersedia sebelum memulai proses pengadaan"
-      ],
-      "narasi": "Jangan ulangi kesalahan umum seperti mengubah spesifikasi mendadak, memecah paket demi menghindari tender, atau mengabaikan ketersediaan anggaran di awal.",
-      "durasiDetik": 9.0,
-      "timings": [
-        {
-          "teks": "Jangan ulangi kesalahan umum seperti mengubah spesifikasi mendadak, memecah paket demi menghindari tender, atau mengabaikan ketersediaan anggaran di awal.",
-          "mulai": 0.0,
-          "selesai": 8.36
-        }
-      ],
-      "kutipan": "Investasikan waktu di hulu agar proses di hilir berjalan mulus."
-    },
-    {
-      "id": "scene-8",
-      "judul": "KESIMPULAN & AKSI NYATA",
-      "tataLetak": "siklus",
-      "tipeCerita": "kesimpulan",
-      "promptIlustrasi": "Successful business team celebrating achievement with upward trending growth charts, vibrant vector art illustration.",
+      "judul": "CONTOH KASUS: RENCANA DINAS PENDIDIKAN",
+      "tataLetak": "alur",
+      "tipeCerita": "alur_pbj",
+      "promptIlustrasi": "A focused project manager drawing a timeline on a whiteboard during a team briefing",
       "elemen": [
         {
           "ikon": "dokumen",
-          "label": "FONDASI KOKOH",
+          "label": "TAHAP RENJA",
           "detik": 0.1
         },
         {
-          "ikon": "orang_diskusi",
-          "label": "AKSI BERSAMA",
-          "detik": 2.6
+          "ikon": "jalan_bercabang",
+          "label": "METODE PEMILIHAN",
+          "detik": 4.8
         },
         {
-          "ikon": "perisai_aturan",
-          "label": "SUKSES PENGADAAN",
-          "detik": 5.6
+          "ikon": "kontrak",
+          "label": "TAYANG S-I-R-U-P",
+          "detik": 10.1
         }
       ],
       "poin": [
-        "Lakukan identifikasi kebutuhan tepat waktu berdasarkan Renja instansi",
-        "Manfaatkan SIRUP dan patuhi aturan TKDN serta porsi UMKM",
-        "Sobat Pengadaan siap memahami aturan dan memudahkan pengadaan"
+        "Identifikasi kebutuhan komputer dan meubelair dari Renja",
+        "Menetapkan metode E-Purchasing dan pemilihan penyedia",
+        "Mereviu anggaran di R-K-A dan mengumumkan R-U-P"
       ],
-      "narasi": "Kesimpulannya, perencanaan adalah fondasi utama pengadaan. Mari terapkan enam ruang lingkup dengan benar demi pengadaan yang transparan, akuntabel, dan tepat sasaran.",
-      "durasiDetik": 9.8,
+      "narasi": "Biar nggak abstrak, mari kita ambil contoh nyata di Dinas Pendidikan. Mulai dari identifikasi lima puluh unit komputer lewat E-Purchasing sampai meubelair sekolah. Semua direncanakan matang, jenisnya ditentukan, anggarannya direviu, lalu diumumkan lewat S-I-R-U-P. Gampang kan kalau runtut?",
+      "durasiDetik": 17.6,
       "timings": [
         {
-          "teks": "Kesimpulannya, perencanaan adalah fondasi utama pengadaan.",
+          "teks": "Biar nggak abstrak, mari kita ambil contoh nyata di Dinas Pendidikan.",
           "mulai": 0.0,
-          "selesai": 2.64
+          "selesai": 4.84
         },
         {
-          "teks": "Mari terapkan enam ruang lingkup dengan benar demi pengadaan yang transparan, akuntabel, dan tepat sasaran.",
-          "mulai": 2.64,
-          "selesai": 9.24
+          "teks": "Mulai dari identifikasi lima puluh unit komputer lewat E-Purchasing sampai meubelair sekolah.",
+          "mulai": 4.84,
+          "selesai": 10.12
+        },
+        {
+          "teks": "Semua direncanakan matang, jenisnya ditentukan, anggarannya direviu, lalu diumumkan lewat S-I-R-U-P.",
+          "mulai": 10.12,
+          "selesai": 14.96
+        },
+        {
+          "teks": "Gampang kan kalau runtut?",
+          "mulai": 14.96,
+          "selesai": 16.96
         }
       ],
-      "kutipan": "Perencanaan yang matang adalah fondasi suksesnya pengadaan pemerintah."
+      "kutipan": "Simulasi praktis penyusunan paket pengadaan dari identifikasi hingga R-U-P.",
+      "gambar": "images/scene-7.svg"
+    },
+    {
+      "id": "scene-8",
+      "judul": "HINDARI KESALAHAN UMUM PERENCANAAN",
+      "tataLetak": "checklist",
+      "tipeCerita": "urgensi",
+      "promptIlustrasi": "A conceptual image of a balanced scale with a checklist document, professional minimalist studio shot",
+      "elemen": [
+        {
+          "ikon": "palu_lelang",
+          "label": "HINDARI PEMECAHAN",
+          "detik": 0.1
+        },
+        {
+          "ikon": "timbangan",
+          "label": "PATUH ATURAN",
+          "detik": 3.5
+        },
+        {
+          "ikon": "perisai_aturan",
+          "label": "BEBAS AUDIT",
+          "detik": 9.7
+        }
+      ],
+      "poin": [
+        "Jangan anggap perencanaan hanya formalitas mengisi R-U-P",
+        "Jangan memecah paket demi menghindari proses tender",
+        "Pastikan anggaran dan T-K-D-N sudah dikaji sebelum paket tayang"
+      ],
+      "narasi": "Ingat ya Sobat, jangan anggap perencanaan cuma formalitas! Jangan coba-coba memecah paket buat menghindari tender, atau mengubah spesifikasi seenaknya di tengah jalan. Investasikan waktu di hulu, supaya proses di hilir aman dari temuan audit!",
+      "durasiDetik": 15.6,
+      "timings": [
+        {
+          "teks": "Ingat ya Sobat, jangan anggap perencanaan cuma formalitas!",
+          "mulai": 0.0,
+          "selesai": 3.52
+        },
+        {
+          "teks": "Jangan coba-coba memecah paket buat menghindari tender, atau mengubah spesifikasi seenaknya di tengah jalan.",
+          "mulai": 3.52,
+          "selesai": 9.68
+        },
+        {
+          "teks": "Investasikan waktu di hulu, supaya proses di hilir aman dari temuan audit!",
+          "mulai": 9.68,
+          "selesai": 14.96
+        }
+      ],
+      "kutipan": "Jangan anggap remeh perencanaan agar terhindar dari temuan audit di kemudian hari.",
+      "gambar": "images/scene-8.svg"
     }
   ],
   "outro": {
-    "judul": "MARI TERAPKAN PERENCANAAN TERBAIK",
-    "pesan": "Simpan video ini dan bagikan kepada rekan sesama pengelola pengadaan atau pelaku UMKM.",
-    "narasi": "Terima kasih telah menyimak Sobat Pengadaan. Jangan lupa like, bagikan video ini, dan terus ikuti kanal kami agar Anda selalu selangkah lebih maju dalam memahami aturan pengadaan.",
-    "durasiDetik": 12.5,
+    "judul": "MARI PAHAMI ATURAN, MUDAHKAN PENGADAAN!",
+    "pesan": "Suka dengan video ini? Jangan lupa klik Like, simpan videonya, dan bagikan ke rekan-rekan pengadaan lainnya!",
+    "narasi": "Nah, itu dia bedah tuntas seputar perencanaan pengadaan barang jasa pemerintah. Ingat pesan kita: perencanaan yang buruk adalah awal dari kekacauan, tapi perencanaan yang matang adalah kunci kemudahan pengadaan. Sampai jumpa di episode Sobat Pengadaan berikutnya, salam pengadaan!",
+    "durasiDetik": 17.3,
     "timings": [
       {
-        "teks": "Terima kasih telah menyimak Sobat Pengadaan.",
+        "teks": "Nah, itu dia bedah tuntas seputar perencanaan pengadaan barang jasa pemerintah.",
         "mulai": 0.0,
-        "selesai": 2.64
+        "selesai": 4.84
       },
       {
-        "teks": "Jangan lupa like, bagikan video ini, dan terus ikuti kanal kami agar Anda selalu selangkah lebih maju dalam memahami aturan pengadaan.",
-        "mulai": 2.64,
-        "selesai": 11.88
+        "teks": "Ingat pesan kita: perencanaan yang buruk adalah awal dari kekacauan, tapi perencanaan yang matang adalah kunci kemudahan pengadaan.",
+        "mulai": 4.84,
+        "selesai": 12.76
+      },
+      {
+        "teks": "Sampai jumpa di episode Sobat Pengadaan berikutnya, salam pengadaan!",
+        "mulai": 12.76,
+        "selesai": 16.72
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "./public/audio/cover.mp3": {
-    "hash": "6379348da6f573c0b3baf5b79b4ba8da",
+    "hash": "287d88b626cab5e4cb35a769841a4c17",
     "timings": [
       {
         "teks": "Halo Sobat Pengadaan!",
@@ -8,174 +8,199 @@
         "selesai": 2.28
       },
       {
-        "teks": "Sering bingung membedakan antara Pelaku Usaha, Penyedia, dan Pelaku Pengadaan?",
+        "teks": "Pernah bingung nggak sih, kenapa paket pengadaan di instansi sering banget mundur atau bahkan gagal tender?",
         "mulai": 2.28,
-        "selesai": 7.78
+        "selesai": 8.06
       },
       {
-        "teks": "Mari kita bedah tuntas aturannya agar tidak salah langkah!",
-        "mulai": 7.78,
-        "selesai": 11.35
+        "teks": "Nah, usut punya usut, akarnya ada di hulu, yaitu perencanaan!",
+        "mulai": 8.06,
+        "selesai": 13.22
+      },
+      {
+        "teks": "Yuk, kita bedah tuntas bareng kanal Sobat Pengadaan!",
+        "mulai": 13.22,
+        "selesai": 17.14
       }
     ]
   },
   "./public/audio/scene-1.mp3": {
-    "hash": "328f93ee28d57041025456120cc5ab9c",
+    "hash": "8766b0957019711092627afaebb5e2e9",
     "timings": [
       {
-        "teks": "Sobat Pengadaan, bayangkan Anda pemilik UMKM atau ASN baru yang bingung dengan istilah di LPSE.",
+        "teks": "Bayangkan Anda seorang P-P-K di sebuah dinas, sibuk susun dokumen, tapi di tengah jalan spesifikasi harus diubah karena salah dari awal!",
         "mulai": 0,
-        "selesai": 6.72
+        "selesai": 7.85
       },
       {
-        "teks": "Banyak yang mengira Penyedia dan Pelaku Pengadaan itu sama.",
-        "mulai": 6.72,
-        "selesai": 10.46
+        "teks": "Apa sih akar masalahnya?",
+        "mulai": 7.85,
+        "selesai": 10.27
       },
       {
-        "teks": "Padahal, keduanya punya definisi dan peran yang sangat berbeda dalam PBJ.",
-        "mulai": 10.46,
-        "selesai": 16.3
+        "teks": "Seringkali bukan di pemilihan, tapi di perencanaan yang dianggap sekadar formalitas isi R-U-P.",
+        "mulai": 10.27,
+        "selesai": 16.22
+      },
+      {
+        "teks": "Padahal, kalau hulunya berantakan, hilir pasti kacau!",
+        "mulai": 16.22,
+        "selesai": 20.69
       }
     ]
   },
   "./public/audio/scene-2.mp3": {
-    "hash": "1eca2452814201eb8ad667591e9ca111",
+    "hash": "fd66e11f0d0853ecc039d95651beef56",
     "timings": [
       {
-        "teks": "Landasan hukumnya jelas tertera dalam Perpres Nomor 16 Tahun 2018 beserta perubahannya, termasuk Perpres 46 Tahun 2025.",
+        "teks": "Tapi tunggu dulu, apa sih landasan hukumnya?",
         "mulai": 0,
-        "selesai": 8.74
+        "selesai": 3.53
       },
       {
-        "teks": "Perlu dicatat, Penyedia adalah salah satu dari delapan Pelaku Pengadaan!",
-        "mulai": 8.74,
-        "selesai": 13.44
+        "teks": "Nah, selain Perpres induk, penting dicatat nih, ada Perpres Nomor 46 Tahun 2025 yang membawa perubahan strategis!",
+        "mulai": 3.53,
+        "selesai": 11.83
+      },
+      {
+        "teks": "Plus, pedoman utamanya diatur dalam Peraturan L-K-P-P Nomor 11 Tahun 2021.",
+        "mulai": 11.83,
+        "selesai": 17.95
+      },
+      {
+        "teks": "Jadi, aturan mainnya sudah sangat jelas, Sobat!",
+        "mulai": 17.95,
+        "selesai": 22.22
       }
     ]
   },
   "./public/audio/scene-3.mp3": {
-    "hash": "244f96668874583f0b511c21d8a4645f",
+    "hash": "610252136e9dd2c0255ceabb96ae1132",
     "timings": [
       {
-        "teks": "Apa itu Penyedia?",
+        "teks": "Nah, berdasarkan Perlem L-K-P-P nomor sebelas tahun dua ribu dua puluh satu, ada enam ruang lingkup perencanaan pengadaan!",
         "mulai": 0,
-        "selesai": 2.09
+        "selesai": 7.46
       },
       {
-        "teks": "Berdasarkan regulasi, Penyedia adalah Pelaku Usaha yang menyediakan barang atau jasa berdasarkan kontrak.",
-        "mulai": 2.09,
-        "selesai": 8.57
+        "teks": "Mulai dari identifikasi kebutuhan setahun sebelumnya, menetapkan jenis, cara, pemaketan, waktu pemanfaatan, sampai penyusunan anggaran.",
+        "mulai": 7.46,
+        "selesai": 17.23
       },
       {
-        "teks": "Analoginya seperti pedagang pasar yang sudah meneken kontrak kerja sama dengan pembeli.",
-        "mulai": 8.57,
-        "selesai": 13.56
+        "teks": "Semuanya harus klop!",
+        "mulai": 17.23,
+        "selesai": 19.42
       }
     ]
   },
   "./public/audio/scene-4.mp3": {
-    "hash": "cc0a759476c287369de1cf11eebae27e",
+    "hash": "73bcaef7a206cb5a5e22c9dd1af4fb96",
     "timings": [
       {
-        "teks": "Pelaku Pengadaan mencakup delapan pihak.",
+        "teks": "Siapa sih aktor di balik layar ini?",
         "mulai": 0,
-        "selesai": 3.1
+        "selesai": 2.78
       },
       {
-        "teks": "Tujuh pihak dari internal pemerintah seperti PA, KPA, PPK, hingga Pokja, dan satu pihak eksternal yaitu Penyedia.",
-        "mulai": 3.1,
-        "selesai": 12.43
+        "teks": "Ada P-A atau Pengguna Anggaran yang menetapkan dan mengumumkan R-U-P, serta P-P-K yang menyusun rencana teknisnya sesuai R-K-A.",
+        "mulai": 2.78,
+        "selesai": 10.3
       },
       {
-        "teks": "Semua punya peran krusial layaknya kru dalam pembuatan film.",
-        "mulai": 12.43,
-        "selesai": 16.37
+        "teks": "Kolaborasi keduanya adalah penentu utama kelancaran proses dari hulu ke hilir!",
+        "mulai": 10.3,
+        "selesai": 15
       }
     ]
   },
   "./public/audio/scene-5.mp3": {
-    "hash": "20bcae7df9a9ef0cfd8a68b0dc2c5ea4",
+    "hash": "c620265cc3fadbdf59c89b24f22beb5f",
     "timings": [
       {
-        "teks": "Mari bedah perbedaannya lewat hierarki.",
+        "teks": "Pernah dengar istilah S-I-R-U-P?",
         "mulai": 0,
-        "selesai": 3.12
+        "selesai": 2.78
       },
       {
-        "teks": "Semua pedagang adalah Pelaku Usaha.",
-        "mulai": 3.12,
-        "selesai": 6.05
+        "teks": "Betul sekali, R-U-P atau Rencana Umum Pengadaan adalah dokumen wajib yang memuat paket, jadwal, dan pagu anggaran.",
+        "mulai": 2.78,
+        "selesai": 10.63
       },
       {
-        "teks": "Yang menang kontrak jadi Penyedia.",
-        "mulai": 6.05,
-        "selesai": 8.78
-      },
-      {
-        "teks": "Dan Penyedia ini melebur menjadi bagian dari ekosistem Pelaku Pengadaan bersama pemerintah.",
-        "mulai": 8.78,
-        "selesai": 14.26
+        "teks": "Dokumen ini diumumkan agar transparan dan bisa dipantau langsung oleh masyarakat serta penyedia!",
+        "mulai": 10.63,
+        "selesai": 16.06
       }
     ]
   },
   "./public/audio/scene-6.mp3": {
-    "hash": "89475036c94ec1bca87d423d4378d419",
+    "hash": "992dd404497bcf9465954f9d9752b6df",
     "timings": [
       {
-        "teks": "Perlem LKPP Nomor 2 Tahun 2026 mengenalkan istilah Penyedia Katalog.",
+        "teks": "Penting dicatat nih, Sobat!",
         "mulai": 0,
-        "selesai": 5.21
+        "selesai": 2.83
       },
       {
-        "teks": "Mereka adalah Pelaku Usaha yang menayangkan produk di Katalog Elektronik dan baru bertransformasi menjadi Penyedia saat ada pesanan e-purchasing.",
-        "mulai": 5.21,
-        "selesai": 12.89
+        "teks": "Berdasarkan Perpres Nomor 46 Tahun 2025, perencanaan sekarang wajib mengalokasikan empat puluh persen anggaran untuk U-M-K-M dan koperasi!",
+        "mulai": 2.83,
+        "selesai": 11.81
+      },
+      {
+        "teks": "Plus, utamakan produk dalam negeri dengan T-K-D-N minimal dua puluh lima persen.",
+        "mulai": 11.81,
+        "selesai": 17.06
+      },
+      {
+        "teks": "Produk impor?",
+        "mulai": 17.06,
+        "selesai": 18.96
+      },
+      {
+        "teks": "Jadi prioritas paling akhir!",
+        "mulai": 18.96,
+        "selesai": 21.48
       }
     ]
   },
   "./public/audio/scene-7.mp3": {
-    "hash": "07b3b64ac0eb397c953b7bf483f6ac75",
+    "hash": "e8ec6fefdff2cfb5627bd75be3fb296a",
     "timings": [
       {
-        "teks": "Kesimpulannya, perlakukan Penyedia sebagai mitra strategis, bukan lawan.",
+        "teks": "Biar nggak abstrak, mari kita ambil contoh Dinas Pendidikan merencanakan pengadaan komputer dan meubelair.",
         "mulai": 0,
-        "selesai": 5.42
+        "selesai": 6.22
       },
       {
-        "teks": "Dengan memahami posisi Pelaku Usaha, Penyedia, dan Pelaku Pengadaan, proses PBJ akan berjalan lancar, transparan, dan akuntabel.",
-        "mulai": 5.42,
-        "selesai": 15.79
+        "teks": "Mulai dari identifikasi di bulan Januari, menetapkan metode e-purchasing, hitung anggaran total, sampai akhirnya R-U-P diumumkan.",
+        "mulai": 6.22,
+        "selesai": 14.83
+      },
+      {
+        "teks": "Praktis dan terstruktur kan?",
+        "mulai": 14.83,
+        "selesai": 17.23
       }
     ]
   },
   "./public/audio/scene-8.mp3": {
-    "hash": "4bbcd8255b74373fd24d4b4375cad080",
+    "hash": "a0787a3b00d2f84ab4ee6ef78dfd2edf",
     "timings": [
       {
-        "teks": "Aspek 1 — Definisi.",
+        "teks": "Nah, jangan sampai terjebak mitos ya!",
         "mulai": 0,
-        "selesai": 2.98
+        "selesai": 3.31
       },
       {
-        "teks": "PPK: Pejabat yang diberi kewenangan oleh PA/KPA untuk mengambil keputusan yang mengakibatkan pengeluaran anggaran.",
-        "mulai": 2.98,
-        "selesai": 11.42
+        "teks": "Perencanaan itu bukan cuma formalitas, dilarang keras memecah paket demi menghindari tender, dan spesifikasi tidak boleh diubah sembarangan.",
+        "mulai": 3.31,
+        "selesai": 11.47
       },
       {
-        "teks": "Pokja Pemilihan: Tim yang ditetapkan Kepala UKPBJ untuk melaksanakan pemilihan penyedia.",
-        "mulai": 11.42,
-        "selesai": 16.94
-      },
-      {
-        "teks": "Pejabat Pengadaan: Pejabat yang bertugas melaksanakan Pengadaan Langsung, Penunjukan Langsung, dan/atau E-Purchasing.",
-        "mulai": 16.94,
-        "selesai": 24.36
-      },
-      {
-        "teks": "Aspek 2 — Ditetapkan Oleh.",
-        "mulai": 24.36,
-        "selesai": 27.53
+        "teks": "Ingat, investasi waktu di hulu bikin kerjaan di hilir jauh lebih aman!",
+        "mulai": 11.47,
+        "selesai": 16.39
       }
     ]
   },
@@ -305,22 +330,22 @@
     ]
   },
   "./public/audio/outro.mp3": {
-    "hash": "991415f0d2ae81bbb821530e0258c0e1",
+    "hash": "17d9fce6cf4ad9fda2697d2b07c28c80",
     "timings": [
       {
-        "teks": "Terima kasih telah menyimak Sobat Pengadaan!",
+        "teks": "Nah, itulah rangkuman lengkap seputar perencanaan pengadaan barang dan jasa pemerintah.",
         "mulai": 0,
-        "selesai": 3.02
+        "selesai": 5.54
       },
       {
-        "teks": "Sampai jumpa di video edukasi berikutnya.",
-        "mulai": 3.02,
-        "selesai": 6.22
+        "teks": "Kalau Sobat merasa video ini bermanfaat, yuk klik tombol suka, simpan videonya, dan bagikan ke rekan sejawat kalian.",
+        "mulai": 5.54,
+        "selesai": 13.27
       },
       {
-        "teks": "Tetap semangat memahami aturan dan memudahkan pengadaan!",
-        "mulai": 6.22,
-        "selesai": 9.94
+        "teks": "Sampai jumpa di episode Sobat Pengadaan berikutnya, karena memahami aturan berarti memudahkan pengadaan!",
+        "mulai": 13.27,
+        "selesai": 19.51
       }
     ]
   },

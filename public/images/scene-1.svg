@@ -1,197 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
-  <defs>
-    <style>
-      .bg { fill: #F8F8F6; }
-      .navy { fill: #1B2A4A; }
-      .teal { fill: #3D8B8B; }
-      .gold { fill: #C9A961; }
-      .light-navy { fill: #2c4475; }
-      .light-teal { fill: #52b5b5; }
-      .light-gold { fill: #dfc482; }
-      .white { fill: #FFFFFF; }
-      .stroke-navy { stroke: #1B2A4A; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-      .stroke-teal { stroke: #3D8B8B; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-      .stroke-gold { stroke: #C9A961; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-      .stroke-thin { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
-  </defs>
-
   <!-- Background -->
-  <rect width="1280" height="720" class="bg" />
+  <rect width="1280" height="720" fill="#F8F8F6"/>
 
-  <!-- Abstract Corporate Background Shapes / Architectural Lines -->
-  <g opacity="0.15">
-    <line x1="100" y1="100" x2="100" y2="620" class="stroke-navy" />
-    <line x1="200" y1="50" x2="200" y2="670" class="stroke-navy" />
-    <line x1="1180" y1="100" x2="1180" y2="620" class="stroke-navy" />
-    <rect x="950" y="80" width="180" height="560" class="teal" opacity="0.1" />
-    <rect x="150" y="150" width="980" height="420" class="stroke-navy" stroke-dasharray="10 10" />
-  </g>
+  <!-- Geometric Interior Architecture Elements -->
+  <path d="M0 0H1280V580H0V0Z" fill="#F8F8F6"/>
+  <path d="M0 580H1280V720H0V580Z" fill="#1B2A4A" opacity="0.08"/>
+  
+  <!-- Wall panels & geometric lines -->
+  <line x1="200" y1="0" x2="200" y2="580" stroke="#1B2A4A" stroke-width="2" opacity="0.05"/>
+  <line x1="1080" y1="0" x2="1080" y2="580" stroke="#1B2A4A" stroke-width="2" opacity="0.05"/>
+  
+  <!-- Window / Soft Warm Light Source Backdrop -->
+  <rect x="880" y="80" height="420" width="300" fill="#C9A961" opacity="0.12"/>
+  <rect x="900" y="100" height="380" width="260" fill="#F8F8F6"/>
+  <!-- Window frames -->
+  <line x1="1030" y1="100" x2="1030" y2="480" stroke="#C9A961" stroke-width="3" opacity="0.4"/>
+  <line x1="900" y1="290" x2="1160" y2="290" stroke="#C9A961" stroke-width="3" opacity="0.4"/>
 
-  <!-- Messy Documents / Delayed Schedules Background Layer (Left & Right) -->
-  <g transform="translate(120, 200)">
-    <!-- Document 1 (Tilted background) -->
-    <g transform="rotate(-12 150 150)">
-      <rect x="80" y="50" width="180" height="240" class="white" />
-      <rect x="80" y="50" width="180" height="240" class="stroke-navy" />
-      <rect x="110" y="80" width="120" height="16" class="teal" opacity="0.6" />
-      <line x1="110" y1="120" x2="220" y2="120" class="stroke-navy" />
-      <line x1="110" y1="150" x2="190" y2="150" class="stroke-navy" />
-      <line x1="110" y1="180" x2="210" y2="180" class="stroke-navy" />
-      <line x1="110" y1="210" x2="170" y2="210" class="stroke-navy" />
-      <!-- Red/Gold warning stamp -->
-      <circle cx="190" cy="230" r="25" class="gold" opacity="0.5" />
-    </g>
+  <!-- Warm Light Glow Polygon (Soft Warm Lighting Effect) -->
+  <polygon points="640,0 1280,0 1280,580" fill="#C9A961" opacity="0.05"/>
 
-    <!-- Document 2 (Tilted overlap) -->
-    <g transform="rotate(8 220 220)">
-      <rect x="180" y="120" width="200" height="260" class="white" />
-      <rect x="180" y="120" width="200" height="260" class="stroke-navy" />
-      <path d="M 210 150 L 350 150 L 350 250 L 210 250 Z" class="bg" />
-      <path d="M 210 150 L 350 150 L 350 250 L 210 250 Z" class="stroke-navy" />
-      <!-- Bar Chart inside document showing delay -->
-      <rect x="230" y="180" width="20" height="50" class="gold" />
-      <rect x="260" y="200" width="20" height="30" class="navy" />
-      <rect x="290" y="160" width="20" height="70" class="teal" />
-      <line x1="220" y1="230" x2="340" y2="230" class="stroke-navy" />
-      <line x1="210" y1="280" x2="320" y2="280" class="stroke-navy" />
-      <line x1="210" y1="310" x2="290" y2="310" class="stroke-navy" />
-    </g>
-  </g>
+  <!-- Office Desk -->
+  <rect x="240" y="500" width="800" height="24" fill="#1B2A4A"/>
+  <rect x="280" y="524" width="60" height="150" fill="#3D8B8B" opacity="0.3"/>
+  <rect x="940" y="524" width="60" height="150" fill="#3D8B8B" opacity="0.3"/>
 
-  <!-- Right Side: Messy Timeline / Gantt Chart / Delayed Schedules -->
-  <g transform="translate(800, 180)">
-    <!-- Document 3 -->
-    <g transform="rotate(5 150 150)">
-      <rect x="50" y="80" width="220" height="300" class="white" />
-      <rect x="50" y="80" width="220" height="300" class="stroke-navy" />
-      <rect x="70" y="100" width="80" height="12" class="navy" />
-      
-      <!-- Gantt chart chaos -->
-      <line x1="70" y1="140" x2="250" y2="140" class="stroke-navy" />
-      <rect x="90" y="160" width="100" height="12" class="teal" />
-      <circle cx="210" cy="166" r="8" class="gold" />
+  <!-- Computer Monitor (Centered) -->
+  <rect x="460" y="200" width="360" height="230" rx="8" fill="#1B2A4A"/>
+  <rect x="475" y="215" width="330" height="200" fill="#F8F8F6"/>
+  <!-- Monitor Stand -->
+  <path d="M620 430H660V490H620V430Z" fill="#3D8B8B"/>
+  <rect x="580" y="490" width="120" height="10" rx="4" fill="#1B2A4A"/>
 
-      <rect x="70" y="190" width="60" height="12" class="light-navy" />
-      <!-- Arrow pointing to delay -->
-      <path d="M 140 196 L 220 240" class="stroke-gold" stroke-dasharray="6 6" />
-      
-      <rect x="110" y="220" width="120" height="12" class="teal" opacity="0.5" />
-      <rect x="80" y="250" width="90" height="12" class="navy" />
-      
-      <!-- Cross out / Revision marks -->
-      <path d="M 60 90 L 260 370" class="stroke-gold" stroke-width="3" opacity="0.6" />
-    </g>
+  <!-- Schedule Chart on Monitor (Delayed concept: bars out of alignment / warning color) -->
+  <rect x="500" y="240" width="280" height="150" fill="#1B2A4A" opacity="0.03"/>
+  <!-- Chart Grid Lines -->
+  <line x1="520" y1="360" x2="760" y2="360" stroke="#1B2A4A" stroke-width="2" opacity="0.2"/>
+  <line x1="520" y1="320" x2="760" y2="320" stroke="#1B2A4A" stroke-width="2" opacity="0.2"/>
+  <line x1="520" y1="280" x2="760" y2="280" stroke="#1B2A4A" stroke-width="2" opacity="0.2"/>
+  
+  <!-- Chart Bars (Delayed/Irregular representation) -->
+  <rect x="540" y="300" width="30" height="60" fill="#3D8B8B"/>
+  <rect x="590" y="270" width="30" height="90" fill="#3D8B8B"/>
+  <rect x="640" y="330" width="30" height="30" fill="#C9A961"/> <!-- The lagging metric -->
+  <rect x="690" y="250" width="30" height="110" fill="#1B2A4A"/>
 
-    <!-- Floating Clock / Deadline Icon representing delay -->
-    <g transform="translate(200, 40)">
-      <circle cx="60" cy="60" r="45" class="white" />
-      <circle cx="60" cy="60" r="45" class="stroke-navy" />
-      <path d="M 60 30 L 60 60 L 85 60" class="stroke-gold" />
-      <!-- Warning exclamation in clock -->
-      <circle cx="60" cy="60" r="5" class="teal" />
-    </g>
-  </g>
+  <!-- Trend Line indicating delay -->
+  <polyline points="555,300 605,270 655,330 705,250" fill="none" stroke="#C9A961" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Alert Indicator on Chart (Geometric warning dot) -->
+  <circle cx="655" cy="330" r="8" fill="#C9A961"/>
 
-  <!-- Central Character: Confused Project Manager -->
-  <g transform="translate(450, 150)">
-    <!-- Shadow -->
-    <ellipse cx="190" cy="530" rx="130" ry="20" class="navy" opacity="0.1" />
+  <!-- Stressed Office Worker (Viewed from behind/side, shoulders slumped) -->
+  <!-- Chair Backrest -->
+  <path d="M580 370C580 350 600 340 640 340C680 340 700 350 700 370V510H580V370Z" fill="#1B2A4A"/>
+  
+  <!-- Person Shoulders and Head -->
+  <!-- Shoulders slumped under stress -->
+  <path d="M520 480C520 440 570 420 640 420C710 420 760 440 760 480V520H520V480Z" fill="#3D8B8B"/>
+  
+  <!-- Neck -->
+  <rect x="625" y="390" width="30" height="40" fill="#C9A961" opacity="0.8"/>
+  
+  <!-- Head (Inclined forward in stress/fatigue) -->
+  <circle cx="640" cy="365" r="35" fill="#1B2A4A"/>
+  <path d="M620 355C630 345 650 345 660 355" stroke="#C9A961" stroke-width="3" stroke-linecap="round" fill="none"/> <!-- Hand on head gesture / hair accent -->
 
-    <!-- Body / Suit (Navy) -->
-    <path d="M 120 380 L 140 530 L 240 530 L 260 380 Z" class="navy" />
-    
-    <!-- Inner Shirt (White) & Tie (Gold) -->
-    <polygon points="175,380 205,380 190,460" class="white" />
-    <polygon points="187,390 193,390 196,450 190,470 184,450" class="gold" />
+  <!-- Desk Objects -->
+  <!-- Laptop base (closed or secondary) -->
+  <rect x="340" y="470" width="100" height="30" rx="4" fill="#3D8B8B" opacity="0.8"/>
+  <!-- Coffee Mug -->
+  <rect x="830" y="460" width="30" height="40" rx="4" fill="#C9A961"/>
+  <path d="M860 470C870 470 875 475 875 480C875 485 870 490 860 490" stroke="#C9A961" stroke-width="3" fill="none"/>
+  <!-- Steam from coffee (minimalist lines) -->
+  <path d="M840 445C840 440 845 435 840 430" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" opacity="0.3" fill="none"/>
+  <path d="M850 450C850 445 855 440 850 435" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" opacity="0.3" fill="none"/>
 
-    <!-- Jacket Lapels -->
-    <path d="M 175 380 L 150 480 L 135 480" class="stroke-navy" fill="none" />
-    <path d="M 205 380 L 230 480 L 245 480" class="stroke-navy" fill="none" />
+  <!-- Additional Modern Editorial Geometric Accents -->
+  <circle cx="200" cy="180" r="40" fill="#3D8B8B" opacity="0.1"/>
+  <rect x="150" y="250" width="40" height="40" fill="#C9A961" opacity="0.15" transform="rotate(45 170 270)"/>
+  <circle cx="1120" cy="560" r="60" fill="#1B2A4A" opacity="0.04"/>
 
-    <!-- Shoulders & Arms (Posing: hands up / scratching head in confusion) -->
-    <!-- Left Arm (Bent up) -->
-    <path d="M 125 390 C 100 390 70 330 90 290 C 100 270 120 280 115 300 C 110 320 135 360 145 380 Z" class="navy" />
-    <!-- Left Hand near head -->
-    <circle cx="95" cy="275" r="15" class="light-gold" />
-    <path d="M 85 270 C 80 265 90 255 100 265" class="stroke-navy" fill="none" />
-
-    <!-- Right Arm (Bent, hand touching chin or head) -->
-    <path d="M 255 390 C 280 390 310 330 290 290 C 280 270 260 280 265 300 C 270 320 245 360 235 380 Z" class="navy" />
-    <!-- Right Hand -->
-    <circle cx="285" cy="275" r="15" class="light-gold" />
-
-    <!-- Neck -->
-    <rect x="175" y="340" width="30" height="50" class="light-gold" />
-
-    <!-- Head -->
-    <circle cx="190" cy="280" r="55" class="light-gold" />
-    <circle cx="190" cy="280" r="55" class="stroke-navy" />
-
-    <!-- Hair (Modern styling, neat navy) -->
-    <path d="M 135 270 C 135 220 245 220 245 270 C 245 270 240 250 220 240 C 200 230 170 230 155 240 C 140 250 135 270 135 270 Z" class="navy" />
-
-    <!-- Facial Expression: Confused / Concerned -->
-    <!-- Eyebrows (Asymmetrical / Tilted in confusion) -->
-    <path d="M 155 260 L 175 268" class="stroke-navy" />
-    <path d="M 205 268 L 225 258" class="stroke-navy" />
-
-    <!-- Eyes (Simple minimal dots/lines) -->
-    <circle cx="165" cy="278" r="4" class="navy" />
-    <circle cx="215" cy="278" r="4" class="navy" />
-
-    <!-- Glasses (Modern minimalist frames) -->
-    <rect x="150" y="268" width="28" height="20" rx="4" class="stroke-teal" fill="none" />
-    <rect x="202" y="268" width="28" height="20" rx="4" class="stroke-teal" fill="none" />
-    <line x1="178" y1="278" x2="202" y2="278" class="stroke-teal" />
-
-    <!-- Nose -->
-    <path d="M 190 285 L 185 305 L 195 305" class="stroke-navy" fill="none" />
-
-    <!-- Mouth (Wavy/Straight line showing hesitation) -->
-    <path d="M 175 325 Q 190 315 205 325" class="stroke-navy" fill="none" />
-
-    <!-- Confused / Question Mark floating conceptual element near head -->
-    <g transform="translate(230, 200)">
-      <path d="M 10 20 C 10 5 35 5 35 20 C 35 30 20 30 20 45" class="stroke-teal" fill="none" stroke-width="6" />
-      <circle cx="20" cy="60" r="4" class="teal" />
-    </g>
-    <g transform="translate(100, 190) scale(0.7)">
-      <path d="M 10 20 C 10 5 35 5 35 20 C 35 30 20 30 20 45" class="stroke-gold" fill="none" stroke-width="6" />
-      <circle cx="20" cy="60" r="4" class="gold" />
-    </g>
-  </g>
-
-  <!-- Foreground Desk / Podium Edge -->
-  <path d="M 300 580 L 980 580 L 1020 640 L 260 640 Z" class="navy" />
-  <path d="M 260 640 L 1020 640" class="stroke-gold" stroke-width="6" />
-
-  <!-- Objects on Desk: Coffee cup, messy folders, small tablet showing error -->
-  <g transform="translate(340, 530)">
-    <!-- Coffee Cup -->
-    <rect x="30" y="10" width="35" height="40" rx="4" class="white" />
-    <rect x="30" y="10" width="35" height="40" rx="4" class="stroke-navy" />
-    <path d="M 65 18 C 75 18 75 35 65 35" class="stroke-navy" fill="none" />
-    <!-- Steam -->
-    <path d="M 40 0 Q 45 -10 40 -20" class="stroke-teal" stroke-width="2" fill="none" opacity="0.6" />
-    <path d="M 52 -3 Q 47 -13 52 -23" class="stroke-teal" stroke-width="2" fill="none" opacity="0.6" />
-  </g>
-
-  <g transform="translate(800, 520)">
-    <!-- Tablet / Mini Dashboard showing delay alert -->
-    <rect x="0" y="0" width="90" height="60" rx="6" class="white" />
-    <rect x="0" y="0" width="90" height="60" rx="6" class="stroke-navy" />
-    <!-- Screen content: warning triangle -->
-    <polygon points="45,15 25,45 65,45" class="gold" />
-    <line x1="45" y1="25" x2="45" y2="35" class="stroke-navy" stroke-width="3" />
-    <circle cx="45" cy="40" r="2" class="navy" />
-  </g>
-
-  <g transform="translate(240, 500)">
-    <!-- Extra stray folder -->
-    <path d="M 0 30 L 20 0 L 80 0 L 100 30 Z" class="teal" />
-    <path d="M 0 30 L 100 30 L 90 70 L -10 70 Z" class="light-teal" opacity="0.8" />
-    <path d="M 0 30 L 20 0 L 80 0 L 100 30 L 90 70 L -10 70 Z" class="stroke-navy" />
-  </g>
+  <!-- Plant/Nature Minimalist Element (Teal & Gold accent) -->
+  <rect x="150" y="420" width="40" height="80" rx="6" fill="#1B2A4A"/>
+  <path d="M170 420V360" stroke="#3D8B8B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M170 390C150 380 140 360 150 340C160 340 170 360 170 390Z" fill="#3D8B8B"/>
+  <path d="M170 370C190 350 200 330 190 310C180 310 170 330 170 370Z" fill="#C9A961" opacity="0.8"/>
+  <path d="M170 400C150 390 135 410 140 425C150 430 160 420 170 400Z" fill="#3D8B8B" opacity="0.6"/>
 
 </svg>

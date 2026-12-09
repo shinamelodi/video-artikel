@@ -1,126 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <!-- Shadow filters for subtle depth without gradients -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="0" flood-color="#1B2A4A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="desk-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="15" stdDeviation="0" flood-color="#1B2A4A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
   <!-- Background -->
   <rect width="1280" height="720" fill="#F8F8F6"/>
+
+  <!-- Geometric Corporate Interior Background -->
+  <!-- Large structural panels -->
+  <rect x="140" y="80" width="1000" height="480" fill="#FFFFFF" filter="url(#shadow)"/>
+  <rect x="140" y="80" width="1000" height="12" fill="#3D8B8B"/>
   
-  <!-- Geometric Background Patterns (Minimalist Professional) -->
-  <g opacity="0.3">
-    <line x1="120" y1="0" x2="120" y2="720" stroke="#3D8B8B" stroke-width="1" stroke-dasharray="8 8"/>
-    <line x1="1160" y1="0" x2="1160" y2="720" stroke="#3D8B8B" stroke-width="1" stroke-dasharray="8 8"/>
-    <circle cx="640" cy="360" r="320" fill="none" stroke="#C9A961" stroke-width="1.5" stroke-dasharray="4 12" opacity="0.5"/>
-  </g>
+  <!-- Architectural wall lines & windows -->
+  <line x1="240" y1="92" x2="240" y2="560" stroke="#F8F8F6" stroke-width="4"/>
+  <line x1="1040" y1="92" x2="1040" y2="560" stroke="#F8F8F6" stroke-width="4"/>
+  
+  <!-- Abstract corporate art / geometric wall element in background -->
+  <rect x="540" y="140" width="200" height="120" fill="#F8F8F6"/>
+  <circle cx="590" cy="200" r="25" fill="#3D8B8B" opacity="0.4"/>
+  <rect x="635" y="175" width="75" height="50" fill="#C9A961" opacity="0.4"/>
 
-  <!-- Office Interior Elements (Subtle Architecture) -->
-  <g id="architecture">
-    <!-- Window / Backdrop Panel -->
-    <rect x="240" y="80" width="800" height="420" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2"/>
-    <line x1="640" y1="80" x2="640" y2="500" stroke="#1B2A4A" stroke-width="2"/>
-    <line x1="240" y1="200" x2="1040" y2="200" stroke="#3D8B8B" stroke-width="1" opacity="0.3"/>
-    
-    <!-- Abstract Cityscape through window (Minimalist Geometric) -->
-    <polygon points="280,500 280,380 340,340 340,500" fill="#3D8B8B" opacity="0.2"/>
-    <polygon points="350,500 350,300 440,260 440,500" fill="#1B2A4A" opacity="0.15"/>
-    <polygon points="860,500 860,320 940,360 940,500" fill="#3D8B8B" opacity="0.2"/>
-    <polygon points="950,500 950,280 1000,240 1000,500" fill="#1B2A4A" opacity="0.15"/>
-  </g>
+  <!-- Large Meeting Desk -->
+  <!-- Desk Base / Legs -->
+  <rect x="280" y="520" width="80" height="80" fill="#1B2A4A"/>
+  <rect x="920" y="520" width="80" height="80" fill="#1B2A4A"/>
+  <rect x="300" y="600" width="40" height="40" fill="#3D8B8B"/>
+  <rect x="940" y="600" width="40" height="40" fill="#3D8B8B"/>
 
-  <!-- Large Meeting / Collaboration Table -->
-  <g id="table">
-    <!-- Table Legs -->
-    <rect x="340" y="560" width="24" height="100" fill="#1B2A4A"/>
-    <rect x="916" y="560" width="24" height="100" fill="#1B2A4A"/>
-    <!-- Table Top (Perspective) -->
-    <polygon points="200,530 1080,530 1140,570 140,570" fill="#1B2A4A"/>
-    <!-- Table Surface Highlight -->
-    <polygon points="210,535 1070,535 1090,545 190,545" fill="#3D8B8B" opacity="0.4"/>
-  </g>
+  <!-- Desk Surface (Main Tabletop with 3D-like layered flat geometry) -->
+  <polygon points="180,480 1100,480 1160,530 120,530" fill="#3D8B8B" filter="url(#desk-shadow)"/>
+  <polygon points="180,470 1100,470 1100,480 180,480" fill="#C9A961"/>
 
-  <!-- Professional Left (Reviewer 1 - Seated) -->
-  <g id="professional-left">
-    <!-- Chair Back -->
-    <path d="M 280 380 L 340 380 L 350 540 L 290 540 Z" fill="#3D8B8B"/>
-    <!-- Torso -->
-    <path d="M 320 420 L 420 430 L 410 560 L 330 560 Z" fill="#1B2A4A"/>
-    <!-- Sleeves / Arms -->
-    <path d="M 360 430 L 440 480 L 420 500 L 350 460 Z" fill="#3D8B8B"/>
-    <!-- Hands -->
-    <circle cx="430" cy="505" r="14" fill="#C9A961"/>
-    <!-- Head -->
-    <circle cx="370" cy="350" r="32" fill="#1B2A4A"/>
-    <!-- Hair / Styling -->
-    <path d="M 345 340 Q 365 310 395 330 Q 380 320 355 335 Z" fill="#C9A961"/>
-  </g>
+  <!-- Desk Items (Procurement / Professional Theme) -->
+  <!-- Laptop on left -->
+  <polygon points="260,470 360,470 380,445 280,445" fill="#1B2A4A"/>
+  <polygon points="245,475 395,475 410,470 230,470" fill="#C9A961"/>
+  
+  <!-- Document Folder & Contract Papers in center -->
+  <rect x="570" y="455" width="140" height="20" fill="#FFFFFF" transform="rotate(-5 640 465)"/>
+  <rect x="560" y="460" width="140" height="20" fill="#1B2A4A" transform="rotate(-3 630 470)"/>
+  <!-- Gold seal on contract -->
+  <circle cx="670" cy="465" r="8" fill="#C9A961"/>
 
-  <!-- Professional Right (Reviewer 2 - Seated/Leaning) -->
-  <g id="professional-right">
-    <!-- Chair Back -->
-    <path d="M 940 380 L 1000 380 L 990 540 L 930 540 Z" fill="#3D8B8B"/>
-    <!-- Torso -->
-    <path d="M 960 410 L 860 430 L 870 560 L 950 560 Z" fill="#3D8B8B"/>
-    <!-- Sleeves / Arms pointing to chart -->
-    <path d="M 920 450 L 780 480 L 795 500 L 910 470 Z" fill="#1B2A4A"/>
-    <!-- Hands -->
-    <circle cx="770" cy="485" r="13" fill="#C9A961"/>
-    <!-- Head -->
-    <circle cx="910" cy="340" r="30" fill="#1B2A4A"/>
-    <!-- Hair / Styling -->
-    <path d="M 885 330 Q 910 305 935 325 Q 915 315 890 325 Z" fill="#C9A961"/>
-  </g>
+  <!-- Glass / Mug -->
+  <rect x="830" y="445" width="25" height="30" fill="#FFFFFF" opacity="0.8"/>
+  <line x1="830" y1="455" x2="855" y2="455" stroke="#3D8B8B" stroke-width="2"/>
 
-  <!-- Centerpiece: Collaboration & Charts (The Core Subject) -->
-  <g id="documents-and-charts">
-    <!-- Large Blueprint / Document Base on Table -->
-    <polygon points="460,490 820,490 860,550 420,550" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2"/>
-    
-    <!-- Data Visualizations / Vector Charts on the Document -->
-    <!-- Bar Chart -->
-    <rect x="460" y="510" width="16" height="30" fill="#3D8B8B"/>
-    <rect x="484" y="500" width="16" height="40" fill="#1B2A4A"/>
-    <rect x="508" y="495" width="16" height="45" fill="#C9A961"/>
-    <rect x="532" y="505" width="16" height="35" fill="#3D8B8B"/>
+  <!-- LEFT COLLEAGUE (Professional 1) -->
+  <!-- Torso & Shoulders -->
+  <path d="M 220,540 L 320,380 L 420,380 L 460,540 Z" fill="#1B2A4A"/>
+  <!-- Inner Shirt & Tie -->
+  <polygon points="350,380 390,380 370,440" fill="#FFFFFF"/>
+  <polygon points="365,395 375,395 378,435 362,435" fill="#C9A961"/>
+  <!-- Head & Neck -->
+  <rect x="345" y="325" width="45" height="60" fill="#C9A961" opacity="0.3"/>
+  <circle cx="367" cy="315" r="32" fill="#1B2A4A"/>
+  <!-- Hair -->
+  <path d="M 335,310 C 335,290 350,280 375,285 C 395,290 400,310 400,310 Z" fill="#1B2A4A"/>
+  <!-- Left Arm (Reaching forward for handshake) -->
+  <path d="M 280,410 L 460,425 L 480,445 L 300,455 Z" fill="#1B2A4A"/>
 
-    <!-- Line Graph / Trend -->
-    <polyline points="570,535 600,515 630,525 660,500 690,510" fill="none" stroke="#C9A961" stroke-width="3"/>
-    <circle cx="660" cy="500" r="4" fill="#1B2A4A"/>
+  <!-- RIGHT COLLEAGUE (Professional 2) -->
+  <!-- Torso & Shoulders -->
+  <path d="M 1060,540 L 960,380 L 860,380 L 820,540 Z" fill="#3D8B8B"/>
+  <!-- Inner Shirt & Tie -->
+  <path d="M 910,380 L 890,380 L 900,440 Z" fill="#FFFFFF"/>
+  <polygon points="898,395 905,395 908,435 895,435" fill="#1B2A4A"/>
+  <!-- Head & Neck -->
+  <rect x="880" y="325" width="45" height="60" fill="#C9A961" opacity="0.3"/>
+  <circle cx="902" cy="315" r="32" fill="#3D8B8B"/>
+  <!-- Hair -->
+  <path d="M 870,315 C 870,290 890,280 915,285 C 935,290 935,315 935,315 Z" fill="#1B2A4A"/>
+  <!-- Right Arm (Reaching forward for handshake) -->
+  <path d="M 1000,410 L 820,425 L 800,445 L 980,455 Z" fill="#3D8B8B"/>
 
-    <!-- Pie Chart / Metrics Indicator -->
-    <circle cx="760" cy="520" r="20" fill="none" stroke="#1B2A4A" stroke-width="6" stroke-dasharray="90 30" stroke-dashoffset="10"/>
-    <circle cx="760" cy="520" r="20" fill="none" stroke="#3D8B8B" stroke-width="6" stroke-dasharray="30 90" stroke-dashoffset="-20"/>
+  <!-- CENTRAL HANDSHAKE INTERACTION -->
+  <!-- Overlapping hands locked in a professional handshake -->
+  <circle cx="640" cy="435" r="22" fill="#1B2A4A"/>
+  <circle cx="655" cy="438" r="18" fill="#3D8B8B"/>
+  <!-- Cuffs -->
+  <rect x="610" y="425" width="15" height="25" fill="#FFFFFF"/>
+  <rect x="665" y="430" width="15" height="25" fill="#FFFFFF"/>
 
-    <!-- Tablet / Digital Device showing Analytics -->
-    <g transform="translate(620, 430)">
-      <rect x="0" y="0" width="120" height="85" rx="6" fill="#1B2A4A" stroke="#C9A961" stroke-width="2"/>
-      <rect x="10" y="10" width="100" height="55" fill="#FFFFFF"/>
-      <!-- Abstract UI elements inside tablet -->
-      <line x1="20" y1="22" x2="70" y2="22" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round"/>
-      <line x1="20" y1="35" x2="50" y2="35" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/>
-      <polygon points="80,50 95,30 110,50" fill="#C9A961"/>
-      <circle cx="60" cy="72" r="4" fill="#C9A961"/>
-    </g>
+  <!-- Foreground Architectural Elements (Framing the scene) -->
+  <!-- Top Accent Beam -->
+  <rect x="0" y="0" width="1280" height="24" fill="#1B2A4A"/>
+  <rect x="120" y="24" width="200" height="8" fill="#C9A961"/>
 
-    <!-- Floating Strategic Growth Indicator (Abstract Vector) -->
-    <g transform="translate(710, 360)">
-      <polygon points="0,40 30,10 60,25 90,0" fill="none" stroke="#3D8B8B" stroke-width="4"/>
-      <circle cx="90" cy="0" r="6" fill="#C9A961"/>
-      <circle cx="30" cy="10" r="5" fill="#1B2A4A"/>
-      <circle cx="0" cy="40" r="5" fill="#3D8B8B"/>
-    </g>
-  </g>
+  <!-- Bottom structural floor line -->
+  <rect x="0" y="700" width="1280" height="20" fill="#1B2A4A"/>
+  <rect x="960" y="688" width="200" height="12" fill="#C9A961"/>
 
-  <!-- Foreground Framing Elements (Modern Architectural Accents) -->
-  <g id="accents">
-    <!-- Gold Geometric Accent Shapes -->
-    <polygon points="80,80 120,80 100,120" fill="#C9A961"/>
-    <circle cx="1180" cy="140" r="16" fill="none" stroke="#C9A961" stroke-width="4"/>
-    <rect x="1160" y="600" width="40" height="8" fill="#3D8B8B"/>
-    <rect x="80" y="620" width="60" height="6" fill="#C9A961"/>
-    
-    <!-- Floating Minimalist Nodes (Symbolizing connectivity/strategy) -->
-    <circle cx="200" cy="280" r="6" fill="#3D8B8B"/>
-    <line x1="200" y1="280" x2="240" y2="280" stroke="#3D8B8B" stroke-width="2"/>
-    <circle cx="240" cy="280" r="3" fill="#1B2A4A"/>
-
-    <circle cx="1080" cy="240" r="6" fill="#C9A961"/>
-    <line x1="1040" y1="240" x2="1080" y2="240" stroke="#C9A961" stroke-width="2"/>
-    <circle cx="1040" cy="240" r="3" fill="#1B2A4A"/>
-  </g>
+  <!-- Decorative Minimalist Wall Plant (Left) -->
+  <rect x="140" y="350" width="30" height="120" fill="#3D8B8B" opacity="0.2"/>
+  <polygon points="120,350 155,330 190,350 155,370" fill="#3D8B8B"/>
+  <polygon points="135,310 155,290 175,310 155,330" fill="#C9A961"/>
 </svg>

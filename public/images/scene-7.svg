@@ -1,92 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
   <!-- Background -->
   <rect width="1280" height="720" fill="#F8F8F6"/>
+
+  <!-- Geometric Background Accents -->
+  <path d="M 0,0 L 400,0 L 0,400 Z" fill="#1B2A4A" opacity="0.03"/>
+  <rect x="1100" y="80" width="60" height="60" fill="none" stroke="#C9A961" stroke-width="3" opacity="0.2"/>
+  <circle cx="1130" cy="110" r="20" fill="none" stroke="#3D8B8B" stroke-width="2" opacity="0.2"/>
+  <line x1="100" y1="620" x2="300" y2="620" stroke="#3D8B8B" stroke-width="4" opacity="0.1"/>
+
+  <!-- Room Environment / Whiteboard Wall -->
+  <rect x="180" y="100" width="920" height="480" rx="8" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="6"/>
   
-  <!-- Geometric background accents -->
-  <path d="M1100,0 L1280,0 L1280,180 Z" fill="#3D8B8B" opacity="0.1"/>
-  <path d="M0,540 L0,720 L180,720 Z" fill="#1B2A4A" opacity="0.05"/>
-  <circle cx="1050" cy="580" r="120" fill="#C9A961" opacity="0.08"/>
+  <!-- Whiteboard Shadow / Depth -->
+  <rect x="192" y="112" width="920" height="480" rx="8" fill="none" stroke="#3D8B8B" stroke-width="2" opacity="0.15"/>
 
-  <!-- Central Composition Group -->
-  <g transform="translate(190, 80)">
-    
-    <!-- Document/Clipboard Base -->
-    <rect x="360" y="40" width="480" height="540" rx="24" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="8"/>
-    
-    <!-- Clipboard Clip -->
-    <path d="M530,24 L750,24 L750,64 L530,64 Z" fill="#C9A961" rx="8"/>
-    <rect x="580" y="14" width="140" height="24" rx="6" fill="#1B2A4A"/>
+  <!-- Timeline & Project Graphics on Whiteboard (Abstract Vector, NO text/numbers) -->
+  <!-- Milestone Nodes & Connectors -->
+  <path d="M 260,280 C 350,220 450,340 540,280 C 630,220 730,340 820,280 C 910,220 980,260 1020,260" fill="none" stroke="#3D8B8B" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Milestone Pins / Diamonds (Champagne Gold & Teal) -->
+  <polygon points="260,265 275,280 260,295 245,280" fill="#C9A961"/>
+  <polygon points="540,265 555,280 540,295 525,280" fill="#3D8B8B"/>
+  <polygon points="820,265 835,280 820,295 805,280" fill="#1B2A4A"/>
 
-    <!-- Warning Icon Header -->
-    <g transform="translate(600, 150)">
-      <!-- Warning Triangle -->
-      <polygon points="0,-75 80,60 -80,60" fill="#C9A961" stroke="#1B2A4A" stroke-width="6" stroke-linejoin="round"/>
-      <!-- Exclamation Mark Inside Triangle -->
-      <rect x="-6" y="-15" width="12" height="40" rx="6" fill="#1B2A4A"/>
-      <circle cx="0" cy="38" r="7" fill="#1B2A4A"/>
-    </g>
+  <!-- Abstract Task Bars and Kanban Blocks on Board -->
+  <rect x="230" y="360" width="120" height="70" rx="4" fill="#1B2A4A" opacity="0.08"/>
+  <line x1="250" y1="385" x2="310" y2="385" stroke="#1B2A4A" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+  <line x1="250" y1="405" x2="290" y2="405" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
 
-    <!-- Decorative Top Divider -->
-    <line x1="420" y1="230" x2="780" y2="230" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+  <rect x="370" y="360" width="120" height="70" rx="4" fill="#1B2A4A" opacity="0.08"/>
+  <line x1="390" y1="385" x2="450" y2="385" stroke="#1B2A4A" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+  <line x1="390" y1="405" x2="430" y2="405" stroke="#C9A961" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
 
-    <!-- Checklist Item 1 (Failed/Cross) -->
-    <g transform="translate(430, 275)">
-      <!-- Cross Icon Box -->
-      <rect x="0" y="0" width="56" height="56" rx="12" fill="#3D8B8B" opacity="0.15"/>
-      <path d="M18,18 L38,38 M38,18 L18,38" stroke="#3D8B8B" stroke-width="6" stroke-linecap="round"/>
-      <!-- Abstract Line Items -->
-      <rect x="76" y="14" width="180" height="12" rx="6" fill="#1B2A4A" opacity="0.8"/>
-      <rect x="76" y="34" width="110" height="8" rx="4" fill="#1B2A4A" opacity="0.4"/>
-    </g>
+  <rect x="510" y="360" width="120" height="70" rx="4" fill="#1B2A4A" opacity="0.08"/>
+  <line x1="530" y1="385" x2="590" y2="385" stroke="#1B2A4A" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+  <line x1="530" y1="405" x2="570" y2="405" stroke="#3D8B8B" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
 
-    <!-- Checklist Item 2 (Failed/Cross) -->
-    <g transform="translate(430, 365)">
-      <!-- Cross Icon Box -->
-      <rect x="0" y="0" width="56" height="56" rx="12" fill="#3D8B8B" opacity="0.15"/>
-      <path d="M18,18 L38,38 M38,18 L18,38" stroke="#3D8B8B" stroke-width="6" stroke-linecap="round"/>
-      <!-- Abstract Line Items -->
-      <rect x="76" y="14" width="220" height="12" rx="6" fill="#1B2A4A" opacity="0.8"/>
-      <rect x="76" y="34" width="140" height="8" rx="4" fill="#1B2A4A" opacity="0.4"/>
-    </g>
+  <rect x="650" y="360" width="120" height="70" rx="4" fill="#1B2A4A" opacity="0.08"/>
+  <line x1="670" y1="385" x2="730" y2="385" stroke="#1B2A4A" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+  <line x1="670" y1="405" x2="710" y2="405" stroke="#C9A961" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
 
-    <!-- Checklist Item 3 (Failed/Cross) -->
-    <g transform="translate(430, 455)">
-      <!-- Cross Icon Box -->
-      <rect x="0" y="0" width="56" height="56" rx="12" fill="#3D8B8B" opacity="0.15"/>
-      <path d="M18,18 L38,38 M38,18 L18,38" stroke="#3D8B8B" stroke-width="6" stroke-linecap="round"/>
-      <!-- Abstract Line Items -->
-      <rect x="76" y="14" width="150" height="12" rx="6" fill="#1B2A4A" opacity="0.8"/>
-      <rect x="76" y="34" width="90" height="8" rx="4" fill="#1B2A4A" opacity="0.4"/>
-    </g>
+  <!-- Analytics / Bar Chart on Whiteboard -->
+  <rect x="850" y="340" width="35" height="90" rx="2" fill="#3D8B8B" opacity="0.4"/>
+  <rect x="900" y="310" width="35" height="120" rx="2" fill="#1B2A4A" opacity="0.7"/>
+  <rect x="950" y="290" width="35" height="140" rx="2" fill="#C9A961"/>
 
-    <!-- Floating Professional Geometric Elements Left -->
-    <g transform="translate(180, 200)">
-      <rect x="0" y="0" width="140" height="140" rx="20" fill="#1B2A4A"/>
-      <circle cx="70" cy="70" r="45" fill="none" stroke="#C9A961" stroke-width="8"/>
-      <path d="M45,70 L60,85 L95,50" fill="none" stroke="#C9A961" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+  <!-- Whiteboard Tray -->
+  <rect x="160" y="580" width="960" height="12" rx="3" fill="#1B2A4A"/>
+  <rect x="500" y="574" width="60" height="6" rx="2" fill="#C9A961"/>
+  <rect x="580" y="574" width="40" height="6" rx="2" fill="#3D8B8B"/>
 
-    <g transform="translate(120, 380)">
-      <rect x="0" y="0" width="180" height="120" rx="16" fill="#FFFFFF" stroke="#3D8B8B" stroke-width="6"/>
-      <line x1="30" y1="40" x2="150" y2="40" stroke="#1B2A4A" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
-      <line x1="30" y1="70" x2="110" y2="70" stroke="#1B2A4A" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
-      <circle cx="140" cy="70" r="8" fill="#3D8B8B"/>
-    </g>
+  <!-- Floor Line -->
+  <line x1="0" y1="586" x2="1280" y2="586" stroke="#1B2A4A" stroke-width="4"/>
 
-    <!-- Floating Professional Geometric Elements Right -->
-    <g transform="translate(890, 320)">
-      <rect x="0" y="0" width="160" height="180" rx="20" fill="#3D8B8B"/>
-      <!-- Abstract bar chart inside secondary card -->
-      <rect x="30" y="110" width="24" height="40" rx="4" fill="#FFFFFF"/>
-      <rect x="68" y="70" width="24" height="80" rx="4" fill="#C9A961"/>
-      <rect x="106" y="40" width="24" height="110" rx="4" fill="#FFFFFF"/>
-      <line x1="20" y1="150" x2="140" y2="150" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-    </g>
+  <!-- Focused Project Manager (Left Foreground) -->
+  <!-- Body / Torso -->
+  <path d="M 220,586 L 240,430 L 310,430 L 340,586 Z" fill="#1B2A4A"/>
+  
+  <!-- Collar / Shirt details -->
+  <polygon points="265,430 285,460 305,430" fill="#F8F8F6"/>
+  <line x1="285" y1="460" x2="285" y2="530" stroke="#3D8B8B" stroke-width="3"/>
 
-    <g transform="translate(930, 140)">
-      <circle cx="50" cy="50" r="50" fill="#C9A961" opacity="0.2"/>
-      <circle cx="50" cy="50" r="30" fill="#C9A961"/>
-    </g>
-    
-  </g>
+  <!-- Neck & Head -->
+  <rect x="270" y="390" width="30" height="50" fill="#DDB896"/>
+  <path d="M 265,395 C 265,340 315,340 315,395 Z" fill="#1B2A4A"/> <!-- Modern Hair Style -->
+  
+  <!-- Focused Facial Profile -->
+  <path d="M 295,400 L 310,405 L 295,415 Z" fill="#DDB896"/> <!-- Nose -->
+  <!-- Glasses -->
+  <rect x="285" y="395" width="14" height="10" rx="2" fill="none" stroke="#C9A961" stroke-width="2"/>
+
+  <!-- Raised Arm Drawing/Pointing at Timeline -->
+  <!-- Upper Arm -->
+  <path d="M 310,440 L 370,330" fill="none" stroke="#1B2A4A" stroke-width="24" stroke-linecap="round"/>
+  <!-- Lower Arm & Marker -->
+  <path d="M 370,330 L 420,280" fill="none" stroke="#DDB896" stroke-width="16" stroke-linecap="round"/>
+  <!-- Marker Pen (Champagne Gold Accent) -->
+  <line x1="415" y1="285" x2="435" y2="265" stroke="#C9A961" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Other Arm / Hand resting or gesturing -->
+  <path d="M 230,460 L 190,520" fill="none" stroke="#1B2A4A" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="185" cy="525" r="10" fill="#DDB896"/>
+
+  <!-- Seated Team Members (Background Right - Silhouettes / Minimalist Flat Shapes) -->
+  <!-- Team Member 1 -->
+  <rect x="940" y="490" width="70" height="100" rx="20" fill="#3D8B8B" opacity="0.8"/>
+  <circle cx="975" cy="455" r="22" fill="#DDB896"/>
+  <path d="M 955,445 C 955,425 995,425 995,445 Z" fill="#1B2A4A"/>
+
+  <!-- Team Member 2 -->
+  <rect x="1030" y="510" width="70" height="90" rx="20" fill="#1B2A4A" opacity="0.9"/>
+  <circle cx="1065" cy="475" r="22" fill="#DDB896"/>
+  <path d="M 1045,465 C 1045,445 1085,445 1085,465 Z" fill="#C9A961"/>
+
+  <!-- Team Member 3 (Partially visible) -->
+  <rect x="1120" y="530" width="70" height="70" rx="20" fill="#3D8B8B" opacity="0.5"/>
+  <circle cx="1155" cy="495" r="20" fill="#DDB896"/>
+  <path d="M 1135,485 C 1135,465 1175,465 1175,485 Z" fill="#1B2A4A"/>
+
+  <!-- Meeting Table Minimalist Edge -->
+  <path d="M 900,560 L 1240,560 L 1280,640 L 860,640 Z" fill="#1B2A4A" opacity="0.1"/>
+  <line x1="900" y1="560" x2="1240" y2="560" stroke="#C9A961" stroke-width="4"/>
+
+  <!-- Tabletop Accessories (Notebook / Tablet) -->
+  <rect x="980" y="565" width="50" height="35" rx="3" fill="#FFFFFF" stroke="#3D8B8B" stroke-width="2"/>
+  <line x1="990" y1="575" x2="1020" y2="575" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="990" y1="585" x2="1010" y2="585" stroke="#C9A961" stroke-width="2" stroke-linecap="round"/>
+
+  <circle cx="1070" cy="580" r="12" fill="none" stroke="#C9A961" stroke-width="3"/>
+
+  <!-- Foreground Floor Shadow for Manager -->
+  <ellipse cx="270" cy="586" rx="70" ry="12" fill="#1B2A4A" opacity="0.15"/>
 </svg>

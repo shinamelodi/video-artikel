@@ -3,22 +3,24 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 import streamlit as st
 from PIL import Image
 
 st.set_page_config(
-    page_title="Studio Kerangka & Ilustrasi Video — Sobat Pengadaan",
+    page_title="Studio Kerangka, Suara & Ilustrasi Video — Sobat Pengadaan",
     page_icon="🎬",
     layout="wide",
 )
 
 PATH_ARTIKEL_JSON = Path("src/artikel.json")
 FOLDER_GAMBAR_PUBLIC = Path("public/images")
+FOLDER_AUDIO_PUBLIC = Path("public/audio")
 
 PILIHAN_TATA_LETAK = ["checklist", "baris", "alur", "siklus", "jembatan", "peta_konsep"]
-PILIHAN_TIPE_CERITA = ["pembuka", "masalah", "solusi", "analogi", "kutipan", "kesimpulan"]
+PILIHAN_TIPE_CERITA = ["pencarian", "urgensi", "perbandingan", "definisi", "alur_pbj"]
 PILIHAN_IKON = [
     "dokumen",
     "timbangan",
@@ -30,7 +32,32 @@ PILIHAN_IKON = [
     "jalan_bercabang",
     "perisai_aturan",
 ]
-PILIHAN_SUARA = ["id-ID-ArdiNeural", "id-ID-GadisNeural"]
+
+PILIHAN_MESIN_SUARA = [
+    "Gemini TTS Ekspresif (AI Studio)",
+    "Edge-TTS Standar (Offline)",
+]
+
+PILIHAN_SUARA_GEMINI = {
+    "Aoede (Wanita — Hangat & Ekspresif)": "Aoede",
+    "Kore (Wanita — Tegas & Informatif)": "Kore",
+    "Puck (Pria — Santai & Antusias)": "Puck",
+    "Charon (Pria — Berwibawa & Tenang)": "Charon",
+}
+
+PILIHAN_SUARA_EDGE = ["id-ID-GadisNeural", "id-ID-ArdiNeural"]
+
+GAYA_BICARA_PRESET = {
+    "Host Edukasi Santai & Ekspresif (Ala Notebook)": (
+        "Bacakan naskah berikut dalam Bahasa Indonesia dengan gaya host video edukasi yang hangat, "
+        "ekspresif, komunikatif, artikulatif, tempo dinamis, dan berikan penekanan intonasi alami "
+        "pada kalimat tanya, poin penting, maupun peringatan."
+    ),
+    "Presenter Formal & Berwibawa": (
+        "Bacakan naskah berikut dalam Bahasa Indonesia dengan gaya presenter edukasi kebijakan publik "
+        "yang jelas, tenang, berwibawa, terstruktur, dan mudah dipahami."
+    ),
+}
 
 GAYA_VISUAL_PRESET = {
     "Sobat Pengadaan (Minimalist Flat Vector)": (
@@ -44,6 +71,32 @@ GAYA_VISUAL_PRESET = {
         "friendly instructional diagram style, NO text or letters inside the image."
     ),
 }
+
+
+# ==========================================
+# BANTUAN RETRY GEMINI API (TAHAN ERROR 503)
+# ==========================================
+def panggil_gemini_tahan_503(client, contents, config=None, daftar_model=None):
+    if daftar_model is None:
+        daftar_model = ["gemini-3.5-flash-lite", "gemini-3-flash", "gemini-2.5-flash-lite"]
+    error_terakhir = None
+
+    for nama_model in daftar_model:
+        for _ in range(2):
+            try:
+                return client.models.generate_content(
+                    model=nama_model,
+                    contents=contents,
+                    config=config,
+                )
+            except Exception as err:
+                error_terakhir = err
+                pesan = str(err)
+                if "503" in pesan or "UNAVAILABLE" in pesan or "overloaded" in pesan.lower():
+                    time.sleep(2)
+                    continue
+                break
+    raise error_terakhir
 
 
 # ==========================================
@@ -122,20 +175,28 @@ def estimasi_durasi(narasi: str) -> float:
     return round(max(6.0, (jumlah_kata * 0.44) + 1.8), 1)
 
 
-def buat_timings_awal(poin_list: list[str]) -> list[dict]:
+def buat_timings_awal(poin_list: list[str], total_durasi_target: float | None = None) -> list[dict]:
     timings = []
     waktu = 0.0
     for p in poin_list:
         kalimat = p.strip()
         if not kalimat.endswith((".", "!", "?")):
             kalimat += "."
-        dur = round(max(2.2, len(kalimat.split()) * 0.44), 2)
+        dur = max(2.0, len(kalimat.split()) * 0.44)
         timings.append({
             "teks": kalimat,
             "mulai": round(waktu, 2),
             "selesai": round(waktu + dur, 2),
         })
         waktu += dur
+
+    if total_durasi_target and waktu > 0 and timings:
+        rasio = total_durasi_target / waktu
+        for t in timings:
+            t["mulai"] = round(t["mulai"] * rasio, 2)
+            t["selesai"] = round(t["selesai"] * rasio, 2)
+        timings[-1]["selesai"] = round(total_durasi_target, 2)
+
     return timings
 
 
@@ -190,8 +251,9 @@ def konversi_teks_ke_kerangka(
             potongan = semua_poin[i : i + 4]
             blok_adegan.append((f"BAGIAN {len(blok_adegan) + 1}: {potongan[0][:36].upper()}", potongan))
 
-    narasi_cover = f"Selamat datang di {brand}. Kali ini kita akan membahas {judul_utama}. {tagline}."
+    narasi_cover = f"Halo {brand}! Kali ini kita akan membahas {judul_utama}. Yuk simak penjelasan ringkasnya!"
     scenes = []
+    urutan_cerita = ["pencarian", "urgensi", "definisi", "alur_pbj", "perbandingan"]
 
     for idx, (j_scene, p_list) in enumerate(blok_adegan, start=1):
         poin_bersih = p_list[:5] if p_list else [j_scene.capitalize()]
@@ -213,7 +275,8 @@ def konversi_teks_ke_kerangka(
             "id": f"scene-{idx}",
             "judul": j_scene,
             "tataLetak": deteksi_tata_letak(j_scene, poin_bersih),
-            "tipeCerita": "masalah" if idx == 1 else ("kesimpulan" if idx == len(blok_adegan) else "solusi"),
+            "tipeCerita": urutan_cerita[(idx - 1) % len(urutan_cerita)],
+            "kutipan": poin_bersih[0],
             "promptIlustrasi": f"Conceptual flat vector illustration about {j_scene.lower()}, clean business scene",
             "elemen": elemen,
             "poin": poin_bersih,
@@ -237,9 +300,9 @@ def konversi_teks_ke_kerangka(
             "narasi": narasi_cover,
             "durasiDetik": estimasi_durasi(narasi_cover),
             "timings": buat_timings_awal([
-                f"Selamat datang di {brand}",
-                f"Kali ini kita akan membahas {judul_utama}",
-                tagline,
+                f"Halo {brand}!",
+                f"Kali ini kita akan membahas {judul_utama}.",
+                "Yuk simak penjelasan ringkasnya!",
             ]),
         },
         "scenes": scenes,
@@ -249,7 +312,7 @@ def konversi_teks_ke_kerangka(
             "narasi": narasi_outro,
             "durasiDetik": estimasi_durasi(narasi_outro),
             "timings": buat_timings_awal([
-                f"Terima kasih telah menyimak bersama {brand}",
+                f"Terima kasih telah menyimak bersama {brand}.",
                 tagline,
                 "Sampai jumpa di pembahasan berikutnya!",
             ]),
@@ -260,89 +323,6 @@ def konversi_teks_ke_kerangka(
 # ==========================================
 # KONVERTER & PERANGKUM OTOMATIS GEMINI AI
 # ==========================================
-GEMINI_MODEL_FALLBACKS = [
-    "gemini-3.5-flash-lite",
-    "gemini-2.5-flash-lite",
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-]
-
-
-def _apakah_error_sementara(pesan: str) -> bool:
-    p = pesan.upper()
-    return any(
-        kata in p
-        for kata in (
-            "503",
-            "UNAVAILABLE",
-            "HIGH DEMAND",
-            "OVERLOADED",
-            "429",
-            "RESOURCE_EXHAUSTED",
-            "RATE LIMIT",
-            "500",
-            "INTERNAL",
-            "DEADLINE_EXCEEDED",
-            "TIMEOUT",
-            "TEMPORARILY",
-        )
-    )
-
-
-def _apakah_error_model_tidak_tersedia(pesan: str) -> bool:
-    p = pesan.upper()
-    return any(kata in p for kata in ("404", "NOT_FOUND", "IS NOT FOUND", "NOT SUPPORTED"))
-
-
-def _apakah_error_autentikasi(pesan: str) -> bool:
-    p = pesan.upper()
-    return any(kata in p for kata in ("API_KEY_INVALID", "INVALID API KEY", "401", "403", "PERMISSION_DENIED"))
-
-
-def panggil_gemini_dengan_fallback(
-    client,
-    contents,
-    config,
-    daftar_model: list[str] | None = None,
-    maks_percobaan_per_model: int = 2,
-    jeda_awal: float = 1.5,
-):
-    """Memanggil Gemini API dengan auto-retry (backoff) dan fallback ke model cadangan."""
-    kandidat = daftar_model or GEMINI_MODEL_FALLBACKS
-    error_terakhir: Exception | None = None
-
-    for model_id in kandidat:
-        for percobaan in range(1, maks_percobaan_per_model + 1):
-            try:
-                return client.models.generate_content(
-                    model=model_id,
-                    contents=contents,
-                    config=config,
-                )
-            except Exception as err:
-                error_terakhir = err
-                pesan = str(err)
-
-                if _apakah_error_autentikasi(pesan):
-                    raise
-
-                if _apakah_error_model_tidak_tersedia(pesan):
-                    break
-
-                if _apakah_error_sementara(pesan):
-                    if percobaan < maks_percobaan_per_model:
-                        time.sleep(jeda_awal * (2 ** (percobaan - 1)))
-                        continue
-                    break
-
-                # Error lain yang bukan transient/not-found tetap coba fallback model berikutnya
-                break
-
-    raise RuntimeError(
-        f"Semua model cadangan Gemini ({', '.join(kandidat)}) gagal merespons. Error terakhir: {error_terakhir}"
-    )
-
-
 def rangkum_dengan_gemini(
     api_key: str,
     teks_mentah: str,
@@ -363,18 +343,20 @@ Anda adalah penulis naskah video edukasi profesional untuk kanal "{brand}" denga
 Tugas Anda adalah merangkum artikel atau dokumen regulasi berikut menjadi kerangka video terstruktur dalam format JSON valid.
 
 ATURAN PENYUSUNAN:
-1. Buat tepat sekitar {jumlah_adegan} adegan inti (`scenes`) yang padat, jelas, runtut dari masalah -> dasar aturan -> penjelasan inti -> contoh/batas -> kesimpulan.
-2. Untuk setiap adegan:
+1. Buat tepat sekitar {jumlah_adegan} adegan inti (`scenes`) yang padat, jelas, dan runtut (mulai dari pancingan masalah -> dasar aturan -> penjelasan inti -> perbandingan/contoh -> kesimpulan).
+2. Gaya Bahasa `narasi` (Voice-Over Ekspresif ala Host Edukasi):
+   - Tulis `narasi` dengan gaya host video edukasi Indonesia yang hidup, komunikatif, dan mengalir alami (gunakan kalimat pancingan, pertanyaan retoris singkat seperti "Pernah bingung nggak sih...?", kata transisi alami seperti "Nah,", "Tapi tunggu dulu,", "Penting dicatat nih,", serta tanda baca `,`, `—`, `!`, `?` untuk mengatur intonasi).
+   - EJAAN FONETIK KHUSUS DI KOLOM `narasi`: Agar mesin Text-to-Speech tidak salah melafalkan singkatan/kode teknis, tuliskan pelafalannya secara jelas di `narasi` (contoh: "K/L/PD" tulis "K-L-P-D", "SPPBJ" tulis "S-P-P-B-J", "BAST" tulis "B-A-S-T", "V6" tulis "versi enam", "Rp200 juta" tulis "dua ratus juta rupiah"). Sementara pada kolom `poin` dan `judul` di layar, tetap gunakan penulisan resmi yang ringkas.
+3. Untuk setiap adegan:
    - `judul`: huruf kapital singkat & tegas (maksimal 65 karakter).
    - `tataLetak`: pilih salah satu dari {PILIHAN_TATA_LETAK} (untuk Template 4 Explainer).
    - `tipeCerita`: pilih salah satu dari {PILIHAN_TIPE_CERITA} (untuk Template 6 Storytelling).
-   - `kutipan`: kalimat highlight singkat 1 baris (opsional, berguna saat tipeCerita = "kutipan" atau "analogi").
-   - `poin`: array berisi 3 sampai 4 poin ringkas di layar (masing-masing maksimal 130 karakter agar tidak penuh di layar).
-   - `narasi`: naskah voice-over bahasa Indonesia yang mengalir alami, komunikatif, enak didengar, dan menjelaskan seluruh `poin` pada adegan tersebut.
+   - `kutipan`: kalimat highlight inti 1 baris untuk kotak kutipan di Template 6.
+   - `poin`: array berisi 3 sampai 4 poin ringkas di layar (masing-masing maksimal 125 karakter).
    - `elemen`: array berisi 3 sampai 4 objek `{{"ikon": "...", "label": "2-3 KATA KAPITAL"}}` dengan `ikon` dipilih dari {PILIHAN_IKON}.
    - `promptIlustrasi`: deskripsi visual dalam Bahasa Inggris (15-25 kata) untuk membuat ilustrasi adegan tersebut (untuk Template T3, T5, dan T6). Jangan masukkan perintah teks/tulisan di dalam gambar.
-3. Pada `cover`, buat `judul` utama (kapital), `subjudul`, `narasi` pembuka hangat, dan `promptIlustrasi` sampul dalam Bahasa Inggris.
-4. Pada `outro`, buat `judul`, `pesan` ajakan simpan/bagikan, dan `narasi` penutup.
+4. Pada `cover`, buat `judul` utama (kapital), `subjudul` (ringkasan topik 1 kalimat, jangan sama persis dengan tagline), `narasi` pembuka yang antusias, dan `promptIlustrasi` sampul dalam Bahasa Inggris.
+5. Pada `outro`, buat `judul`, `pesan` ajakan simpan/bagikan, dan `narasi` penutup yang hangat.
 
 KELUARKAN HANYA JSON MURNI DENGAN STRUKTUR PERSIS SEPERTI INI:
 {{
@@ -388,7 +370,7 @@ KELUARKAN HANYA JSON MURNI DENGAN STRUKTUR PERSIS SEPERTI INI:
     {{
       "judul": "...",
       "tataLetak": "checklist",
-      "tipeCerita": "masalah",
+      "tipeCerita": "pencarian",
       "kutipan": "...",
       "poin": ["...", "..."],
       "narasi": "...",
@@ -406,24 +388,25 @@ KELUARKAN HANYA JSON MURNI DENGAN STRUKTUR PERSIS SEPERTI INI:
 }}
 """
 
-    respons = panggil_gemini_dengan_fallback(
-        client=client,
+    respons = panggil_gemini_tahan_503(
+        client,
         contents=[prompt_sistem, f"NASKAH ARTIKEL SUMBER:\n\n{teks_mentah[:45000]}"],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
-            temperature=0.4,
+            temperature=0.45,
         ),
     )
 
     hasil_ai = json.loads(respons.text)
 
-    # Susun menjadi format lengkap artikel.json
     cover_ai = hasil_ai.get("cover", {})
-    narasi_cov = cover_ai.get("narasi") or f"Selamat datang di {brand}. {tagline}."
+    narasi_cov = cover_ai.get("narasi") or f"Halo {brand}! {tagline}."
     cov_kalimat = [k.strip() for k in re.split(r"(?<=[.!?])\s+", narasi_cov) if k.strip()]
     timings_cov = buat_timings_awal(cov_kalimat or [narasi_cov])
 
     scenes_final = []
+    urutan_cerita = ["pencarian", "urgensi", "definisi", "alur_pbj", "perbandingan"]
+
     for idx, sc in enumerate(hasil_ai.get("scenes", []), start=1):
         poin_list = [str(p).strip() for p in sc.get("poin", []) if str(p).strip()][:5]
         if not poin_list:
@@ -446,7 +429,7 @@ KELUARKAN HANYA JSON MURNI DENGAN STRUKTUR PERSIS SEPERTI INI:
             })
 
         tl = sc.get("tataLetak") if sc.get("tataLetak") in PILIHAN_TATA_LETAK else deteksi_tata_letak(sc.get("judul", ""), poin_list)
-        tc = sc.get("tipeCerita") if sc.get("tipeCerita") in PILIHAN_TIPE_CERITA else ("masalah" if idx == 1 else "solusi")
+        tc = sc.get("tipeCerita") if sc.get("tipeCerita") in PILIHAN_TIPE_CERITA else urutan_cerita[(idx - 1) % len(urutan_cerita)]
 
         scene_obj = {
             "id": f"scene-{idx}",
@@ -479,7 +462,7 @@ KELUARKAN HANYA JSON MURNI DENGAN STRUKTUR PERSIS SEPERTI INI:
         "suara": suara,
         "cover": {
             "judul": str(cover_ai.get("judul", "MATERI EDUKASI")).upper(),
-            "subjudul": str(cover_ai.get("subjudul", tagline)),
+            "subjudul": str(cover_ai.get("subjudul", "Panduan Ringkas & Praktis")),
             "promptIlustrasi": cover_ai.get("promptIlustrasi", "Clean editorial flat vector cover illustration"),
             "narasi": narasi_cov,
             "durasiDetik": round((timings_cov[-1]["selesai"] if timings_cov else 8.0) + 0.6, 1),
@@ -494,6 +477,167 @@ KELUARKAN HANYA JSON MURNI DENGAN STRUKTUR PERSIS SEPERTI INI:
             "timings": timings_out,
         },
     }
+
+
+# ==========================================
+# GENERATOR SUARA EKSPRESIF (GEMINI TTS + FFMPEG)
+# ==========================================
+def ukur_durasi_mp3(path_mp3: Path, teks_cadangan: str) -> float:
+    try:
+        hasil = subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(path_mp3),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return round(float(hasil.stdout.strip()), 2)
+    except Exception:
+        return estimasi_durasi(teks_cadangan)
+
+
+def sintesis_satu_audio_gemini(
+    client,
+    teks_narasi: str,
+    arahan_gaya_suara: str,
+    voice_name: str,
+    path_mp3_output: Path,
+) -> float:
+    from google.genai import types
+
+    FOLDER_AUDIO_PUBLIC.mkdir(parents=True, exist_ok=True)
+    prompt_tts = f"{arahan_gaya_suara}\n\nNaskah:\n{teks_narasi.strip()}"
+
+    respons = panggil_gemini_tahan_503(
+        client,
+        contents=prompt_tts,
+        config=types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                        voice_name=voice_name
+                    )
+                )
+            ),
+        ),
+        daftar_model=["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"],
+    )
+
+    audio_bytes = None
+    for cand in respons.candidates or []:
+        for part in cand.content.parts or []:
+            if part.inline_data and part.inline_data.data:
+                audio_bytes = part.inline_data.data
+                break
+        if audio_bytes:
+            break
+
+    if not audio_bytes:
+        raise RuntimeError("Model Gemini TTS tidak mengembalikan data audio.")
+
+    is_wav = audio_bytes[:4] == b"RIFF"
+    suffix_tmp = ".wav" if is_wav else ".pcm"
+
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix_tmp) as tmp_f:
+        tmp_f.write(audio_bytes)
+        path_tmp = Path(tmp_f.name)
+
+    try:
+        if is_wav:
+            cmd = [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(path_tmp),
+                "-ar",
+                "44100",
+                "-ac",
+                "2",
+                "-b:a",
+                "192k",
+                str(path_mp3_output),
+            ]
+        else:
+            # Gemini TTS mengembalikan raw PCM 24kHz 16-bit mono
+            cmd = [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "s16le",
+                "-ar",
+                "24000",
+                "-ac",
+                "1",
+                "-i",
+                str(path_tmp),
+                "-ar",
+                "44100",
+                "-ac",
+                "2",
+                "-b:a",
+                "192k",
+                str(path_mp3_output),
+            ]
+        subprocess.run(cmd, capture_output=True, text=True, check=True)
+    finally:
+        if path_tmp.exists():
+            path_tmp.unlink()
+
+    return ukur_durasi_mp3(path_mp3_output, teks_narasi)
+
+
+def generate_semua_suara_gemini(
+    api_key: str,
+    kerangka: dict,
+    voice_name: str,
+    arahan_gaya_suara: str,
+) -> dict:
+    from google import genai
+
+    client = genai.Client(api_key=api_key.strip())
+
+    # 1. Cover
+    narasi_cov = kerangka["cover"].get("narasi", "")
+    if narasi_cov.strip():
+        dur_cov = sintesis_satu_audio_gemini(
+            client, narasi_cov, arahan_gaya_suara, voice_name, FOLDER_AUDIO_PUBLIC / "cover.mp3"
+        )
+        kerangka["cover"]["durasiDetik"] = round(dur_cov + 0.5, 1)
+        kal_cov = [k.strip() for k in re.split(r"(?<=[.!?])\s+", narasi_cov) if k.strip()]
+        kerangka["cover"]["timings"] = buat_timings_awal(kal_cov or [narasi_cov], dur_cov)
+
+    # 2. Setiap Scene
+    for sc in kerangka.get("scenes", []):
+        narasi_sc = sc.get("narasi", "")
+        if narasi_sc.strip():
+            dur_sc = sintesis_satu_audio_gemini(
+                client, narasi_sc, arahan_gaya_suara, voice_name, FOLDER_AUDIO_PUBLIC / f"{sc['id']}.mp3"
+            )
+            sc["durasiDetik"] = round(dur_sc + 0.5, 1)
+            kal_sc = [k.strip() for k in re.split(r"(?<=[.!?])\s+", narasi_sc) if k.strip()]
+            sc["timings"] = buat_timings_awal(kal_sc or sc.get("poin", [narasi_sc]), dur_sc)
+
+    # 3. Outro
+    narasi_out = kerangka["outro"].get("narasi", "")
+    if narasi_out.strip():
+        dur_out = sintesis_satu_audio_gemini(
+            client, narasi_out, arahan_gaya_suara, voice_name, FOLDER_AUDIO_PUBLIC / "outro.mp3"
+        )
+        kerangka["outro"]["durasiDetik"] = round(dur_out + 0.5, 1)
+        kal_out = [k.strip() for k in re.split(r"(?<=[.!?])\s+", narasi_out) if k.strip()]
+        kerangka["outro"]["timings"] = buat_timings_awal(kal_out or [narasi_out], dur_out)
+
+    simpan_ke_artikel_json(kerangka)
+    return kerangka
 
 
 # ==========================================
@@ -527,7 +671,7 @@ def buat_ilustrasi_ai(api_key: str, prompt_dasar: str, arahan_gaya: str, nama_fi
     except Exception:
         pass
 
-    # 2. Fallback Free Tier: Buat ilustrasi Flat-Vector SVG via gemini-3.5-flash-lite
+    # 2. Fallback Free Tier: Buat ilustrasi Flat-Vector SVG via Gemini teks
     nama_svg = Path(nama_file_output).with_suffix(".svg").name
     path_svg = FOLDER_GAMBAR_PUBLIC / nama_svg
 
@@ -543,8 +687,8 @@ ATURAN DESAIN WAJIB:
 5. Keluarkan HANYA kode XML <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">...</svg> murni tanpa tanda ```xml atau penjelasan apa pun.
 """
 
-    respons_svg = panggil_gemini_dengan_fallback(
-        client=client,
+    respons_svg = panggil_gemini_tahan_503(
+        client,
         contents=prompt_svg,
         config=types.GenerateContentConfig(temperature=0.3),
     )
@@ -558,13 +702,14 @@ ATURAN DESAIN WAJIB:
         raise RuntimeError("Gagal menyusun kode ilustrasi vektor SVG dari respons AI.")
 
     svg_bersih = match_svg.group(1)
-    if 'xmlns=' not in svg_bersih:
-        svg_bersih = svg_bersih.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+    if "xmlns=" not in svg_bersih:
+        svg_bersih = svg_bersih.replace("<svg", '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"', 1)
 
     with open(path_svg, "w", encoding="utf-8") as f:
         f.write(svg_bersih)
 
     return f"images/{nama_svg}"
+
 
 def muat_artikel_eksisting() -> dict:
     if PATH_ARTIKEL_JSON.exists():
@@ -589,8 +734,8 @@ if "versi_kerangka" not in st.session_state:
 if "file_terakhir" not in st.session_state:
     st.session_state.file_terakhir = ""
 
-st.title("🎬 Generator Kerangka & Ilustrasi Video Artikel")
-st.caption("Unggah artikel → Rangkum otomatis dengan Gemini AI → Buat ilustrasi T3–T6 → Sinkron ke `src/artikel.json`.")
+st.title("🎬 Studio Kerangka, Suara Ekspresif & Ilustrasi Video")
+st.caption("Unggah artikel → Rangkum gaya host edukasi → Buat suara ekspresif & ilustrasi T3–T6 → Sinkron ke `src/artikel.json`.")
 
 with st.sidebar:
     st.header("🔑 Koneksi Google AI Studio")
@@ -598,38 +743,80 @@ with st.sidebar:
         "Gemini API Key",
         value=os.environ.get("GEMINI_API_KEY", ""),
         type="password",
-        help="Ambil API Key gratis dari aistudio.google.com",
+        help="Ambil API Key dari aistudio.google.com",
     )
     gaya_pilihan = st.selectbox("Gaya Ilustrasi (T3–T6)", list(GAYA_VISUAL_PRESET.keys()))
     arahan_gaya_aktif = GAYA_VISUAL_PRESET[gaya_pilihan]
 
     st.divider()
-    st.header("⚙️ Pengaturan Dasar Video")
+    st.header("🎙️ Pengaturan Suara Narator")
+    mesin_suara = st.radio("Mesin Suara", PILIHAN_MESIN_SUARA, index=0)
+
     data_awal = st.session_state.kerangka
+    if mesin_suara.startswith("Gemini"):
+        label_suara_gemini = st.selectbox("Karakter Suara Gemini", list(PILIHAN_SUARA_GEMINI.keys()))
+        voice_gemini_aktif = PILIHAN_SUARA_GEMINI[label_suara_gemini]
+        gaya_bicara_pilihan = st.selectbox("Gaya Intonasi Bicara", list(GAYA_BICARA_PRESET.keys()))
+        arahan_bicara_aktif = GAYA_BICARA_PRESET[gaya_bicara_pilihan]
+        suara_input = data_awal.get("suara", "id-ID-GadisNeural")
+    else:
+        suara_input = st.selectbox(
+            "Suara Edge-TTS",
+            PILIHAN_SUARA_EDGE,
+            index=PILIHAN_SUARA_EDGE.index(data_awal.get("suara", "id-ID-GadisNeural"))
+            if data_awal.get("suara") in PILIHAN_SUARA_EDGE
+            else 0,
+        )
+
+    st.divider()
+    st.header("⚙️ Identitas Kanal")
     brand_input = st.text_input("Brand / Kanal", value=data_awal.get("brand", "Sobat Pengadaan"))
     tagline_input = st.text_input("Tagline", value=data_awal.get("tagline", "Memahami Aturan, Memudahkan Pengadaan"))
-    suara_input = st.selectbox(
-        "Suara Narator (Edge-TTS)",
-        PILIHAN_SUARA,
-        index=PILIHAN_SUARA.index(data_awal.get("suara", "id-ID-ArdiNeural"))
-        if data_awal.get("suara") in PILIHAN_SUARA
-        else 0,
-    )
     logo_input = st.checkbox("Tampilkan Logo", value=bool(data_awal.get("tampilkanLogo", True)))
     sub_input = st.checkbox("Tampilkan Subtitle Dinamis", value=bool(data_awal.get("tampilkanSubtitle", True)))
 
     st.divider()
     st.subheader("🚀 Pemrosesan Lanjutan")
-    if st.button("🎙️ 1. Generate Suara (TTS)", use_container_width=True):
-        with st.spinner("Menjalankan generator suara Edge-TTS..."):
-            hasil = subprocess.run("npm run suara", shell=True, capture_output=True, text=True)
-            if hasil.returncode == 0:
-                st.session_state.kerangka = muat_artikel_eksisting()
-                st.session_state.versi_kerangka += 1
-                st.success("Audio narasi & timing berhasil diperbarui!")
-                st.rerun()
+    if st.button("🎙️ 1. Generate Suara & Timing", type="primary", use_container_width=True):
+        if not st.session_state.kerangka:
+            st.warning("Kerangka video masih kosong.")
+        elif mesin_suara.startswith("Gemini"):
+            if not api_key_input.strip():
+                st.error("Masukkan **Gemini API Key** di atas, atau pilih **Edge-TTS Standar (Offline)**.")
             else:
-                st.error(f"Gagal menjalankan `npm run suara`:\n{hasil.stderr or hasil.stdout}")
+                try:
+                    with st.spinner(f"Membuat narasi ekspresif ({voice_gemini_aktif}) & menyelaraskan timing..."):
+                        kerangka_updated = generate_semua_suara_gemini(
+                            api_key=api_key_input,
+                            kerangka=st.session_state.kerangka,
+                            voice_name=voice_gemini_aktif,
+                            arahan_gaya_suara=arahan_bicara_aktif,
+                        )
+                    st.session_state.kerangka = kerangka_updated
+                    st.session_state.versi_kerangka += 1
+                    st.success("✅ Audio Gemini TTS ekspresif (.mp3 44.1kHz) & timing berhasil diperbarui!")
+                    st.rerun()
+                except Exception as err_tts:
+                    st.warning(f"Gemini TTS gagal ({err_tts}). Beralih otomatis ke cadangan `npm run suara`...")
+                    hasil = subprocess.run("npm run suara", shell=True, capture_output=True, text=True)
+                    if hasil.returncode == 0:
+                        st.session_state.kerangka = muat_artikel_eksisting()
+                        st.session_state.versi_kerangka += 1
+                        st.success("✅ Berhasil menggunakan cadangan Edge-TTS!")
+                        st.rerun()
+                    else:
+                        st.error(f"Gagal menjalankan cadangan TTS:\n{hasil.stderr or hasil.stdout}")
+        else:
+            with st.spinner("Menjalankan generator suara Edge-TTS..."):
+                simpan_ke_artikel_json(st.session_state.kerangka)
+                hasil = subprocess.run("npm run suara", shell=True, capture_output=True, text=True)
+                if hasil.returncode == 0:
+                    st.session_state.kerangka = muat_artikel_eksisting()
+                    st.session_state.versi_kerangka += 1
+                    st.success("✅ Audio Edge-TTS & timing berhasil diperbarui!")
+                    st.rerun()
+                else:
+                    st.error(f"Gagal menjalankan `npm run suara`:\n{hasil.stderr or hasil.stdout}")
 
     if st.button("🖥️ 2. Buka Remotion Studio", use_container_width=True):
         subprocess.Popen("npm start", shell=True)
@@ -675,14 +862,14 @@ with tab_upload:
 
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
-        if st.button("✨ Rangkum & Susun Otomatis dengan Gemini AI", type="primary", use_container_width=True):
+        if st.button("✨ Rangkum Gaya Host Ekspresif (Gemini AI)", type="primary", use_container_width=True):
             if not teks_area.strip():
                 st.warning("Silakan unggah file atau tempelkan teks terlebih dahulu.")
             elif not api_key_input.strip():
                 st.error("Masukkan **Gemini API Key** di sidebar kiri untuk menggunakan fitur perangkum AI.")
             else:
                 try:
-                    with st.spinner("Gemini AI sedang merangkum artikel, menyusun narasi, ikon T4, dan prompt ilustrasi T3–T6..."):
+                    with st.spinner("Gemini AI sedang menyusun naskah gaya host ekspresif, ikon T4, dan prompt ilustrasi T3–T6..."):
                         kerangka_ai = rangkum_dengan_gemini(
                             api_key=api_key_input,
                             teks_mentah=teks_area,
@@ -697,8 +884,8 @@ with tab_upload:
                     simpan_ke_artikel_json(kerangka_ai)
                     st.session_state.versi_kerangka += 1
                     st.session_state["notif_konversi"] = (
-                        f"✅ Berhasil merangkum menjadi {len(kerangka_ai['scenes'])} adegan dengan Gemini AI! "
-                        "Silakan cek **Tab 2** untuk mengedit atau **Tab 3** untuk membuat ilustrasinya."
+                        f"✅ Berhasil menyusun {len(kerangka_ai['scenes'])} adegan dengan narasi ekspresif! "
+                        "Lanjutkan ke **Tab 2/3** atau klik **1. Generate Suara & Timing** di sidebar."
                     )
                     st.rerun()
                 except Exception as e:
@@ -775,8 +962,8 @@ with tab_editor:
                     idx_tl = PILIHAN_TATA_LETAK.index(sc.get("tataLetak", "checklist")) if sc.get("tataLetak") in PILIHAN_TATA_LETAK else 0
                     sc["tataLetak"] = st.selectbox("Tata Letak (T4)", PILIHAN_TATA_LETAK, index=idx_tl, key=f"tl_{v}_{i}")
                 with col_c:
-                    idx_tc = PILIHAN_TIPE_CERITA.index(sc.get("tipeCerita", "solusi")) if sc.get("tipeCerita") in PILIHAN_TIPE_CERITA else 2
-                    sc["tipeCerita"] = st.selectbox("Gaya Cerita (T6)", PILIHAN_TIPE_CERITA, index=idx_tc, key=f"tc_{v}_{i}")
+                    idx_tc = PILIHAN_TIPE_CERITA.index(sc.get("tipeCerita", "pencarian")) if sc.get("tipeCerita") in PILIHAN_TIPE_CERITA else 0
+                    sc["tipeCerita"] = st.selectbox("Tipe Adegan (T6)", PILIHAN_TIPE_CERITA, index=idx_tc, key=f"tc_{v}_{i}")
                 with col_d:
                     sc["durasiDetik"] = st.number_input(
                         "Durasi (dtk)",
@@ -786,6 +973,12 @@ with tab_editor:
                         step=0.5,
                         key=f"dur_{v}_{i}",
                     )
+
+                sc["kutipan"] = st.text_input(
+                    "Kutipan Inti Adegan (T6)",
+                    value=sc.get("kutipan", ""),
+                    key=f"kut_{v}_{i}",
+                )
 
                 poin_teks = "\n".join(sc.get("poin", []))
                 poin_baru = st.text_area(
@@ -797,9 +990,9 @@ with tab_editor:
                 sc["poin"] = [p.strip() for p in poin_baru.splitlines() if p.strip()]
 
                 sc["narasi"] = st.text_area(
-                    "Narasi Suara (TTS)",
+                    "Narasi Suara (TTS — gunakan ejaan fonetik untuk singkatan)",
                     value=sc.get("narasi", ""),
-                    height=90,
+                    height=95,
                     key=f"nar_{v}_{i}",
                 )
 
@@ -838,7 +1031,8 @@ with tab_editor:
                 "id": f"scene-{nomor_baru}",
                 "judul": f"BAGIAN {nomor_baru}: JUDUL ADEGAN BARU",
                 "tataLetak": "checklist",
-                "tipeCerita": "solusi",
+                "tipeCerita": "definisi",
+                "kutipan": "Ringkasan inti adegan ditampilkan di sini.",
                 "promptIlustrasi": "Clean minimalist flat vector business illustration",
                 "elemen": [{"ikon": "dokumen", "label": "POIN UTAMA", "detik": 0.1}],
                 "poin": ["Tuliskan poin pertama di sini", "Tuliskan poin kedua di sini"],
@@ -897,9 +1091,8 @@ with tab_ilustrasi:
         st.info("Belum ada data kerangka. Silakan buat kerangka di Tab 1 terlebih dahulu.")
     else:
         st.markdown(
-            "Ilustrasi yang dibuat otomatis disimpan ke **`public/images/`** dan langsung ditautkan ke field `gambar` pada **`src/artikel.json`** "
-            "untuk digunakan oleh **Template 3 (Visual)**, **Template 5 (Motion Graphic)**, dan **Template 6 (Storytelling)** "
-            "(sedangkan **Template 4 Explainer** otomatis memakai `tataLetak` dan `elemen` ikon vektor yang telah disusun)."
+            "Ilustrasi otomatis disimpan ke **`public/images/`** dan langsung ditautkan ke field `gambar` pada **`src/artikel.json`** "
+            "untuk digunakan oleh **Template 3 (Visual)**, **Template 5 (Motion Graphic)**, dan **Template 6 (Storytelling)**."
         )
 
         if st.button("🎨 Generate Semua Ilustrasi (Cover + Seluruh Adegan)", type="primary"):
@@ -909,13 +1102,11 @@ with tab_ilustrasi:
                 total_item = 1 + len(kerangka.get("scenes", []))
                 progres = st.progress(0, text="Memulai pembuatan ilustrasi...")
                 try:
-                    # 1. Cover
                     prompt_cov = kerangka["cover"].get("promptIlustrasi") or f"Editorial cover illustration about {kerangka['cover'].get('judul', '')}"
                     path_cov = buat_ilustrasi_ai(api_key_input, prompt_cov, arahan_gaya_aktif, "cover.png")
                     kerangka["cover"]["gambar"] = path_cov
                     progres.progress(1 / total_item, text="Cover selesai dibuat...")
 
-                    # 2. Tiap Scene
                     for idx, sc in enumerate(kerangka.get("scenes", []), start=1):
                         prompt_sc = sc.get("promptIlustrasi") or f"Flat vector illustration about {sc.get('judul', '')}"
                         nama_png = f"{sc['id']}.png"
@@ -933,7 +1124,6 @@ with tab_ilustrasi:
 
         st.divider()
 
-        # Kartu Cover
         st.subheader("🟦 Ilustrasi Cover")
         col_c1, col_c2 = st.columns([1.4, 1])
         with col_c1:

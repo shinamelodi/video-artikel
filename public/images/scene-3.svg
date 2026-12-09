@@ -1,130 +1,193 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
   <defs>
-    <style>
-      .bg { fill: #F8F8F6; }
-      .navy { fill: #1B2A4A; }
-      .teal { fill: #3D8B8B; }
-      .gold { fill: #C9A961; }
-      .line-navy { stroke: #1B2A4A; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .line-teal { stroke: #3D8B8B; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .line-gold { stroke: #C9A961; stroke-width: 3; fill: none; stroke-dasharray: 8 6; stroke-linecap: round; }
-    </style>
+    <!-- Drop Shadows for modern flat layered look -->
+    <filter id="shadow-sm" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B2A4A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#1B2A4A" flood-opacity="0.12"/>
+    </filter>
   </defs>
 
-  <!-- Background -->
-  <rect width="1280" height="720" class="bg"/>
+  <!-- BACKGROUND: Clean off-white -->
+  <rect width="1280" height="720" fill="#F8F8F6"/>
 
-  <!-- Decorative Background Grid / Accent shapes -->
-  <g opacity="0.1">
-    <line x1="100" y1="0" x2="100" y2="720" stroke="#1B2A4A" stroke-width="1"/>
-    <line x1="640" y1="0" x2="640" y2="720" stroke="#1B2A4A" stroke-width="1"/>
-    <line x1="1180" y1="0" x2="1180" y2="720" stroke="#1B2A4A" stroke-width="1"/>
-    <line x1="0" y1="360" x2="1280" y2="360" stroke="#1B2A4A" stroke-width="1"/>
+  <!-- MODERN CORPORATE OFFICE BACKGROUND ELEMENTS -->
+  <!-- Subtle architectural window/wall lines -->
+  <g opacity="0.4" stroke="#3D8B8B" stroke-width="1.5" fill="none">
+    <line x1="80" y1="0" x2="80" y2="720" opacity="0.3"/>
+    <line x1="1200" y1="0" x2="1200" y2="720" opacity="0.3"/>
+    <line x1="0" y1="100" x2="1280" y2="100" opacity="0.2"/>
+    <line x1="0" y1="640" x2="1280" y2="640" opacity="0.2"/>
   </g>
 
-  <!-- Connecting Flowchart Pathways (Mind Map Structure) -->
-  <path d="M 640 360 L 320 200" class="line-gold"/>
-  <path d="M 640 360 L 960 200" class="line-gold"/>
-  <path d="M 640 360 L 220 360" class="line-gold"/>
-  <path d="M 640 360 L 1060 360" class="line-gold"/>
-  <path d="M 640 360 L 320 520" class="line-gold"/>
-  <path d="M 640 360 L 960 520" class="line-gold"/>
-
-  <path d="M 640 360 L 320 200" class="line-navy" stroke-width="3"/>
-  <path d="M 640 360 L 960 200" class="line-navy" stroke-width="3"/>
-  <path d="M 640 360 L 220 360" class="line-navy" stroke-width="3"/>
-  <path d="M 640 360 L 1060 360" class="line-navy" stroke-width="3"/>
-  <path d="M 640 360 L 320 520" class="line-navy" stroke-width="3"/>
-  <path d="M 640 360 L 960 520" class="line-navy" stroke-width="3"/>
-
-  <!-- CENTRAL HUB: Core Business Strategy / Public Policy Unit -->
-  <g transform="translate(640, 360)">
-    <circle r="70" class="bg"/>
-    <circle r="70" class="navy"/>
-    <circle r="55" class="teal"/>
-    <polygon points="0,-25 22,15 -22,15" class="gold"/>
-    <circle cx="0" cy="0" r="12" class="bg"/>
+  <!-- Abstract office plant / interior silhouettes (Deep Navy) -->
+  <g fill="#1B2A4A" opacity="0.06">
+    <rect x="1120" y="250" width="80" height="390" rx="4"/>
+    <path d="M1100 250 L1220 250 L1200 230 L1120 230 Z"/>
+    <!-- Plant leaves simplified -->
+    <path d="M1160 230 Q1140 180 1120 150 Q1160 170 1160 230 Z"/>
+    <path d="M1160 230 Q1180 160 1210 120 Q1170 160 1160 230 Z"/>
+    <path d="M1160 230 Q1160 140 1160 100 Q1160 140 1160 230 Z"/>
   </g>
 
-  <!-- STEP 1: Research & Policy Analysis (Top Left) -->
-  <g transform="translate(320, 200)">
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="bg"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="teal" opacity="0.15"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="line-teal"/>
-    <!-- Icon: Document / Magnifying Glass -->
-    <rect x="-25" y="-30" width="35" height="45" rx="3" class="navy"/>
-    <rect x="-18" y="-20" width="20" height="4" class="bg"/>
-    <rect x="-18" y="-10" width="15" height="4" class="bg"/>
-    <circle cx="15" cy="15" r="14" class="bg"/>
-    <circle cx="15" cy="15" r="14" class="line-gold" stroke-width="3"/>
-    <line x1="25" y1="25" x2="35" y2="35" stroke="#C9A961" stroke-width="4" stroke-linecap="round"/>
+  <!-- Ambient lighting/shapes -->
+  <circle cx="200" cy="180" r="120" fill="#3D8B8B" opacity="0.04"/>
+  <circle cx="1080" cy="540" r="160" fill="#C9A961" opacity="0.05"/>
+
+  <!-- MAIN GLASS BOARD CONTAINER -->
+  <g filter="url(#shadow-md)">
+    <!-- Glass panel background (Semi-transparent white/teal tint) -->
+    <rect x="140" y="80" width="1000" height="560" rx="16" fill="#FFFFFF" fill-opacity="0.85" stroke="#3D8B8B" stroke-width="2" stroke-opacity="0.3"/>
+    
+    <!-- Glass Board Metallic Mounts (Corners) -->
+    <circle cx="170" cy="110" r="8" fill="#C9A961"/>
+    <circle cx="1110" cy="110" r="8" fill="#C9A961"/>
+    <circle cx="170" cy="610" r="8" fill="#C9A961"/>
+    <circle cx="1110" cy="610" r="8" fill="#C9A961"/>
   </g>
 
-  <!-- STEP 2: Strategic Planning & Budgeting (Top Right) -->
-  <g transform="translate(960, 200)">
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="bg"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="navy" opacity="0.15"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="line-navy"/>
-    <!-- Icon: Bar Chart / Targets -->
-    <rect x="-30" y="10" width="14" height="25" rx="2" class="teal"/>
-    <rect x="-7" y="-10" width="14" height="45" rx="2" class="gold"/>
-    <rect x="16" y="-25" width="14" height="60" rx="2" class="navy"/>
-    <path d="M -35 -15 L 0 -30 L 35 -10" class="line-gold"/>
+  <!-- FLOWCHART CONNECTING LINES & PATHS -->
+  <!-- Step 1 to Step 2 to Step 3 (Top Row) -->
+  <path d="M 280 235 L 430 235 L 590 235 L 740 235 L 900 235" fill="none" stroke="#3D8B8B" stroke-width="4" stroke-dasharray="8 6" opacity="0.5"/>
+  
+  <!-- Connector from Step 3 to Step 4 (Curved drop) -->
+  <path d="M 970 270 Q 1010 270 1010 330 Q 1010 390 970 390" fill="none" stroke="#3D8B8B" stroke-width="4" stroke-dasharray="8 6" opacity="0.5"/>
+
+  <!-- Step 4 to Step 5 to Step 6 (Bottom Row, Right to Left) -->
+  <path d="M 900 390 L 740 390 L 590 390 L 430 390 L 280 390" fill="none" stroke="#3D8B8B" stroke-width="4" stroke-dasharray="8 6" opacity="0.5"/>
+
+  <!-- FLOWCHART NODES (SIX INTERCONNECTED BUSINESS STEPS) -->
+
+  <!-- STEP 1: Assessment / Planning (Node Top-Left) -->
+  <g filter="url(#shadow-sm)" transform="translate(190, 170)">
+    <rect width="130" height="130" rx="12" fill="#1B2A4A"/>
+    <circle cx="65" cy="45" r="22" fill="#3D8B8B" opacity="0.4"/>
+    <!-- Icon: Document / Checklist -->
+    <rect x="52" y="30" width="26" height="32" rx="3" fill="#F8F8F6"/>
+    <rect x="57" y="38" width="16" height="3" rx="1.5" fill="#1B2A4A"/>
+    <rect x="57" y="45" width="12" height="3" rx="1.5" fill="#1B2A4A"/>
+    <rect x="57" y="52" width="14" height="3" rx="1.5" fill="#3D8B8B"/>
+    <!-- Gold accent dot -->
+    <circle cx="105" cy="25" r="6" fill="#C9A961"/>
+    <!-- Node indicator lines -->
+    <line x1="30" y1="95" x2="100" y2="95" stroke="#F8F8F6" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <line x1="45" y1="105" x2="85" y2="105" stroke="#C9A961" stroke-width="3" stroke-linecap="round"/>
   </g>
 
-  <!-- STEP 3: Procurement & Vendor Sourcing (Far Left) -->
-  <g transform="translate(220, 360)">
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="bg"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="navy" opacity="0.15"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="line-navy"/>
-    <!-- Icon: Handshake / Exchange -->
-    <circle cx="0" cy="-10" r="15" class="teal"/>
-    <path d="M -25 25 C -25 10, 25 10, 25 25" class="line-gold"/>
-    <rect x="-30" y="15" width="60" height="10" rx="3" class="navy"/>
+  <!-- STEP 2: Market Analysis (Node Top-Mid-Left) -->
+  <g filter="url(#shadow-sm)" transform="translate(365, 170)">
+    <rect width="130" height="130" rx="12" fill="#FFFFFF" stroke="#3D8B8B" stroke-width="2"/>
+    <!-- Icon: Bar Chart / Analytics -->
+    <rect x="42" y="60" width="10" height="25" rx="2" fill="#3D8B8B"/>
+    <rect x="58" y="45" width="10" height="40" rx="2" fill="#1B2A4A"/>
+    <rect x="74" y="30" width="10" height="55" rx="2" fill="#C9A961"/>
+    <line x1="35" y1="88" x2="95" y2="88" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round"/>
+    <!-- Gold accent dot -->
+    <circle cx="105" cy="25" r="6" fill="#C9A961"/>
+    <line x1="30" y1="105" x2="100" y2="105" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
   </g>
 
-  <!-- STEP 4: Legal & Compliance Verification (Far Right) -->
-  <g transform="translate(1060, 360)">
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="bg"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="teal" opacity="0.15"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="line-teal"/>
-    <!-- Icon: Scales of Justice / Shield -->
-    <path d="M 0 -35 L 25 -20 L 25 5 C 25 20, 0 35, 0 35 C 0 35, -25 20, -25 5 L -25 -20 Z" class="navy"/>
-    <path d="M -10 -5 L 10 -5 M 0 -5 L 0 15" class="line-gold"/>
-    <circle cx="-10" cy="15" r="6" class="gold"/>
-    <circle cx="10" cy="15" r="6" class="gold"/>
+  <!-- STEP 3: Procurement / Selection (Node Top-Center) -->
+  <g filter="url(#shadow-sm)" transform="translate(540, 170)">
+    <rect width="130" height="130" rx="12" fill="#1B2A4A"/>
+    <!-- Icon: Gavel / Legal / Decision -->
+    <path d="M 45 65 L 65 45 L 75 55 L 55 75 Z" fill="#C9A961"/>
+    <rect x="62" y="58" width="25" height="10" rx="3" fill="#F8F8F6" transform="rotate(-45 62 58)"/>
+    <path d="M 42 75 L 55 88" stroke="#3D8B8B" stroke-width="5" stroke-linecap="round"/>
+    <!-- Gold accent dot -->
+    <circle cx="105" cy="25" r="6" fill="#C9A961"/>
+    <line x1="30" y1="95" x2="100" y2="95" stroke="#F8F8F6" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <line x1="40" y1="105" x2="90" y2="105" stroke="#C9A961" stroke-width="3" stroke-linecap="round"/>
   </g>
 
-  <!-- STEP 5: Execution & Implementation (Bottom Left) -->
-  <g transform="translate(320, 520)">
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="bg"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="gold" opacity="0.15"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="line-gold" stroke-dasharray="none"/>
+  <!-- STEP 4: Contract Finalization (Node Top-Right) -->
+  <g filter="url(#shadow-sm)" transform="translate(715, 170)">
+    <rect width="130" height="130" rx="12" fill="#FFFFFF" stroke="#3D8B8B" stroke-width="2"/>
+    <!-- Icon: Contract / Handshake / Pen -->
+    <rect x="45" y="32" width="40" height="50" rx="4" fill="#3D8B8B" opacity="0.2"/>
+    <rect x="52" y="42" width="26" height="4" rx="2" fill="#1B2A4A"/>
+    <rect x="52" y="52" width="20" height="4" rx="2" fill="#1B2A4A"/>
+    <circle cx="65" cy="68" r="8" fill="#C9A961"/>
+    <!-- Gold accent dot -->
+    <circle cx="105" cy="25" r="6" fill="#C9A961"/>
+    <line x1="30" y1="105" x2="100" y2="105" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
+  </g>
+
+  <!-- STEP 5: Execution & Monitoring (Node Bottom-Right) -->
+  <g filter="url(#shadow-sm)" transform="translate(890, 325)">
+    <rect width="130" height="130" rx="12" fill="#3D8B8B"/>
     <!-- Icon: Gear / Operations -->
-    <circle cx="0" cy="0" r="22" class="navy"/>
-    <circle cx="0" cy="0" r="10" class="bg"/>
-    <rect x="-6" y="-32" width="12" height="10" rx="2" class="teal"/>
-    <rect x="-6" y="22" width="12" height="10" rx="2" class="teal"/>
-    <rect x="-32" y="-6" width="10" height="12" rx="2" class="teal"/>
-    <rect x="22" y="-6" width="10" height="12" rx="2" class="teal"/>
+    <circle cx="65" cy="58" r="18" fill="none" stroke="#F8F8F6" stroke-width="8"/>
+    <circle cx="65" cy="58" r="6" fill="#1B2A4A"/>
+    <!-- Gold accent dot -->
+    <circle cx="105" cy="25" r="6" fill="#C9A961"/>
+    <line x1="30" y1="95" x2="100" y2="95" stroke="#F8F8F6" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <line x1="45" y1="105" x2="85" y2="105" stroke="#C9A961" stroke-width="3" stroke-linecap="round"/>
   </g>
 
-  <!-- STEP 6: Evaluation & Public Reporting (Bottom Right) -->
-  <g transform="translate(960, 520)">
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="bg"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="navy" opacity="0.15"/>
-    <rect x="-55" y="-55" width="110" height="110" rx="16" class="line-navy"/>
-    <!-- Icon: Checkmark / Dashboard -->
-    <rect x="-30" y="-30" width="60" height="50" rx="6" class="teal"/>
-    <circle cx="0" cy="-5" r="12" class="bg"/>
-    <polyline points="-5,-5 -2,0 8,-12" class="line-navy" stroke-width="3"/>
-    <rect x="-20" y="25" width="40" height="6" rx="3" class="gold"/>
+  <!-- STEP 6: Evaluation & Audit (Node Bottom-Mid-Right) -->
+  <g filter="url(#shadow-sm)" transform="translate(715, 325)">
+    <rect width="130" height="130" rx="12" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2"/>
+    <!-- Icon: Shield / Check / Audit -->
+    <path d="M 65 32 L 85 40 L 85 62 C 85 75 65 85 65 85 C 65 85 45 75 45 62 L 45 40 Z" fill="#1B2A4A" opacity="0.1"/>
+    <path d="M 55 60 L 62 67 L 77 50" fill="none" stroke="#C9A961" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gold accent dot -->
+    <circle cx="105" cy="25" r="6" fill="#C9A961"/>
+    <line x1="30" y1="105" x2="100" y2="105" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
   </g>
 
-  <!-- Accent Geometric Shapes (Floating UI Elements for Modern Look) -->
-  <circle cx="120" cy="100" r="16" class="teal" opacity="0.2"/>
-  <rect x="1140" y="100" width="30" height="30" rx="6" class="gold" opacity="0.3" transform="rotate(45 1155 115)"/>
-  <circle cx="150" cy="620" r="24" class="navy" opacity="0.1"/>
-  <rect x="1100" y="600" width="40" height="15" rx="7.5" class="teal" opacity="0.2"/>
+  <!-- ADDITIONAL FLOWCHART ENHANCEMENTS ON BOARD -->
+  <!-- Extra decorative schema elements inside the board -->
+  <g transform="translate(200, 340)">
+    <!-- KPI Badge / Metric card mockup -->
+    <rect x="0" y="0" width="180" height="85" rx="8" fill="#1B2A4A" opacity="0.04"/>
+    <circle cx="35" cy="42" r="16" fill="#3D8B8B" opacity="0.3"/>
+    <path d="M 28 42 L 33 47 L 44 36" fill="none" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="65" y="32" width="85" height="8" rx="4" fill="#1B2A4A" opacity="0.8"/>
+    <rect x="65" y="48" width="60" height="6" rx="3" fill="#3D8B8B" opacity="0.6"/>
+  </g>
 
+  <g transform="translate(420, 340)">
+    <!-- KPI Badge / Metric card mockup 2 -->
+    <rect x="0" y="0" width="180" height="85" rx="8" fill="#1B2A4A" opacity="0.04"/>
+    <circle cx="35" cy="42" r="16" fill="#C9A961" opacity="0.3"/>
+    <rect x="27" y="34" width="16" height="16" rx="2" fill="#1B2A4A" opacity="0.7"/>
+    <rect x="65" y="32" width="85" height="8" rx="4" fill="#1B2A4A" opacity="0.8"/>
+    <rect x="65" y="48" width="75" height="6" rx="3" fill="#C9A961" opacity="0.8"/>
+  </g>
+
+  <!-- FOREGROUND: PROFESSIONAL SILHOUETTE / ANALYST TEAM -->
+  <!-- Minimalist vector professionals discussing the flowchart -->
+  <g transform="translate(0, 480)">
+    <!-- Person 1 (Left - pointing at board) -->
+    <g transform="translate(180, 0)">
+      <!-- Body / Suit -->
+      <path d="M 40 160 L 40 240 L 90 240 L 90 160 Z" fill="#1B2A4A"/>
+      <path d="M 50 160 L 65 190 L 80 160 Z" fill="#F8F8F6"/> <!-- Shirt V -->
+      <!-- Head -->
+      <circle cx="65" cy="115" r="20" fill="#3D8B8B" opacity="0.85"/>
+      <!-- Hair -->
+      <path d="M 48 110 Q 65 92 82 110 Q 75 98 55 98 Z" fill="#1B2A4A"/>
+      <!-- Arm pointing up-right -->
+      <path d="M 80 170 L 120 130 L 135 140 L 95 185 Z" fill="#1B2A4A"/>
+    </g>
+
+    <!-- Person 2 (Right - holding tablet, looking at board) -->
+    <g transform="translate(980, 0)">
+      <!-- Body / Suit -->
+      <path d="M 40 160 L 30 240 L 90 240 L 80 160 Z" fill="#3D8B8B"/>
+      <!-- Head -->
+      <circle cx="60" cy="115" r="19" fill="#1B2A4A"/>
+      <!-- Hair -->
+      <path d="M 43 110 Q 60 90 77 110 Q 70 95 50 95 Z" fill="#C9A961"/>
+      <!-- Tablet / Device -->
+      <rect x="20" y="150" width="35" height="45" rx="4" fill="#C9A961" transform="rotate(-15 20 150)"/>
+      <rect x="25" y="155" width="25" height="35" rx="2" fill="#1B2A4A"/>
+    </g>
+  </g>
+
+  <!-- DESK / SURFACE GROUND LINE -->
+  <rect x="0" y="700" width="1280" height="20" fill="#1B2A4A"/>
+  <rect x="0" y="692" width="1280" height="8" fill="#C9A961"/>
 </svg>

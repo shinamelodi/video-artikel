@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <!-- Soft Drop Shadows for Flat Minimalist Depth -->
+    <filter id="shadow-main" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1B2A4A" flood-opacity="0.08" />
+    </filter>
+    <filter id="shadow-sm" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B2A4A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Clean Off-White Background -->
+  <rect width="1280" height="720" fill="#F8F8F6" />
+
+  <!-- Background Geometric Architectural Accents (Public Policy / Studio Vibe) -->
+  <g opacity="0.4">
+    <line x1="160" y1="0" x2="160" y2="720" stroke="#3D8B8B" stroke-width="1" stroke-dasharray="4 8" />
+    <line x1="1120" y1="0" x2="1120" y2="720" stroke="#3D8B8B" stroke-width="1" stroke-dasharray="4 8" />
+    <circle cx="640" cy="360" r="280" fill="none" stroke="#3D8B8B" stroke-width="1.5" opacity="0.3" />
+    <circle cx="640" cy="360" r="340" fill="none" stroke="#C9A961" stroke-width="1" stroke-dasharray="6 6" opacity="0.4" />
+  </g>
+
+  <!-- Studio Pedestal / Ground Plane -->
+  <ellipse cx="640" cy="560" rx="360" ry="24" fill="#3D8B8B" opacity="0.1" />
+  <ellipse cx="640" cy="556" rx="280" ry="16" fill="#1B2A4A" opacity="0.05" />
+
+  <!-- MAIN COMPOSITION: Balanced Scale & Checklist Document -->
+  <g transform="translate(0, 20)">
+
+    <!-- Checklist Document (Background Layer) -->
+    <g transform="translate(330, 160)" filter="url(#shadow-main)">
+      <!-- Document Base -->
+      <rect x="0" y="0" width="220" height="280" rx="8" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2" />
+      
+      <!-- Gold Accent Header Bar -->
+      <path d="M 0 8 A 8 8 0 0 1 8 0 L 212 0 A 8 8 0 0 1 220 8 L 220 40 L 0 40 Z" fill="#C9A961" />
+      <circle cx="24" cy="20" r="5" fill="#FFFFFF" />
+      <circle cx="44" cy="20" r="5" fill="#1B2A4A" opacity="0.3" />
+
+      <!-- Document Content Lines & Checkboxes -->
+      <!-- Item 1 -->
+      <rect x="25" y="65" width="16" height="16" rx="3" fill="none" stroke="#3D8B8B" stroke-width="2.5" />
+      <path d="M 29 73 L 34 78 L 41 69" fill="none" stroke="#3D8B8B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="55" y="69" width="120" height="8" rx="4" fill="#1B2A4A" opacity="0.8" />
+
+      <!-- Item 2 -->
+      <rect x="25" y="105" width="16" height="16" rx="3" fill="none" stroke="#3D8B8B" stroke-width="2.5" />
+      <path d="M 29 113 L 34 118 L 41 109" fill="none" stroke="#3D8B8B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="55" y="109" width="95" height="8" rx="4" fill="#1B2A4A" opacity="0.8" />
+
+      <!-- Item 3 -->
+      <rect x="25" y="145" width="16" height="16" rx="3" fill="none" stroke="#3D8B8B" stroke-width="2.5" />
+      <path d="M 29 153 L 34 158 L 41 149" fill="none" stroke="#3D8B8B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="55" y="149" width="135" height="8" rx="4" fill="#1B2A4A" opacity="0.8" />
+
+      <!-- Item 4 (Active/Gold Highlight) -->
+      <rect x="25" y="185" width="16" height="16" rx="3" fill="#C9A961" />
+      <path d="M 29 193 L 34 198 L 41 189" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="55" y="189" width="110" height="8" rx="4" fill="#C9A961" />
+
+      <!-- Decorative Graph / Seal -->
+      <circle cx="170" cy="235" r="22" fill="#F8F8F6" stroke="#3D8B8B" stroke-width="2" />
+      <path d="M 160 235 L 167 242 L 182 225" fill="none" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Secondary Floating Policy Icon / Analytical Badge -->
+    <g transform="translate(820, 130)" filter="url(#shadow-sm)">
+      <polygon points="40,0 80,23 80,69 40,92 0,69 0,23" fill="#1B2A4A" />
+      <polygon points="40,6 74,26 74,66 40,86 6,66 6,26" fill="#FFFFFF" />
+      <!-- Minimalist Bar Chart inside Hexagon -->
+      <rect x="22" y="48" width="8" height="24" rx="2" fill="#3D8B8B" />
+      <rect x="36" y="32" width="8" height="40" rx="2" fill="#C9A961" />
+      <rect x="50" y="20" width="8" height="52" rx="2" fill="#1B2A4A" />
+    </g>
+
+    <!-- BALANCED SCALE (Foreground Focal Point) -->
+    <g transform="translate(640, 360)">
+      <!-- Scale Base / Stand -->
+      <!-- Weighted Bottom Base -->
+      <path d="M -90 180 L 90 180 L 70 150 L -70 150 Z" fill="#1B2A4A" filter="url(#shadow-sm)" />
+      <rect x="-40" y="135" width="80" height="15" rx="2" fill="#C9A961" />
+      
+      <!-- Vertical Pillar -->
+      <rect x="-10" y="-130" width="20" height="270" fill="#1B2A4A" />
+      <!-- Pillar Capital (Top ornament) -->
+      <path d="M -25 -130 L 25 -130 L 15 -145 L -15 -145 Z" fill="#C9A961" />
+      <circle cx="0" cy="-145" r="10" fill="#C9A961" />
+
+      <!-- Central Pivot Joint -->
+      <circle cx="0" cy="-125" r="12" fill="#3D8B8B" />
+      <circle cx="0" cy="-125" r="6" fill="#F8F8F6" />
+
+      <!-- Balance Beam (Perfectly Horizontal / Balanced) -->
+      <g filter="url(#shadow-sm)">
+        <path d="M -200 -132 L 200 -132 L 180 -115 L -180 -115 Z" fill="#1B2A4A" />
+        <!-- Gold Trim on Beam -->
+        <rect x="-180" y="-125" width="360" height="4" fill="#C9A961" />
+      </g>
+
+      <!-- Left Pan Assembly -->
+      <g transform="translate(-180, -115)">
+        <!-- Suspension Chains/Strings -->
+        <line x1="0" y1="0" x2="-60" y2="130" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round" />
+        <line x1="0" y1="0" x2="60" y2="130" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round" />
+        <line x1="0" y1="0" x2="0" y2="140" stroke="#3D8B8B" stroke-width="2" stroke-dasharray="4 4" />
+        <circle cx="0" cy="0" r="6" fill="#C9A961" />
+
+        <!-- Scale Pan -->
+        <g filter="url(#shadow-sm)">
+          <path d="M -80 130 C -80 155 80 155 80 130 Z" fill="#C9A961" />
+          <ellipse cx="0" cy="130" rx="80" ry="12" fill="#1B2A4A" />
+        </g>
+        
+        <!-- Object on Left Pan (Policy Weight / Block) -->
+        <rect x="-35" y="90" width="70" height="40" rx="4" fill="#3D8B8B" />
+        <rect x="-25" y="80" width="50" height="12" rx="3" fill="#1B2A4A" />
+      </g>
+
+      <!-- Right Pan Assembly -->
+      <g transform="translate(180, -115)">
+        <!-- Suspension Chains/Strings -->
+        <line x1="0" y1="0" x2="-60" y2="130" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round" />
+        <line x1="0" y1="0" x2="60" y2="130" stroke="#3D8B8B" stroke-width="3" stroke-linecap="round" />
+        <line x1="0" y1="0" x2="0" y2="140" stroke="#3D8B8B" stroke-width="2" stroke-dasharray="4 4" />
+        <circle cx="0" cy="0" r="6" fill="#C9A961" />
+
+        <!-- Scale Pan -->
+        <g filter="url(#shadow-sm)">
+          <path d="M -80 130 C -80 155 80 155 80 130 Z" fill="#C9A961" />
+          <ellipse cx="0" cy="130" rx="80" ry="12" fill="#1B2A4A" />
+        </g>
+
+        <!-- Object on Right Pan (Compliance Folder / Document Stack) -->
+        <g transform="translate(-30, 85)">
+          <rect x="0" y="15" width="60" height="30" rx="3" fill="#1B2A4A" />
+          <rect x="-5" y="8" width="60" height="30" rx="3" fill="#3D8B8B" />
+          <rect x="-10" y="0" width="60" height="30" rx="3" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2" />
+          <!-- Gold marker on top file -->
+          <rect x="0" y="10" width="15" height="6" rx="2" fill="#C9A961" />
+        </g>
+      </g>
+
+      <!-- Equilibrium Indicator (Center Pointer) -->
+      <polygon points="0,-125 -6,-85 6,-85" fill="#C9A961" />
+    </g>
+
+  </g>
+
+  <!-- Foreground Minimalist UI Accents & Geometric Framing -->
+  <g stroke="#C9A961" stroke-width="2" fill="none" opacity="0.6">
+    <!-- Top Left Framing Corner -->
+    <path d="M 60 80 L 60 60 L 80 60" />
+    <!-- Top Right Framing Corner -->
+    <path d="M 1220 80 L 1220 60 L 1200 60" />
+    <!-- Bottom Left Framing Corner -->
+    <path d="M 60 640 L 60 660 L 80 660" />
+    <!-- Bottom Right Framing Corner -->
+    <path d="M 1220 640 L 1220 660 L 1200 660" />
+  </g>
+
+  <!-- Floating Minimalist Data Dots / Sparkles -->
+  <circle cx="240" cy="280" r="4" fill="#3D8B8B" opacity="0.6" />
+  <circle cx="210" cy="300" r="2.5" fill="#C9A961" opacity="0.8" />
+  
+  <circle cx="1040" cy="240" r="5" fill="#C9A961" opacity="0.7" />
+  <circle cx="1070" cy="270" r="3" fill="#3D8B8B" opacity="0.6" />
+
+  <circle cx="280" cy="540" r="3" fill="#1B2A4A" opacity="0.4" />
+  <circle cx="1000" cy="520" r="4" fill="#3D8B8B" opacity="0.5" />
+</svg>
